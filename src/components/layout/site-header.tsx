@@ -1,15 +1,16 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { Logo } from "@/components/ui/brand";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 import { Dropdown } from "@/components/ui/dropdown";
 import { Container } from "@/components/ui/layout";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/tag";
 import type { Country } from "@/lib/countries";
-import { formatMoney } from "@/lib/money";
 import type { Paths } from "@/lib/paths";
 import { type StoreSettings, whatsappHref } from "@/lib/store-settings";
+import { HeaderAction } from "./header-action";
+import { HeaderCart } from "./header-cart";
 import { MobileMenu } from "./mobile-menu";
 
 export interface NavItem {
@@ -19,15 +20,13 @@ export interface NavItem {
   readonly tag?: string;
 }
 
-/** What the header shows for the visitor; filled from the session and cart once they exist. */
+/** What the header shows for the visitor; filled from the session once accounts exist (Phase 3). The cart comes from the cart store. */
 export interface HeaderVisitor {
   readonly signedInName?: string;
   readonly wishlistCount: number;
-  readonly cartCount: number;
-  readonly cartTotalMinor: number;
 }
 
-export const GUEST_VISITOR: HeaderVisitor = { wishlistCount: 0, cartCount: 0, cartTotalMinor: 0 };
+export const GUEST_VISITOR: HeaderVisitor = { wishlistCount: 0 };
 
 interface SiteHeaderProps {
   readonly settings: StoreSettings;
@@ -160,43 +159,8 @@ function HeaderActions({ paths, visitor }: { readonly paths: Paths; readonly vis
         value={visitor.signedInName ?? "Sign in"}
       />
       <HeaderAction href={paths.wishlist} icon="heart" caption="Wishlist" value={String(visitor.wishlistCount)} className="hidden md:flex" />
-      <HeaderAction
-        href={paths.cart}
-        icon="cart"
-        caption="Cart"
-        value={formatMoney(visitor.cartTotalMinor)}
-        count={visitor.cartCount}
-      />
+      <HeaderCart href={paths.cart} />
     </nav>
-  );
-}
-
-interface HeaderActionProps {
-  readonly href: string;
-  readonly icon: IconName;
-  readonly caption: string;
-  readonly value: string;
-  /** Number on the icon; a count is always shown as a number, never a bare dot. */
-  readonly count?: number;
-  readonly className?: string;
-}
-
-function HeaderAction({ href, icon, caption, value, count, className }: HeaderActionProps): ReactElement {
-  return (
-    <Link href={href} className={cn("flex items-center gap-2 hover:text-red-600", className)} aria-label={`${caption}: ${value}`}>
-      <span className="relative">
-        <Icon name={icon} />
-        {count ? (
-          <span className="absolute -top-2 -right-2 flex size-[18px] items-center justify-center rounded-full bg-red-600 text-tag font-extrabold text-white">
-            {count}
-          </span>
-        ) : null}
-      </span>
-      <span className="hidden flex-col text-label leading-tight md:flex">
-        <span className="text-gray-500">{caption}</span>
-        <span className="font-bold">{value}</span>
-      </span>
-    </Link>
   );
 }
 

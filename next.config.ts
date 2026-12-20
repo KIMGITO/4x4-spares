@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { DEFAULT_COUNTRY } from "./src/lib/countries";
+import { indexingAllowed } from "./src/lib/site-url";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -29,6 +30,8 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Pre-launch: block indexing of the whole site until ALLOW_INDEXING=true (D-43).
+      ...(indexingAllowed() ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
     ];
   },
 };

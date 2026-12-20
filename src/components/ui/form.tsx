@@ -139,3 +139,20 @@ export function Toggle({ checked, onChange, label, disabled }: ToggleProps): Rea
     </button>
   );
 }
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+  readonly label: ReactNode;
+  /** Number of results this option gives, shown on the right in filters. */
+  readonly count?: number;
+}
+
+/** Square red checkbox with a label (filters, consent). The whole row is clickable. */
+export function Checkbox({ label, count, className, ...props }: CheckboxProps): ReactElement {
+  return (
+    <label className={cn("flex cursor-pointer items-center gap-2.5 py-1 text-body-s text-black-900", props.disabled && "cursor-default text-gray-500", className)}>
+      <input type="checkbox" className="size-[18px] shrink-0 cursor-pointer rounded-xs accent-red-600" {...props} />
+      <span className="flex-1">{label}</span>
+      {count === undefined ? null : <span className="text-label text-gray-500">({count})</span>}
+    </label>
+  );
+}

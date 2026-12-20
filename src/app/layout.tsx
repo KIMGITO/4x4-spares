@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Saira } from "next/font/google";
 import type { ReactElement } from "react";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 /** Body and UI. */
@@ -9,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const saira = Saira({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-saira", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: { default: "4x4 Parts Connect", template: "%s | 4x4 Parts Connect" },
   formatDetection: { telephone: false },
 };

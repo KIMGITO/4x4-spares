@@ -8,6 +8,7 @@ import { COUNTRIES, COUNTRY_CODES, isCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
 import { getNavigation } from "@/server/navigation";
 import { getStoreSettings } from "@/server/store-settings";
+import { StoreHydration } from "@/stores/store-hydration";
 
 /**
  * The header and footer depend on the country, so this layout reads params before rendering.
@@ -34,6 +35,7 @@ export default async function CountryLayout({ children, params }: LayoutProps<"/
       <main>{children}</main>
       <SiteFooter settings={settings} paths={p} shopLinks={navigation.footerShop} year={await currentYear()} />
       <MobileTabBar paths={p} />
+      <StoreHydration />
     </div>
   );
 }

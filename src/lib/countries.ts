@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { CurrencyCode } from "./money";
 
 /**
@@ -26,4 +27,10 @@ export const COUNTRY_CODES = Object.keys(COUNTRIES) as readonly CountryCode[]; /
 
 export function isCountryCode(value: string): value is CountryCode {
   return Object.hasOwn(COUNTRIES, value);
+}
+
+/** The country code from a route param; anything else is a 404 (the proxy normally answers first). */
+export function toCountryCode(code: string): CountryCode {
+  if (!isCountryCode(code)) notFound();
+  return code;
 }

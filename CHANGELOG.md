@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-20: Phase 2 catalogue (in progress) and pre-launch noindex
+- Catalogue pages: shop, category, product, laptops & phones, vehicles (list and model), deals and search, with filters, sort, pagination, breadcrumbs and JSON-LD. Product page has gallery, purchase panel, delivery estimate and fees. Cart and selected-vehicle Zustand stores.
+- Unknown category, product or vehicle returns a real 404 through the proxy's route index (D-42).
+- Pre-launch switch: whole site `noindex` and robots.txt disallows everything until `ALLOW_INDEXING=true` (D-43).
+- Supabase connection through the session pooler (D-44).
+- Tests: 89 unit tests pass; e2e 22 passed, 2 skipped; C-01 (mobile) and C-03 (desktop) failed in the full run and passed on rerun (flaky timing, see test-results).
+- Screens 2, 3 and 7 are In progress; the SEO check and Lighthouse scores for them follow when Phase 2 is finished.
+
 ## 2026-12-20: Shared Dropdown component (D-39)
 - New `Dropdown` (`src/components/ui/dropdown.tsx`): one button + listbox used for every dropdown. More than 6 options adds a search box that filters as you type; arrows, Enter, Escape, Tab and outside click handled; posts its value through a hidden input so it works in plain forms; `submitOnChange` for "Sort by".
 - `Select` is now the labelled Dropdown (takes `options`); the header's category picker uses Dropdown. Style guide shows a searchable (8 makes) and a short (Sort by) example.

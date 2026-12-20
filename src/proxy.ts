@@ -2,6 +2,7 @@ import { getSessionCookie } from "better-auth/cookies";
 import { type NextRequest, NextResponse } from "next/server";
 import { isCountryCode } from "@/lib/countries";
 import { ADMIN_PATHS } from "@/lib/paths";
+import { getRouteIndex, routeExists } from "@/server/catalogue/route-index";
 
 /** Top-level routes that are not countries. Everything else must start with a live country code. */
 const TOP_LEVEL_ROUTES: ReadonlySet<string> = new Set(["admin", "api", "styleguide", "robots.txt", "sitemap.xml"]);
@@ -15,8 +16,10 @@ export const NOT_FOUND_ROUTE = "/not-found-page";
  *    (valid session, staff role, 2FA) is requireStaff() on the server for every admin page and action.
  * 2. Unknown country (e.g. /zz): a true 404. A check inside the page would run after the static shell
  *    has started streaming with status 200 (Next.js docs, loading.js "Status codes").
+ * 3. Unknown category, product or vehicle (e.g. /ke/nope): a true 404, checked against the
+ *    catalogue's route index (src/server/catalogue/route-index.ts).
  */
-export function proxy(request: NextRequest): NextResponse {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
   const segment = pathname.split("/")[1] ?? "";
 
@@ -29,6 +32,10 @@ export function proxy(request: NextRequest): NextResponse {
   if (segment && !TOP_LEVEL_ROUTES.has(segment) && !isCountryCode(segment)) {
     return NextResponse.rewrite(new URL(NOT_FOUND_ROUTE, request.url));
   }
+  // 3. Unknown category, product or vehicle under a country (D-42).
+  if (isCountryCode(segment) && !(await catalogueRouteExists(pathname.split("/").slice(2).filter(Boolean)))) {
+    return NextResponse.rewrite(new URL(NOT_FOUND_ROUTE, request.url));
+  }
   return NextResponse.next();
 }
 
@@ -36,3 +43,12 @@ export const config = {
   // Every page path; skips Next.js internals and files with an extension (images, fonts, icons).
   matcher: ["/((?!_next/|not-found-page|.*\\..*).*)"],
 };
+
+/** If the catalogue cannot be read, let the request through: the page itself still shows not-found (with noindex). */
+async function catalogueRouteExists(segments: readonly string[]): Promise<boolean> {
+  try {
+    return routeExists(segments, await getRouteIndex());
+  } catch {
+    return true;
+  }
+}

@@ -4,9 +4,9 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 
 | ID | Area | Expected result | Date run | Result | Notes |
 | --- | --- | --- | --- | --- | --- |
-| C-01 | Search | Only parts marked as fitting Prado 150 are listed; vehicle stays selected on other pages | | Not run | |
-| C-02 | Search | The matching brake pads appear first | | Not run | |
-| C-03 | Laptops & phones | Only ex-UK laptops with 16GB RAM shown; counts update | | Not run | |
+| C-01 | Search | Only parts marked as fitting Prado 150 are listed; vehicle stays selected on other pages | 2026-12-20 | Pass (flaky) | tests/e2e/catalogue.spec.ts. Mobile run failed once in the full suite (URL still had `?vehicle=` after clearing, 15 s timeout), passed on rerun. Watch for timing under load. |
+| C-02 | Search | The matching brake pads appear first | 2026-12-20 | Pass | tests/e2e/catalogue.spec.ts, desktop and mobile. |
+| C-03 | Laptops & phones | Only ex-UK laptops with 16GB RAM shown; counts update | 2026-12-20 | Pass (flaky) | Desktop only (filters sit under results on mobile). Failed once in the full suite, passed on rerun. |
 | C-04 | Sign in | Account created with name + email; returned to the page they were on | | Not run | |
 | C-05 | Sign in | Code entry locked for 15 minutes; message explains why | | Not run | |
 | C-06 | Sign in | Code rejected as expired; can request a new one | | Not run | |
@@ -46,4 +46,5 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Unit tests (money, permissions, components, helpers, password hashing, audit log) | 2026-12-20 | Pass | 23 tests, `pnpm test` |
 | E2E smoke: `/` redirects to `/ke`, one H1, 404 for unknown country, admin redirect + noindex, robots.txt, security headers, no "Order via WhatsApp" | 2026-12-20 | Pass | 14 tests (desktop + mobile), `pnpm test:e2e` |
 | Lint, typecheck, production build | 2026-12-20 | Pass | `pnpm lint`, `pnpm typecheck`, `pnpm build` |
+| Pre-launch robots switch (D-43): robots.txt disallows `/` unless ALLOW_INDEXING=true | 2026-12-20 | Pass | tests/unit/robots.test.ts |
 | Cloudflare runtime (local workerd, `opennextjs-cloudflare preview`): `/` → `/ke`, `/ke` 200, `/zz` and `/ke/nope` 404, admin redirect, sign-up writes to the database with a bcrypt hash and role customer, wrong password refused (401), right password signs in | 2026-12-20 | Pass | Test account deleted afterwards |

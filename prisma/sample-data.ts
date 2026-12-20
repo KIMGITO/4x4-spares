@@ -112,14 +112,14 @@ export const SAMPLE_VEHICLES: readonly SampleVehicle[] = [
   { slug: "toyota-fortuner-an50", make: "Toyota", family: "Fortuner", model: "Fortuner AN50", yearFrom: 2005, yearTo: 2015, chassisCodes: ["KUN51", "TGN51"], sortOrder: 8 },
   { slug: "toyota-fj-cruiser", make: "Toyota", family: "FJ Cruiser", model: "FJ Cruiser", yearFrom: 2006, yearTo: 2018, chassisCodes: ["GSJ15"], sortOrder: 9 },
   { slug: "toyota-4runner-n280", make: "Toyota", family: "4Runner", model: "4Runner N280", yearFrom: 2009, yearTo: 2024, chassisCodes: ["GRN280", "GRN285"], sortOrder: 10 },
-  { slug: "lexus-gx460", make: "Lexus", family: "GX", model: "GX460", yearFrom: 2009, yearTo: 2023, chassisCodes: ["URJ150"], sortOrder: 11 },
+  { slug: "lexus-gx460", make: "Lexus", family: "GX", model: "GX460", yearFrom: 2009, yearTo: 2023, chassisCodes: ["URJ150"], sortOrder: 19 },
   { slug: "nissan-navara-d40", make: "Nissan", family: "Navara", model: "Navara D40", yearFrom: 2005, yearTo: 2015, chassisCodes: ["D40"], featured: true, sortOrder: 12 },
   { slug: "nissan-patrol-y61", make: "Nissan", family: "Patrol", model: "Patrol Y61", yearFrom: 1997, yearTo: 2016, chassisCodes: ["Y61"], featured: true, sortOrder: 13 },
   { slug: "mitsubishi-pajero-v80", make: "Mitsubishi", family: "Pajero", model: "Pajero V80", yearFrom: 2006, yearTo: 2021, chassisCodes: ["V87W", "V97W", "V98W"], featured: true, sortOrder: 14 },
   { slug: "mitsubishi-pajero-sport", make: "Mitsubishi", family: "Pajero", model: "Pajero Sport", yearFrom: 2008, yearTo: 2021, chassisCodes: ["KH4W", "KG4W", "QE2T"], sortOrder: 15 },
   { slug: "isuzu-d-max", make: "Isuzu", family: "D-Max", model: "D-Max", yearFrom: 2012, yearTo: 2020, chassisCodes: ["TFR86", "TFS86"], featured: true, sortOrder: 16 },
   { slug: "subaru-forester", make: "Subaru", family: "Forester", model: "Forester", yearFrom: 2013, yearTo: 2023, chassisCodes: ["SJ5", "SJG", "SK9"], sortOrder: 17 },
-  { slug: "honda-cr-v", make: "Honda", family: "CR-V", model: "CR-V", yearFrom: 2012, yearTo: 2022, chassisCodes: ["RM1", "RM4", "RW1"], sortOrder: 18 },
+  { slug: "honda-cr-v", make: "Honda", family: "CR-V", model: "CR-V", yearFrom: 2012, yearTo: 2022, chassisCodes: ["RM1", "RM4", "RW1"], sortOrder: 20 },
 ];
 
 interface SampleImage {
@@ -266,7 +266,7 @@ export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
   {
     slug: "lenovo-thinkpad-t14", category: "laptops", kind: "device", brand: "Lenovo", name: "Lenovo ThinkPad T14", summary: "14\", Ryzen 5 Pro, 16GB, 256GB SSD",
     description: "Ex-UK Lenovo ThinkPad T14, tested and graded.", sku: "4PC-LAP-LEN-T14", price: 52_500, condition: "ex_uk", deviceType: "laptop", ramGb: 16, storageGb: 256, warrantyMonths: 6,
-    stockLocation: "nairobi", stockQty: 3, parcel: [1700, 400, 300, 80], sortOrder: 24, images: [IMG.laptopAmber],
+    stockLocation: "nairobi", stockQty: 5, parcel: [1700, 400, 300, 80], sortOrder: 24, images: [IMG.laptopAmber],
     specs: [["Screen", "14 inch"], ["Processor", "AMD Ryzen 5 Pro"], ["RAM", "16GB"], ["Storage", "256GB SSD"], ["Condition", "Ex-UK, graded"], ["Warranty", "6 months"]],
   },
   {
@@ -278,7 +278,7 @@ export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
   {
     slug: "macbook-air-m1-13", category: "laptops", kind: "device", brand: "Apple", name: "MacBook Air M1 13\"", summary: "8GB, 256GB SSD, Space Grey",
     description: "Ex-UK MacBook Air with the M1 chip, tested and graded.", sku: "4PC-LAP-APL-MBA-M1", price: 89_000, compareAt: 96_000, condition: "ex_uk", deviceType: "laptop", ramGb: 8, storageGb: 256, warrantyMonths: 6,
-    stockLocation: "dubai", stockQty: 3, parcel: [1300, 350, 250, 60], sortOrder: 26, images: [IMG.laptopSilver],
+    stockLocation: "dubai", stockQty: 4, parcel: [1300, 350, 250, 60], sortOrder: 26, images: [IMG.laptopSilver],
     specs: [["Screen", "13 inch"], ["Chip", "Apple M1"], ["RAM", "8GB"], ["Storage", "256GB SSD"], ["Colour", "Space Grey"], ["Condition", "Ex-UK, graded"], ["Warranty", "6 months"]],
   },
   {

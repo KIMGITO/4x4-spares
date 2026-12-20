@@ -50,6 +50,9 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-39 | Every dropdown in the app uses one shared Dropdown component. With more than 6 options it shows a search box that filters the list. | Owner rule, 20 Dec 2026, given before Phase 2. |
 | D-40 | Import duty for Dubai items = duty % for the item's category × (item price + its share of the shipping from Dubai). This is the CIF basis Kenyan customs uses. | Owner chose this, 20 Dec 2026. |
 | D-41 | Shown product prices include VAT. The checkout line "Import duty & VAT" for Dubai items = the duty (D-40) plus VAT % on that duty. Nairobi-stock items have no duty line, because they are already imported. | Owner chose this, 20 Dec 2026. Keeps "VAT incl." on the product page true. |
+| D-42 | An unknown category, product or vehicle under a country (e.g. `/ke/nope`) returns a real 404. The proxy checks the path against a route index built from the catalogue, because a check inside the page runs after the 200 status is sent. | Needed for correct 404 status with streamed pages. |
+| D-43 | Until launch, the whole site is hidden from search engines: `X-Robots-Tag: noindex, nofollow` on every page and `robots.txt` disallows `/`. Setting `ALLOW_INDEXING=true` at build time switches to the normal rules. | Owner chose this, 20 Dec 2026: the first deploy shows SAMPLE data. |
+| D-44 | The app reaches Supabase through the Supavisor session pooler (IPv4), not the direct `db.<project>.supabase.co` host, for migrations and for Hyperdrive. Supabase's direct host is IPv6-only, and the build machine has no IPv6. | Found while setting up the first Cloudflare deploy, 20 Dec 2026. |
 
 ## Open questions for the owner
 
