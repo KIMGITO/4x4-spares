@@ -47,6 +47,5 @@ Keys go in Cloudflare secrets and a local `.env` that is never committed.
 ## Waiting on you
 
 - Approve this plan (or change it) to start Phase 1.
-- Q-06: order lifecycle diagram as an image, if it adds rules.
 - Q-08: screens not designed yet (admin Customers, admin general Settings, admin Legal pages list). Build them from the existing admin components without a design, or design them first?
 - Q-09: do you have Google Workspace on the company domain for staff SSO? If not, staff use email + password + 2FA only.
