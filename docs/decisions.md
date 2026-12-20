@@ -25,6 +25,8 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-16 | Q-01..Q-03 confirmed by owner: three sign-in options (Google, email, phone); three cookie buttons (Customise, Necessary only, Accept all); staff-created orders are saved as Awaiting payment and paid by the customer through a website payment link. | Owner answers, 20 Dec 2026. |
 | D-17 | Messages inbox at launch: website chat and email. The "WhatsApp us" buttons open WhatsApp on the customer's phone, for questions only. WhatsApp Business API inbox moves to a later phase. | Q-04, owner choice. |
 | D-18 | Database region: Supabase Frankfurt (eu-central-1), with Cloudflare Hyperdrive pooling and edge caching for catalogue pages. Round trip measured from Kenya on 20 Dec 2026: Frankfurt 197 ms, London 200 ms, UAE 242 ms, Mumbai 248 ms (Kenya traffic routes via Europe). Dubai staff to Frankfurt is about 100 ms. Data stored in the EU counts as a cross-border transfer: the lawyer reviews it with Supabase's data processing agreement. | Q-05, owner asked for the region that serves both Dubai and Kenya. Frankfurt is fastest for Kenyan customers, who make almost all requests, and fine for Dubai staff. |
+| D-19 | Screens with no design (admin Customers, admin general Settings, admin Legal pages list) are built from the existing admin components, then shown to the owner for review. | Q-08, owner choice. |
+| D-20 | Staff sign in with work email + password + authenticator code only. No Google Workspace SSO for now. Test A-02 is N/A until SSO is added; instead the admin sign-in offers no Google option. | Q-09, owner has no Google Workspace. |
 
 ## Open questions for the owner
 
@@ -37,5 +39,5 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | Q-05 | **Answered (Frankfurt confirmed 20 Dec), see D-18.** Supabase has no African region. Proposed: Frankfurt (eu-central-1), recorded as a cross-border transfer for the ODPC review. | flows.md, Data protection duties |
 | Q-06 | The order lifecycle diagram didn't come through in the Markdown export (only its caption). Please send it as an image if it adds rules beyond the text. | flows.md, Shipping & pricing rules |
 | Q-07 | **Answered, see D-15.** Cart shows "7-day returns" under the pay button. That's a specific policy promise not in flows.md (refunds follow the Returns & Refunds policy). Confirm 7 days, or show "Easy returns" with a link to the policy. | Screen 4, cart |
-| Q-08 | Admin nav shows Customers and Settings, and flows.md has legal pages edited in admin, but there are no designs for these screens. Build from existing admin components, or design first? | screens.md |
-| Q-09 | Staff Google SSO needs Google Workspace on the company domain. Do you have it? If not, staff use email + password + 2FA only. | flows.md, Staff sign-in |
+| Q-08 | **Answered, see D-19.** Admin nav shows Customers and Settings, and flows.md has legal pages edited in admin, but there are no designs for these screens. Build from existing admin components, or design first? | screens.md |
+| Q-09 | **Answered, see D-20.** Staff Google SSO needs Google Workspace on the company domain. Do you have it? If not, staff use email + password + 2FA only. | flows.md, Staff sign-in |

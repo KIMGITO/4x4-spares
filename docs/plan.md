@@ -1,6 +1,6 @@
 # Build plan
 
-Status: **waiting for owner approval** before Phase 1.
+Status: **approved 20 Dec 2026**. Phase 1 in progress.
 Screens, routes and test IDs per screen: `docs/screens.md`. Rules: `CLAUDE.md`, `docs/flows.md`.
 
 ## Summary
@@ -42,7 +42,6 @@ Keys go in Cloudflare secrets and a local `.env` that is never committed.
 | Africa's Talking | Username, API key, approved sender ID | Phase 3 | Sender ID approval can take days: start now |
 | Resend | API key, domain verified (DNS records) | Phase 3 | For password reset, receipts, quotes |
 | Paystack | Kenyan business account, test keys now, live keys before launch, M-Pesa channel enabled | Phase 4 | Business verification (KYC) can take days: start now |
-| Google Workspace | Company domain for staff SSO | Phase 5 | See Q-09 |
 | Plausible | Site added (or GA4 if you prefer) | Phase 7 | |
 
 ## Waiting on you

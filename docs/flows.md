@@ -140,7 +140,7 @@ The admin is a separate, staff-only area; every action that changes money, price
 
 ### Staff sign-in
 
-1. Work email + password, or **Sign in with Google Workspace** limited to the company domain.
+1. Work email + password, or **Sign in with Google Workspace** limited to the company domain. *(Launch: email + password only; Workspace SSO added later. See decisions D-20.)*
 2. Second step: 6-digit code from an authenticator app (SMS as backup only). Backup codes are issued once at setup.
 3. Optional “trust this device for 30 days”; trusted devices are listed under Active sessions and can be revoked.
 4. 5 failed attempts → account locked for 15 minutes and the owner is emailed.

@@ -27,7 +27,7 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | C-21 | Cookies | No analytics or marketing requests are made (check browser network tab) | | Not run | |
 | C-22 | Cookies | Analytics stops after withdrawal; choice saved with date | | Not run | |
 | A-01 | Admin sign-in | Cannot enter admin | | Not run | |
-| A-02 | Admin sign-in | Rejected: only company domain allowed | | Not run | |
+| A-02 | Admin sign-in | Rejected: only company domain allowed | | N/A | No Workspace SSO at launch (D-20). Check instead: admin sign-in shows no Google option. |
 | A-03 | Admin roles | Price fields read-only; server rejects a forced price change | | Not run | |
 | A-04 | Refunds | Asks for a fresh 2FA code; refund appears in Payments and the audit log | | Not run | |
 | A-05 | Session | Signed out; must sign in with 2FA again | | Not run | |
