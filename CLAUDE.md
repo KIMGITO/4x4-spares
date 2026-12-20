@@ -84,7 +84,7 @@ Allowed motion: simple hover colour changes and a 150–200 ms fade for menus an
 - **Africa's Talking** for SMS codes and order updates.
 
 **Auth: Better Auth**
-- Customers: Google (first), email + password (Argon2id, min 8 chars, breached-password check), phone + 6-digit SMS code (10 min expiry, 5 tries then a 15 min lock).
+- Customers: Google (first), email + password (bcrypt cost 11, 8 to 64 characters, breached-password check), phone + 6-digit SMS code (10 min expiry, 5 tries then a 15 min lock).
 - Staff: email + password or Google Workspace limited to the company domain; TOTP 2FA required (SMS backup, one-time backup codes); roles Owner, Manager, Sales, Stock; database sessions with 30 min idle sign-out, active sessions list and remote sign-out; trusted device 30 days.
 
 **Payments and content**

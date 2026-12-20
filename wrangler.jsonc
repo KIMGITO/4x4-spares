@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "pc4x4-store",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference for OpenNext caching; must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "pc4x4-store" }
+  ],
+  "r2_buckets": [
+    // Create first: wrangler r2 bucket create pc4x4-store-opennext-cache
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" }
+  ],
+  "hyperdrive": [
+    // Create first, pointing at the Supabase (Frankfurt) direct connection string:
+    //   wrangler hyperdrive create pc4x4-db --connection-string="postgresql://..."
+    // then replace the id below. For `pnpm preview`, set the local database in the environment:
+    //   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="$DATABASE_URL"
+    { "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }
+  ],
+  "images": {
+    // next/image optimisation through Cloudflare Images.
+    "binding": "IMAGES"
+  },
+  "observability": { "enabled": true }
+}

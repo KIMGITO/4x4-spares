@@ -1,6 +1,6 @@
 # Build plan
 
-Status: **approved 20 Dec 2026**. Phase 1 in progress.
+Status: **approved 20 Dec 2026**. Phase 1 (foundation) built 20 Dec 2026; Phase 2 next.
 Screens, routes and test IDs per screen: `docs/screens.md`. Rules: `CLAUDE.md`, `docs/flows.md`.
 
 ## Summary

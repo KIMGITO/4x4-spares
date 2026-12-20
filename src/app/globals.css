@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: the only colours, type sizes and radii the app may use.
+ * Source: CLAUDE.md section 4 and design/screens/0-style-guide.png.
+ * Tailwind's default palette is removed (--color-*: initial) so off-palette
+ * classes such as bg-zinc-50 do not exist.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Brand */
+  --color-red-50: #fde8e8; /* icon tiles, soft highlights, red tag background */
+  --color-red-600: #e1000b; /* brand: primary buttons, sale prices */
+  --color-red-700: #b00009; /* hover / pressed red, red tag text */
+
+  /* Blacks */
+  --color-black-950: #0a0a0a; /* top bar, footer, admin sidebar */
+  --color-black-900: #141414; /* nav bar, secondary buttons, main text */
+  --color-black-800: #262626; /* "Secured by Paystack" chip, dividers on black */
+
+  /* Greys */
+  --color-gray-50: #f9fafb; /* subtle panels */
+  --color-gray-100: #f3f4f6; /* page background */
+  --color-gray-200: #e5e7eb; /* card borders, dividers */
+  --color-gray-300: #d1d5db; /* input borders */
+  --color-gray-400: #9ca3af; /* footer text, icons on black */
+  --color-gray-450: #c9cdd3; /* muted text on black (admin sidebar) */
+  --color-gray-500: #6b7280; /* secondary text */
+  --color-gray-700: #374151; /* body text */
+
+  /* Status */
+  --color-green-50: #f0fdf4; /* success panel background */
+  --color-green-100: #dcfce7; /* green tag background */
+  --color-green-200: #bbf7d0; /* success panel border */
+  --color-green-500: #1faf55; /* WhatsApp (questions only) */
+  --color-green-700: #15803d; /* in stock, success text */
+  --color-amber-100: #fef3c7; /* amber tag background */
+  --color-amber-700: #b45309; /* low stock, warnings */
+  --color-amber-800: #92400e; /* amber tag text */
+  --color-blue-100: #dbeafe; /* blue tag background (admin "Packed") */
+  --color-blue-700: #1d4ed8; /* blue tag text */
+
+  /* Type: Saira for headings and prices, Inter for body and UI */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-saira), var(--font-inter), sans-serif;
+
+  --text-*: initial;
+  --text-display: 60px;
+  --text-display--line-height: 62px;
+  --text-h1: 40px;
+  --text-h1--line-height: 46px;
+  --text-h2: 28px;
+  --text-h2--line-height: 34px;
+  --text-h3: 20px;
+  --text-h3--line-height: 26px;
+  --text-price: 20px;
+  --text-price--line-height: 26px;
+  --text-body-l: 18px;
+  --text-body-l--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body-s: 14px;
+  --text-body-s--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-overline: 13px;
+  --text-overline--line-height: 16px;
+  --text-overline--letter-spacing: 0.14em;
+  --text-tag: 11px; /* product badges (GENUINE, IN STOCK) */
+  --text-tag--line-height: 14px;
+
+  /* Radius: 4, 8, 12, 18. Pill (rounded-full) only for filter chips and toggles. */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Layout */
+  --container-content: 1280px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-gray-100 font-sans text-body text-black-900 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Allowed motion is a short fade; nothing moves for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

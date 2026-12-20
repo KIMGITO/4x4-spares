@@ -1,0 +1,8 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  # Cloudflare toolchain (wrangler, OpenNext) needs these binaries.
+  esbuild: true
+  workerd: true
+  prisma: true
+  "@prisma/engines": true

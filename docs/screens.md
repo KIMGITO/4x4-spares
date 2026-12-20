@@ -4,7 +4,7 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 
 | # | Screen | Design file | Route | Phase | Test IDs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Style guide | `design/screens/0-style-guide.png` | `/styleguide (dev only, noindex)` | 1 | — | Not started |
+| 0 | Style guide | `design/screens/0-style-guide.png` | `/styleguide` (component gallery, noindex) | 1 | — | Built |
 | 1 | Home (desktop) | `design/screens/1-home-desktop.png` | `/ke` | 2 | C-01, C-02 | Not started |
 | 2 | Shop (parts) | `design/screens/2-shop-desktop.png` | `/ke/shop, /ke/[category], /ke/vehicles/[model]` | 2 | C-01, C-02 | Not started |
 | 3 | Product | `design/screens/3-product-desktop.png` | `/ke/[category]/[slug]` | 2 | C-08 (estimate) | Not started |
@@ -42,5 +42,7 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 | A13 | FAQs (admin) | `design/screens/A13-admin-faqs.png` | `/admin/content/faqs` | 6 | A-10 | Not started |
 | A14 | Reviews moderation | `design/screens/A14-admin-reviews.png` | `/admin/reviews` | 6 | C-20 | Not started |
 | A15 | Analytics | `design/screens/A15-admin-analytics.png` | `/admin/analytics` | 7 | C-22 (consent rates) | Not started |
+
+Phase 1 also built the shared layout used by every screen: public header (top bar, search, account/wishlist/cart, category nav), mobile header, menu and tab bar, red "Can't find your part?" band, footer, and the admin shell (sidebar, top bar, page header). Screens 1 to 21 and A0 to A15 stay "Not started" until their own pages are built.
 
 Not designed yet (see docs/decisions.md Q-08): admin Customers, admin general Settings, admin Legal pages list (editing uses the blog editor, A12).

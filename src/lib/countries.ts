@@ -1,0 +1,27 @@
+import type { CurrencyCode } from "./money";
+
+/**
+ * Countries the store can serve. Only Kenya is live; Uganda and Tanzania are
+ * added here (plus their settings in the database) without a rebuild of pages.
+ */
+export interface Country {
+  readonly code: string;
+  readonly name: string;
+  readonly currency: CurrencyCode;
+  /** BCP 47 locale for hreflang and number formatting. */
+  readonly locale: string;
+}
+
+export const COUNTRIES = {
+  ke: { code: "ke", name: "Kenya", currency: "KES", locale: "en-KE" },
+} as const satisfies Record<string, Country>;
+
+export type CountryCode = keyof typeof COUNTRIES;
+
+export const DEFAULT_COUNTRY: CountryCode = "ke";
+
+export const COUNTRY_CODES = Object.keys(COUNTRIES) as readonly CountryCode[]; // keys of a const object are exactly CountryCode
+
+export function isCountryCode(value: string): value is CountryCode {
+  return Object.hasOwn(COUNTRIES, value);
+}

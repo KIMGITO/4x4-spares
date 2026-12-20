@@ -28,7 +28,7 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | C-22 | Cookies | Analytics stops after withdrawal; choice saved with date | | Not run | |
 | A-01 | Admin sign-in | Cannot enter admin | | Not run | |
 | A-02 | Admin sign-in | Rejected: only company domain allowed | | N/A | No Workspace SSO at launch (D-20). Check instead: admin sign-in shows no Google option. |
-| A-03 | Admin roles | Price fields read-only; server rejects a forced price change | | Not run | |
+| A-03 | Admin roles | Price fields read-only; server rejects a forced price change | 2026-12-20 | Not run | Partial: the role map denies Sales `price:update` (unit test, tests/unit/permissions.test.ts, pass). The UI and server rejection are tested when product editing is built (Phase 5). |
 | A-04 | Refunds | Asks for a fresh 2FA code; refund appears in Payments and the audit log | | Not run | |
 | A-05 | Session | Signed out; must sign in with 2FA again | | Not run | |
 | A-06 | Products | Product saved as Quote required automatically, with a warning | | Not run | |
@@ -37,4 +37,13 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | A-09 | Blog security | Script is removed or shown as text; never runs | | Not run | |
 | A-10 | FAQs | Public FAQ page reflects the new order; hidden item gone; FAQ structured data updated | | Not run | |
 | A-11 | Legal pages | Version number and last-updated date shown; cookie banner asks again | | Not run | |
-| A-12 | Audit log | Not possible for any role | | Not run | |
+| A-12 | Audit log | Not possible for any role | 2026-12-20 | Pass | Database trigger rejects UPDATE, DELETE and TRUNCATE for every user (tests/db/audit-log.test.ts); no role has an audit edit/delete permission (tests/unit/permissions.test.ts). Re-run once the admin audit screen exists (Phase 5). |
+
+## Foundation checks (Phase 1, not in the flows.md test plan)
+
+| Check | Date run | Result | Notes |
+| --- | --- | --- | --- |
+| Unit tests (money, permissions, components, helpers, password hashing, audit log) | 2026-12-20 | Pass | 23 tests, `pnpm test` |
+| E2E smoke: `/` redirects to `/ke`, one H1, 404 for unknown country, admin redirect + noindex, robots.txt, security headers, no "Order via WhatsApp" | 2026-12-20 | Pass | 14 tests (desktop + mobile), `pnpm test:e2e` |
+| Lint, typecheck, production build | 2026-12-20 | Pass | `pnpm lint`, `pnpm typecheck`, `pnpm build` |
+| Cloudflare runtime (local workerd, `opennextjs-cloudflare preview`): `/` → `/ke`, `/ke` 200, `/zz` and `/ke/nope` 404, admin redirect, sign-up writes to the database with a bcrypt hash and role customer, wrong password refused (401), right password signs in | 2026-12-20 | Pass | Test account deleted afterwards |

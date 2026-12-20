@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-20: Phase 1, foundation
+- Next.js 16.5 (React 19, TypeScript, Cache Components) with Tailwind v4 holding only the design tokens; Saira and Inter self-hosted.
+- Shared components: Button/ButtonLink, Badge, StatusTag (no dots), Input, Select, Textarea, Toggle, Card, Container, SectionHeading, IconTile, FeatureTile, Icon set (fixed list), Logo, PaymentLogos, ProductCard.
+- Layout: public header (top bar, search, account/wishlist/cart, category nav), mobile menu and tab bar, red "Can't find your part?" band, footer; admin shell with sidebar, top bar and page header.
+- Routing: `/` redirects to `/ke`; country layout validates the country (404 otherwise); `/styleguide` component gallery (screen 0).
+- Data: Prisma 7 schema and first migration (Better Auth tables with phone, 2FA and admin fields; rate limits; store settings per country; append-only audit log with trigger); SAMPLE seed.
+- Auth: Better Auth configured (email + bcrypt, phone codes, TOTP 2FA, role map Owner/Manager/Sales/Stock, breached-password check); admin guard on the server plus a proxy redirect for signed-out visitors.
+- Security headers (HSTS, nosniff, frame deny, referrer, permissions); robots.txt blocks admin, account, cart, checkout.
+- Cloudflare: OpenNext config and wrangler.jsonc (R2 cache, Hyperdrive, Images); CI workflow.
+- Cloudflare fixes found by running the build in Cloudflare's runtime: Prisma client generated for workerd (plus a Node client for scripts), bcrypt instead of Argon2, real 404 for unknown countries through the proxy, branded not-found page.
+- Tests: 23 unit/DB tests and 14 e2e smoke tests passing; Cloudflare runtime check passing; A-12 passes.
+
 ## 2026-12-20
 - Project set up as its own repo; flows document saved as `docs/flows.md`.
 - Stack confirmed: React + Next.js on Cloudflare, Supabase Postgres (Frankfurt), Prisma, Better Auth, Zustand, Paystack, Resend, Africa's Talking.

@@ -1,0 +1,171 @@
+// 4x4 Parts Connect database schema.
+// Phase 1: auth (Better Auth + phone, 2FA and admin plugins), store settings, audit log.
+// Catalogue, orders, quotes, payments and content are added by later phases as migrations.
+// Tables and columns are snake_case in Postgres; Prisma fields are camelCase.
+
+// App client (Next.js dev, build and Cloudflare Workers). Workers cannot compile WebAssembly
+// from bytes, so this runtime imports the query engine as a module; Turbopack handles that in dev.
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+  runtime      = "workerd"
+}
+
+// Same schema for plain Node scripts (seed, database tests), which cannot import "*.wasm?module".
+generator nodeClient {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma-node"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Auth (Better Auth) ----------
+
+model User {
+  id                  String    @id
+  name                String
+  email               String    @unique
+  emailVerified       Boolean   @default(false) @map("email_verified")
+  image               String?
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+  // phone-number plugin
+  phoneNumber         String?   @unique @map("phone_number")
+  phoneNumberVerified Boolean?  @default(false) @map("phone_number_verified")
+  // two-factor plugin (required for every staff account)
+  twoFactorEnabled    Boolean?  @default(false) @map("two_factor_enabled")
+  // admin plugin: "customer", or a staff role from src/server/auth/permissions.ts
+  role                String?   @default("customer")
+  banned              Boolean?  @default(false)
+  banReason           String?   @map("ban_reason")
+  banExpires          DateTime? @map("ban_expires")
+
+  sessions   Session[]
+  accounts   Account[]
+  twoFactors TwoFactor[]
+
+  @@index([role])
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime @map("expires_at")
+  token          String   @unique
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  ipAddress      String?  @map("ip_address")
+  userAgent      String?  @map("user_agent")
+  userId         String   @map("user_id")
+  impersonatedBy String?  @map("impersonated_by")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model TwoFactor {
+  id                      String    @id
+  secret                  String
+  backupCodes             String    @map("backup_codes")
+  userId                  String    @map("user_id")
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0) @map("failed_verification_count")
+  lockedUntil             DateTime? @map("locked_until")
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("two_factor")
+}
+
+/// Rate limits live in the database: Workers instances share no memory.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt @map("last_request")
+
+  @@map("rate_limit")
+}
+
+// ---------- Store ----------
+
+/// Store details per country (header, footer, contact). Admin-editable; seed rows are SAMPLE.
+model StoreSettings {
+  countryCode    String   @id @map("country_code")
+  storeName      String   @map("store_name")
+  location       String
+  topBarMessage  String   @map("top_bar_message")
+  footerBlurb    String   @map("footer_blurb")
+  phoneDisplay   String   @map("phone_display")
+  /// International format without "+", for wa.me links (questions only).
+  whatsappNumber String   @map("whatsapp_number")
+  email          String
+  /// True while the values are placeholders from the seed, not owner-confirmed.
+  isSample       Boolean  @default(true) @map("is_sample")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("store_settings")
+}
+
+// ---------- Audit ----------
+
+/// Every sign-in and every change to orders, prices, refunds, content and settings.
+/// Append-only: a database trigger rejects UPDATE and DELETE for everyone (test A-12).
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  at        DateTime @default(now())
+  /// Plain values, no foreign key: users can still be deleted (data protection) and history stays intact.
+  actorId   String?  @map("actor_id")
+  actorName String?  @map("actor_name")
+  actorRole String?  @map("actor_role")
+  /// e.g. "order.refund", "price.update", "staff.sign_in"
+  action    String
+  entity    String?
+  entityId  String?  @map("entity_id")
+  /// Amount, reason, before/after values.
+  details   Json?
+  ipAddress String?  @map("ip_address")
+
+  @@index([at])
+  @@index([entity, entityId])
+  @@index([actorId])
+  @@map("audit_log")
+}

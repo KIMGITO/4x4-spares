@@ -1,7 +1,27 @@
+# dependencies
 node_modules/
-.env*
-!.env.example
+# next / cloudflare build output
 .next/
 .open-next/
 .wrangler/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+# env and secrets (.env.example is committed)
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+# misc
+.DS_Store
+*.log
+# design kit build output
 design/source-kit/fg/html/
+
+# generated Prisma client (pnpm postinstall runs prisma generate)
+src/generated/
