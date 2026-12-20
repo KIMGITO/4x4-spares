@@ -17,6 +17,9 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-08 | Stack: React + Next.js on Cloudflare Workers, Supabase Postgres (database only), Prisma, Better Auth, Zustand, Resend, Africa's Talking, R2, Turnstile. Full detail in CLAUDE.md section 6. | Owner's choices. Better Auth replaces Auth.js because phone OTP, TOTP 2FA, roles and DB sessions come built in. |
 | D-09 | Passwords are hashed with Argon2id, not Better Auth's default scrypt. | flows.md allows only bcrypt or Argon2. |
 | D-10 | Code rules: components first, DRY, Zustand for client state only, no Claude attribution on commits. | Owner rules. |
+| D-11 | Payment marks use the owner's logo files (`design/logo/payments/`: mpesa, visa, mastercard), always on a white tile, through one shared helper. Used in the footer, product price card, cart payment options and admin Payment methods. | Owner supplied the logos. On black they're unreadable, so they always sit on white. For the live site, swap in the official SVG files from Safaricom, Visa and Mastercard for sharp rendering. |
+| D-12 | Admin Payments: removed the "Airtel Money, not offered (off)" toggle. | Rule: Paystack M-Pesa and card only. An off switch invites someone to turn it on. |
+| D-13 | Product page: "Lipa na M-Pesa accepted" changed to "M-Pesa or card, through Paystack". | Lipa na M-Pesa is Safaricom's own till and paybill service. Payments here go through Paystack. |
 
 ## Open questions for the owner
 
@@ -28,3 +31,4 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | Q-04 | The WhatsApp inbox in Messages needs the WhatsApp Business (Meta Cloud) API: another account and phone number. Confirm, or start with website chat and email only. | flows.md, Messages |
 | Q-05 | Supabase has no African region. Proposed: Frankfurt (eu-central-1), recorded as a cross-border transfer for the ODPC review. | flows.md, Data protection duties |
 | Q-06 | The order lifecycle diagram didn't come through in the Markdown export (only its caption). Please send it as an image if it adds rules beyond the text. | flows.md, Shipping & pricing rules |
+| Q-07 | Cart shows "7-day returns" under the pay button. That's a specific policy promise not in flows.md (refunds follow the Returns & Refunds policy). Confirm 7 days, or show "Easy returns" with a link to the policy. | Screen 4, cart |

@@ -11,3 +11,4 @@ Change log
   Footer: removed "Become a partner", added "Cookie settings". Request a part: WhatsApp card is for questions.
   Checkout: exchange rate locked for the order while paying; heavy-item card uses truck icon, not WhatsApp.
   Request a part step 3: pay on the website by M-Pesa or card.
+- 20 Dec 2026: Real payment logos (design/logo/payments) via paylogo()/paylogos() helpers; Airtel Money toggle removed from admin Payments.
