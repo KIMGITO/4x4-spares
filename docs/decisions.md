@@ -27,6 +27,7 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-18 | Database region: Supabase Frankfurt (eu-central-1), with Cloudflare Hyperdrive pooling and edge caching for catalogue pages. Round trip measured from Kenya on 20 Dec 2026: Frankfurt 197 ms, London 200 ms, UAE 242 ms, Mumbai 248 ms (Kenya traffic routes via Europe). Dubai staff to Frankfurt is about 100 ms. Data stored in the EU counts as a cross-border transfer: the lawyer reviews it with Supabase's data processing agreement. | Q-05, owner asked for the region that serves both Dubai and Kenya. Frankfurt is fastest for Kenyan customers, who make almost all requests, and fine for Dubai staff. |
 | D-19 | Screens with no design (admin Customers, admin general Settings, admin Legal pages list) are built from the existing admin components, then shown to the owner for review. | Q-08, owner choice. |
 | D-20 | Staff sign in with work email + password + authenticator code only. No Google Workspace SSO for now. Test A-02 is N/A until SSO is added; instead the admin sign-in offers no Google option. | Q-09, owner has no Google Workspace. |
+| D-21 | Mobile home (screen 6): the same red-band fix as D-02 (Request a part, then WhatsApp for questions); "Secure M-Pesa" changed to "Secure payment"; top strip says "Pay with M-Pesa or card"; footer gains payment logos and Terms, Privacy, Returns, Cookie settings links. | Missed on mobile in the first pass. Same rules as D-02, D-05, D-11. |
 
 ## Open questions for the owner
 
