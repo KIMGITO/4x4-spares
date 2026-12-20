@@ -4,16 +4,12 @@ import {
   type InputHTMLAttributes,
   type ReactElement,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
   useId,
 } from "react";
 import { cn } from "@/lib/cn";
-import { Icon } from "./icon";
-
-/** Shared look for every text control (style guide: Inputs). Error state uses the brand red border. */
-const controlClass =
-  "w-full rounded-sm border border-gray-300 bg-white px-3 text-body-s text-black-900 placeholder:text-gray-500 transition-colors duration-150 hover:border-gray-500 focus:border-black-900 focus:outline-none aria-invalid:border-red-600 disabled:bg-gray-100";
+import { controlClass } from "./control";
+import { Dropdown, type DropdownProps } from "./dropdown";
 
 interface FieldProps {
   readonly label: string;
@@ -26,6 +22,8 @@ interface FieldProps {
 
 export interface FieldIds {
   readonly id: string;
+  /** Id of the visible label, for controls that label themselves with aria-labelledby. */
+  readonly labelId: string;
   readonly describedBy?: string;
   readonly invalid: boolean;
 }
@@ -33,14 +31,15 @@ export interface FieldIds {
 /** Label, control, then hint or error. Every form control goes through this. */
 export function Field({ label, hint, error, className, children }: FieldProps): ReactElement {
   const id = useId();
+  const labelId = `${id}-label`;
   const noteId = `${id}-note`;
   const note = error ?? hint;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-label font-semibold text-gray-700">
+      <label id={labelId} htmlFor={id} className="text-label font-semibold text-gray-700">
         {label}
       </label>
-      {children({ id, describedBy: note ? noteId : undefined, invalid: Boolean(error) })}
+      {children({ id, labelId, describedBy: note ? noteId : undefined, invalid: Boolean(error) })}
       {note ? (
         <p id={noteId} className={cn("text-label", error ? "text-red-600" : "text-gray-500")}>
           {note}
@@ -75,28 +74,16 @@ export function Input({ label, hint, error, fieldClassName, className, ...props 
   );
 }
 
-export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, LabelledProps {}
+export interface SelectProps
+  extends Omit<DropdownProps, "label" | "labelledBy" | "id" | "describedBy" | "invalid">,
+    LabelledProps {}
 
-export function Select({ label, hint, error, fieldClassName, className, children, ...props }: SelectProps): ReactElement {
+/** Labelled Dropdown (searchable when it has more than 6 options). Every select in the app uses this or Dropdown. */
+export function Select({ label, hint, error, fieldClassName, ...props }: SelectProps): ReactElement {
   return (
     <Field label={label} hint={hint} error={error} className={fieldClassName}>
-      {({ id, describedBy, invalid }) => (
-        <div className="relative">
-          <select
-            id={id}
-            aria-describedby={describedBy}
-            aria-invalid={invalid || undefined}
-            className={cn(controlClass, "h-11 appearance-none pr-9", className)}
-            {...props}
-          >
-            {children}
-          </select>
-          <Icon
-            name="chevronDown"
-            size={16}
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
-          />
-        </div>
+      {({ id, labelId, describedBy, invalid }) => (
+        <Dropdown id={id} label={label} labelledBy={labelId} describedBy={describedBy} invalid={invalid} {...props} />
       )}
     </Field>
   );

@@ -4,6 +4,7 @@ import {
   Box,
   Calendar,
   Car,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -104,6 +105,8 @@ const ICONS = {
   users: Users,
   bolt: Zap,
   cart: ShoppingCart,
+  /** Plain tick: selected option in a dropdown. */
+  tick: Check,
 } satisfies Record<string, LucideIcon>;
 
 const WHATSAPP = "whatsapp";

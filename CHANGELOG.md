@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20: Shared Dropdown component (D-39)
+- New `Dropdown` (`src/components/ui/dropdown.tsx`): one button + listbox used for every dropdown. More than 6 options adds a search box that filters as you type; arrows, Enter, Escape, Tab and outside click handled; posts its value through a hidden input so it works in plain forms; `submitOnChange` for "Sort by".
+- `Select` is now the labelled Dropdown (takes `options`); the header's category picker uses Dropdown. Style guide shows a searchable (8 makes) and a short (Sort by) example.
+- Tests: 7 new Dropdown/Select tests; 30/30 unit tests pass.
+
 ## 2026-12-20: Owner answers before Phase 2
 - Q-06, Q-10 and Q-11 answered (D-36 to D-38): Managers may edit shipping settings; the newsletter sign-up is kept and will be built with consent and double opt-in; no lifecycle diagram, flows.md text rules apply.
 - Pricing basis D-40, D-41: duty on item + shipping (CIF); shown prices include VAT, checkout adds duty and VAT on the duty for Dubai items only.

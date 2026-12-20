@@ -44,6 +44,20 @@ const SAMPLE_PRODUCTS: readonly ProductCardData[] = [
 ];
 /* eslint-enable ts-patterns/no-magic-numbers */
 
+/** More than 6 options, so the dropdown shows a search box (D-39). */
+const STYLEGUIDE_MAKES = ["Toyota", "Nissan", "Mitsubishi", "Isuzu", "Subaru", "Mazda", "Suzuki", "Lexus"].map((name) => ({
+  value: name.toLowerCase(),
+  label: name,
+}));
+
+/** 6 or fewer options: a plain list. */
+const STYLEGUIDE_SORT = [
+  { value: "featured", label: "Featured" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
+  { value: "newest", label: "Newest" },
+];
+
 const ICON_NAMES: readonly IconName[] = [
   "search", "user", "heart", "cart", "menu", "truck", "pin", "phone", "whatsapp", "shield", "support",
   "return", "lock", "check", "chevronRight", "chevronDown", "car", "upload", "globe", "star", "minus",
@@ -110,12 +124,10 @@ export default function StyleguidePage(): ReactElement {
       </div>
 
       <Section title="Inputs">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-4">
           <Input label="Chassis no." placeholder="e.g. GRJ150" />
-          <Select label="Make" defaultValue="toyota">
-            <option value="toyota">Toyota</option>
-            <option value="nissan">Nissan</option>
-          </Select>
+          <Select label="Make" defaultValue="toyota" options={STYLEGUIDE_MAKES} hint="8 options: type to search" />
+          <Select label="Sort by" defaultValue="featured" options={STYLEGUIDE_SORT} />
           <Input label="Phone" placeholder="+254 7XX XXX XXX" error="Enter a Kenyan number starting +254" />
         </div>
         <ToggleDemo />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactElement } from "react";
 import { Logo } from "@/components/ui/brand";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { Dropdown } from "@/components/ui/dropdown";
 import { Container } from "@/components/ui/layout";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/tag";
@@ -121,20 +122,16 @@ interface SearchFormProps {
 /** Plain GET form: works without JavaScript. */
 function SearchForm({ action, categories, compact, className }: SearchFormProps): ReactElement {
   return (
-    <form action={action} method="get" role="search" className={cn("flex h-12 overflow-hidden rounded-sm border-2 border-red-600 bg-white", className)}>
+    <form action={action} method="get" role="search" className={cn("flex h-12 rounded-sm border-2 border-red-600 bg-white", className)}>
       {compact ? null : (
-        <label className="relative flex items-center border-r border-gray-300 bg-gray-100">
-          <span className="sr-only">Category</span>
-          <select name="category" defaultValue="" className="h-full appearance-none bg-transparent pr-9 pl-4 text-body-s text-gray-700 focus:outline-none">
-            <option value="">All categories</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <Icon name="chevronDown" size={14} className="pointer-events-none absolute right-3 text-gray-500" />
-        </label>
+        <Dropdown
+          name="category"
+          label="Category"
+          defaultValue=""
+          options={[{ value: "", label: "All categories" }, ...categories.map((c) => ({ value: c.slug, label: c.name }))]}
+          className="rounded-l-xs border-r border-gray-300 bg-gray-100"
+          triggerClassName="h-full w-auto min-w-40 rounded-none border-0 bg-transparent pl-4 text-gray-700 hover:border-0"
+        />
       )}
       <label className="flex flex-1">
         <span className="sr-only">Search</span>
@@ -142,10 +139,10 @@ function SearchForm({ action, categories, compact, className }: SearchFormProps)
           type="search"
           name="q"
           placeholder={compact ? "Search parts or vehicle..." : "Search parts, vehicles, laptops or phones..."}
-          className="w-full px-4 text-body-s placeholder:text-gray-500 focus:outline-none"
+          className="w-full rounded-l-xs px-4 text-body-s placeholder:text-gray-500 focus:outline-none"
         />
       </label>
-      <button type="submit" className="flex items-center gap-2 bg-red-600 px-4 font-bold text-white hover:bg-red-700 md:px-6">
+      <button type="submit" className="flex items-center gap-2 rounded-r-xs bg-red-600 px-4 font-bold text-white hover:bg-red-700 md:px-6">
         <Icon name="search" size={18} strokeWidth={2.2} />
         <span className={compact ? "sr-only" : "text-body"}>Search</span>
       </button>
