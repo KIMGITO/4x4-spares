@@ -35,3 +35,19 @@ export function findVehicleByChassis<T extends Pick<VehicleOption, "chassisCodes
 export function vehicleYears(vehicle: Pick<VehicleOption, "yearFrom" | "yearTo">): readonly number[] {
   return Array.from({ length: vehicle.yearTo - vehicle.yearFrom + 1 }, (_, index) => vehicle.yearTo - index);
 }
+
+/** How many makes page copy names before "and more" (keeps meta descriptions under 155 characters). */
+export const MAKES_IN_COPY = 4;
+
+/** Each make once, in vehicle sort order: [Toyota, Toyota, Lexus] -> [Toyota, Lexus]. The admin's sort order decides which come first. */
+export function vehicleMakes(vehicles: readonly Pick<VehicleOption, "make">[]): readonly string[] {
+  return [...new Set(vehicles.map((vehicle) => vehicle.make))];
+}
+
+/** Makes for page copy: "Toyota, Lexus and Nissan", or "Toyota, Lexus, Nissan, Mitsubishi and more" past the limit. */
+export function makesPhrase(makes: readonly string[], max: number = MAKES_IN_COPY): string {
+  if (makes.length === 0) return "all major makes";
+  if (makes.length > max) return `${makes.slice(0, max).join(", ")} and more`;
+  if (makes.length === 1) return makes[0] ?? "";
+  return `${makes.slice(0, -1).join(", ")} and ${makes.at(-1) ?? ""}`;
+}

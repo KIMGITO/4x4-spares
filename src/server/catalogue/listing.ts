@@ -2,7 +2,7 @@ import "server-only";
 import type { FilterOptions } from "@/components/catalogue/filter-panel";
 import type { CatalogueQuery } from "@/lib/catalogue-query";
 import type { CountryCode } from "@/lib/countries";
-import { findVehicleByChassis } from "@/lib/vehicles";
+import { findVehicleByChassis, vehicleMakes } from "@/lib/vehicles";
 import { buildListing, type Listing, type ListingScope } from "./filter";
 import { getCatalogue, getCategories, getVehicles, type VehicleInfo } from "./queries";
 
@@ -26,7 +26,7 @@ export async function loadListing(country: CountryCode, kind: "part" | "device",
     query,
     vehicle: vehicles.find((v) => v.slug === vehicleSlug),
     options: {
-      makes: [...new Set(vehicles.map((v) => v.make))],
+      makes: vehicleMakes(vehicles),
       categories: categories.filter((c) => c.kind === "part" && !c.parentSlug).map((c) => ({ slug: c.slug, name: c.name })),
       vehicles: vehicles.map((v) => ({ slug: v.slug, make: v.make, model: v.model, yearFrom: v.yearFrom, yearTo: v.yearTo, chassisCodes: v.chassisCodes })),
       brands: [...new Set(items.map((item) => item.brand))].sort((a, b) => a.localeCompare(b)),

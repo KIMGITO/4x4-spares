@@ -5,13 +5,13 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 | # | Screen | Design file | Route | Phase | Test IDs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Style guide | `design/screens/0-style-guide.png` | `/styleguide` (component gallery, noindex) | 1 | — | Built |
-| 1 | Home (desktop) | `design/screens/1-home-desktop.png` | `/ke` | 2 | C-01, C-02 | Not started |
-| 2 | Shop (parts) | `design/screens/2-shop-desktop.png` | `/ke/shop, /ke/[category], /ke/vehicles/[model]` | 2 | C-01, C-02 | In progress |
-| 3 | Product | `design/screens/3-product-desktop.png` | `/ke/[category]/[slug]` | 2 | C-08 (estimate) | In progress |
+| 1 | Home (desktop) | `design/screens/1-home-desktop.png` | `/ke` | 2 | C-01, C-02 | Built |
+| 2 | Shop (parts) | `design/screens/2-shop-desktop.png` | `/ke/shop, /ke/[category], /ke/vehicles/[model]` | 2 | C-01, C-02 | Built |
+| 3 | Product | `design/screens/3-product-desktop.png` | `/ke/[category]/[slug]` | 2 | C-08 (estimate) | Built |
 | 4 | Cart & checkout | `design/screens/4-cart-checkout-desktop.png` | `/ke/cart` | 4 | C-07, C-10, C-11, C-12, C-13 | Not started |
 | 5 | Request a part | `design/screens/5-request-part-desktop.png` | `/ke/request-a-part` | 4 | — | Not started |
-| 6 | Home (mobile) | `design/screens/6-home-mobile.png` | `/ke` | 2 | C-01 | Not started |
-| 7 | Laptops & phones | `design/screens/7-laptops-phones-desktop.png` | `/ke/laptops-phones` | 2 | C-03 | In progress |
+| 6 | Home (mobile) | `design/screens/6-home-mobile.png` | `/ke` | 2 | C-01 | Built |
+| 7 | Laptops & phones | `design/screens/7-laptops-phones-desktop.png` | `/ke/laptops-phones` | 2 | C-03 | Built |
 | 8 | Sign in (desktop) | `design/screens/8-sign-in-desktop.png` | `/ke/sign-in` | 3 | C-04 | Not started |
 | 9 | Sign in (mobile) | `design/screens/9-sign-in-mobile.png` | `/ke/sign-in` | 3 | C-04, C-05 | Not started |
 | 10 | Verify code (mobile) | `design/screens/10-verify-code-mobile.png` | `/ke/sign-in/verify` | 3 | C-05, C-06 | Not started |

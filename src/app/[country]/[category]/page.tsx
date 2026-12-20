@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { type ReactElement, Suspense } from "react";
 import { toCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
-import { pageMetadata } from "@/lib/seo";
-import { getCategories } from "@/server/catalogue/queries";
+import { fittingTitle, pageMetadata } from "@/lib/seo";
+import { makesPhrase, vehicleMakes } from "@/lib/vehicles";
+import { getCategories, getVehicles } from "@/server/catalogue/queries";
 import { ListingContent } from "../_catalogue/listing-content";
 import { ListingFallback } from "../_catalogue/listing-fallback";
 
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return {};
   const part = category.kind === "part";
   return pageMetadata({
-    title: category.seoTitle ?? (part ? `${category.name} for 4x4s in Kenya` : `${category.name} in Kenya`),
+    title: category.seoTitle ?? (part ? fittingTitle(`${category.name} for 4x4s in Kenya`, `${category.name} for 4x4s`) : fittingTitle(`${category.name} in Kenya`, category.name)),
     description:
       category.seoDescription ??
       (part
-        ? `Genuine ${category.name.toLowerCase()} for Toyota, Nissan, Mitsubishi, Isuzu and Subaru 4x4s. Filter by your vehicle; pay with M-Pesa or card.`
+        ? `${category.name} for ${makesPhrase(vehicleMakes(await getVehicles()))}. Filter by your vehicle; pay with M-Pesa or card.`
         : `New and ex-UK ${category.name.toLowerCase()} from Dubai, tested and covered by warranty. Pay with M-Pesa or card.`),
     path: paths(toCountryCode(country)).category(category.slug),
   });

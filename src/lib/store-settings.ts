@@ -9,6 +9,8 @@ export interface StoreSettings {
   readonly location: string;
   /** Top bar middle text, e.g. "Genuine 4x4 parts, Laptops & phones, Imported from Dubai". */
   readonly topBarMessage: string;
+  /** Brand line under the footer logo, e.g. "Quality parts. Trusted connections." Empty hides it. */
+  readonly tagline: string;
   /** Footer blurb under the logo. */
   readonly footerBlurb: string;
   /** Phone number as shown, e.g. "+254 7XX XXX XXX". */

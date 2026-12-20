@@ -15,6 +15,7 @@ import {
   SAMPLE_SHIPPING_SETTINGS,
   SAMPLE_VEHICLES,
   SAMPLE_ZONES,
+  RETIRED_SAMPLE_SLUGS,
   type SampleProduct,
 } from "./sample-data";
 
@@ -25,7 +26,8 @@ const SAMPLE_STORE_SETTINGS = {
   storeName: "4x4 Parts Connect",
   location: "Nairobi, Kenya",
   topBarMessage: "Genuine 4x4 parts, Laptops & phones, Imported from Dubai",
-  footerBlurb: "Genuine Japanese parts for 4x4s, SUVs and pickups, imported from Dubai and delivered across Kenya.",
+  tagline: "Quality parts. Trusted connections.",
+  footerBlurb: "Genuine and aftermarket parts for 4x4s, SUVs and pickups, sourced in Dubai and delivered across Kenya.",
   phoneDisplay: "+254 7XX XXX XXX",
   whatsappNumber: "254700000000",
   email: "hello@4x4partsconnect.co.ke",
@@ -161,6 +163,10 @@ async function main(): Promise<void> {
   try {
     // Never overwrite settings the owner has already confirmed.
     await db.storeSettings.upsert({ where: { countryCode: COUNTRY }, create: SAMPLE_STORE_SETTINGS, update: {} });
+    // Rows still marked SAMPLE get the owner's newer copy decisions (D-57, D-59); confirmed rows are left alone.
+    const { tagline, footerBlurb } = SAMPLE_STORE_SETTINGS;
+    await db.storeSettings.updateMany({ where: { countryCode: COUNTRY, isSample: true }, data: { tagline, footerBlurb } });
+    await db.product.deleteMany({ where: { slug: { in: [...RETIRED_SAMPLE_SLUGS] } } });
     const dutyIds = await seedShipping(db);
     await seedCatalogue(db, dutyIds);
     console.log(`Seeded SAMPLE store settings, shipping settings and ${SAMPLE_PRODUCTS.length} products for ${COUNTRY}.`);

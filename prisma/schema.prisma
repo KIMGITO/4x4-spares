@@ -133,6 +133,8 @@ model StoreSettings {
   storeName      String   @map("store_name")
   location       String
   topBarMessage  String   @map("top_bar_message")
+  /// Short brand line under the footer logo and in Organization data, e.g. "Quality parts. Trusted connections."
+  tagline        String   @default("")
   footerBlurb    String   @map("footer_blurb")
   phoneDisplay   String   @map("phone_display")
   /// International format without "+", for wa.me links (questions only).

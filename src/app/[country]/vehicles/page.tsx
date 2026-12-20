@@ -8,13 +8,14 @@ import { Card, Container } from "@/components/ui/layout";
 import { toCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
+import { makesPhrase, vehicleMakes } from "@/lib/vehicles";
 import { getVehicles } from "@/server/catalogue/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[country]/vehicles">): Promise<Metadata> {
   const { country } = await params;
   return pageMetadata({
     title: "Shop 4x4 parts by vehicle",
-    description: "Choose your Toyota, Nissan, Mitsubishi, Isuzu or Subaru to see only the parts that fit, or search by chassis number.",
+    description: `Parts for ${makesPhrase(vehicleMakes(await getVehicles()))}. Choose your vehicle to see only the parts that fit, or search by chassis number.`,
     path: paths(toCountryCode(country)).vehicles,
   });
 }

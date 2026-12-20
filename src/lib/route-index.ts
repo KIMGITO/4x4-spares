@@ -1,0 +1,44 @@
+/**
+ * Which catalogue URLs exist, for the proxy's 404 check (decisions D-34, D-42).
+ * The proxy runs before rendering, so it can still answer 404; a page cannot once streaming starts.
+ * The data comes from /api/catalogue/routes (cached); the proxy itself never opens a database
+ * connection, because Prisma cannot load inside the proxy on Cloudflare Workers.
+ */
+
+/** What /api/catalogue/routes returns. */
+export interface RouteIndexData {
+  readonly categories: readonly string[];
+  /** "brakes/prado-150-front-brake-pads": top-level category slug and product slug. */
+  readonly products: readonly string[];
+  readonly vehicles: readonly string[];
+}
+
+export interface RouteIndex {
+  readonly categories: ReadonlySet<string>;
+  readonly products: ReadonlySet<string>;
+  readonly vehicles: ReadonlySet<string>;
+}
+
+export function toRouteIndex(data: RouteIndexData): RouteIndex {
+  return { categories: new Set(data.categories), products: new Set(data.products), vehicles: new Set(data.vehicles) };
+}
+
+/** Country-level pages that exist as their own routes. Anything else under /ke/ must be a category. */
+export const COUNTRY_PAGES: ReadonlySet<string> = new Set(["shop", "vehicles", "laptops-phones", "deals", "search"]);
+
+/**
+ * True when a path under a country is a page that exists: /ke, /ke/shop, /ke/brakes,
+ * /ke/brakes/prado-150-front-brake-pads, /ke/vehicles/toyota-land-cruiser-prado-150.
+ */
+export function routeExists(segments: readonly string[], index: RouteIndex): boolean {
+  const [first, second, ...rest] = segments;
+  if (!first) return true;
+  if (first === "vehicles") return second === undefined || (index.vehicles.has(second) && rest.length === 0);
+  if (COUNTRY_PAGES.has(first)) return second === undefined;
+  if (!index.categories.has(first)) return false;
+  if (second === undefined) return true;
+  return rest.length === 0 && index.products.has(`${first}/${second}`);
+}
+
+/** Path of the endpoint that serves RouteIndexData. */
+export const ROUTE_INDEX_PATH = "/api/catalogue/routes";

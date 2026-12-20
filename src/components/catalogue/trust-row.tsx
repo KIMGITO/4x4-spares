@@ -12,7 +12,7 @@ export function TrustRow({ zones, className }: { readonly zones: readonly ZoneRu
     <ul className={cn("grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4", className)}>
       <li>
         <FeatureTile icon="shield" title="100% genuine parts" className="h-full">
-          <span className="hidden md:inline">Japanese OEM and trusted brands</span>
+          <span className="hidden md:inline">OEM and trusted brands</span>
         </FeatureTile>
       </li>
       <li>

@@ -17,15 +17,21 @@
     { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" }
   ],
   "hyperdrive": [
-    // Create first, pointing at the Supabase (Frankfurt) direct connection string:
+    // Create first, pointing at the Supabase (Ireland) session pooler connection string (D-44):
     //   wrangler hyperdrive create pc4x4-db --connection-string="postgresql://..."
     // then replace the id below. For `pnpm preview`, set the local database in the environment:
     //   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="$DATABASE_URL"
-    { "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }
+    { "binding": "HYPERDRIVE", "id": "29665ebd2abf4a6893b766d7cfc5f5a3" }
   ],
   "images": {
     // next/image optimisation through Cloudflare Images.
     "binding": "IMAGES"
+  },
+  "vars": {
+    // Public site address (canonical URLs, sitemap, auth). Change when the custom domain goes live.
+    "SITE_URL": "https://pc4x4-store.kimanthidennis02.workers.dev",
+    "BETTER_AUTH_URL": "https://pc4x4-store.kimanthidennis02.workers.dev"
+    // ALLOW_INDEXING is left unset until launch (D-43). BETTER_AUTH_SECRET is a secret: wrangler secret put.
   },
   "observability": { "enabled": true }
 }

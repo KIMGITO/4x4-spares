@@ -4,7 +4,7 @@ Dec 20, 2026 · @kim
 
 ## Overview
 
-4x4 Parts Connect is an online store that sells genuine Japanese 4x4 parts, laptops and phones to customers in Kenya, with stock sourced and shipped from Dubai. The site launches in Kenya (KES) and is built so new countries (Uganda, Tanzania) can be switched on later without a rebuild.
+4x4 Parts Connect is an online store that sells genuine and aftermarket 4x4 parts (Toyota, Lexus, Nissan, Mitsubishi, Mazda, Mercedes-Benz, Ford, Suzuki and more), laptops, and Samsung and Apple phones to customers in Kenya, with stock sourced and shipped from Dubai. The site launches in Kenya (KES) and is built so new countries (Uganda, Tanzania) can be switched on later without a rebuild.
 
 This document is the single reference for how every part of the system should behave. Developers build from it, testers verify against it, and the owner signs off with it.
 
@@ -38,7 +38,7 @@ A customer can browse and build a cart without an account, but must sign in to p
 
 1. Customer enters **make, model, year** (or chassis number) in “Find parts that fit your 4x4”, or types in the search bar (part name, part number, vehicle, laptop or phone model).
 2. Results show only items marked as fitting that vehicle; the chosen vehicle stays selected across pages until changed.
-3. Laptops & phones are filtered by type, brand, condition (new / ex-UK), RAM, storage and price.
+3. Laptops & phones are filtered by type, brand, condition (new / ex-UK), RAM, storage and price. Phones are Samsung and Apple (iPhone) only.
 4. A signed-in customer can save vehicles to **My garage**; the shop then pre-filters to the selected vehicle.
 5. If nothing fits, the customer uses **Request a part** or WhatsApp (see below).
 
@@ -113,7 +113,7 @@ The order cannot reach packing without a paid price; a declined or expired quote
 Order total = items + international shipping + import duty & VAT (estimate) + clearing & handling + local delivery − discounts.
 
 - **Chargeable weight** = the greater of actual weight and volumetric weight (L × W × H in cm ÷ the divisor the carrier uses, set by admin). Every product must store weight and box size; without them the item becomes *quote required*.
-- **Import duty & VAT are calculated from the duty % per category set by admin and included in the final price; any difference at customs is absorbed by the business, not charged to the customer.**
+- **Import duty & VAT are calculated from the duty % per category set by admin and included in the final price; any difference at customs is absorbed by the business, not charged to the customer.** Clarified 20 Dec 2026 (decisions D-40, D-41): duty = duty % × (item price + its share of the shipping from Dubai); the line adds VAT % on that duty; shown product prices already include VAT; Nairobi-stock items have no duty line.
 - **Laptops and phones** carry their own duty % and any device-specific fees as set by admin.
 - **Clearing & handling** = a fixed fee per order plus an optional % \[set by admin\].
 - **Local delivery** = by town/zone; pickup is free.

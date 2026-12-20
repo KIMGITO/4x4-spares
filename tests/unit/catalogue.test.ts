@@ -2,11 +2,13 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { catalogueHref, EMPTY_QUERY, PAGE_SIZE, parseCatalogueQuery, slugify, toSearchParams } from "@/lib/catalogue-query";
 import { pageList } from "@/lib/pagination";
+import { fittingTitle } from "@/lib/seo";
 import { paths } from "@/lib/paths";
-import { findVehicleByChassis, vehicleYears } from "@/lib/vehicles";
+import { findVehicleByChassis, makesPhrase, vehicleMakes, vehicleYears } from "@/lib/vehicles";
 import { cardBadge, stockText, toProductCard } from "@/server/catalogue/card";
 import { applyFilters, buildListing, type CatalogueItem, facetCounts, relatedItems, searchScore, storageMatches } from "@/server/catalogue/filter";
-import { routeExists } from "@/server/catalogue/route-index";
+import { routeExists, toRouteIndex } from "@/lib/route-index";
+import { PHONE_BRANDS, SAMPLE_CATEGORIES, SAMPLE_PRODUCTS, SAMPLE_VEHICLES } from "../../prisma/sample-data";
 import { cartCount, cartSubtotal, MAX_LINE_QUANTITY, useCartStore } from "@/stores/cart-store";
 
 function item(overrides: Partial<CatalogueItem> & Pick<CatalogueItem, "id" | "name">): CatalogueItem {
@@ -190,6 +192,44 @@ describe("vehicle finder helpers", () => {
   it("lists years newest first", () => {
     expect(vehicleYears({ yearFrom: 2020, yearTo: 2023 })).toEqual([2023, 2022, 2021, 2020]);
   });
+
+  it("skips vehicles with no chassis codes (makes the owner has not filled in yet)", () => {
+    expect(findVehicleByChassis([{ slug: "ranger", chassisCodes: [] }], "PX123")).toBeUndefined();
+  });
+});
+
+describe("makes in page copy (D-58)", () => {
+  it("lists each make once, in vehicle sort order", () => {
+    expect(vehicleMakes([{ make: "Toyota" }, { make: "Toyota" }, { make: "Lexus" }, { make: "Ford" }])).toEqual(["Toyota", "Lexus", "Ford"]);
+  });
+
+  it("names up to four makes, then says 'and more'", () => {
+    expect(makesPhrase(["Toyota"])).toBe("Toyota");
+    expect(makesPhrase(["Toyota", "Lexus", "Nissan"])).toBe("Toyota, Lexus and Nissan");
+    expect(makesPhrase(["Toyota", "Lexus", "Nissan", "Mitsubishi", "Mazda"])).toBe("Toyota, Lexus, Nissan, Mitsubishi and more");
+    expect(makesPhrase([])).toBe("all major makes");
+  });
+
+});
+
+describe("page titles fit without clipping", () => {
+  it("falls back to the shorter wording when the long one would be cut", () => {
+    expect(fittingTitle("Brakes for 4x4s in Kenya", "Brakes for 4x4s")).toBe("Brakes for 4x4s in Kenya");
+    expect(fittingTitle("Gearboxes & transmission for 4x4s in Kenya", "Gearboxes & transmission for 4x4s")).toBe("Gearboxes & transmission for 4x4s");
+  });
+});
+
+describe("SAMPLE catalogue follows owner decisions", () => {
+  it("sells phones from Samsung and Apple only (D-60)", () => {
+    const phoneBrands = new Set(SAMPLE_PRODUCTS.filter((product) => product.deviceType === "phone").map((product) => product.brand));
+    expect([...phoneBrands].every((brand) => (PHONE_BRANDS as readonly string[]).includes(brand))).toBe(true);
+  });
+
+  it("covers the client's makes and has a gearbox category (D-58, D-61)", () => {
+    const makes = new Set(SAMPLE_VEHICLES.map((vehicle) => vehicle.make));
+    for (const make of ["Toyota", "Lexus", "Mazda", "Mercedes-Benz", "Ford", "Suzuki"]) expect(makes.has(make)).toBe(true);
+    expect(SAMPLE_CATEGORIES.some((category) => category.slug === "gearboxes-transmission")).toBe(true);
+  });
 });
 
 describe("pagination", () => {
@@ -205,7 +245,7 @@ describe("pagination", () => {
 });
 
 describe("proxy 404 check (D-42)", () => {
-  const index = { categories: new Set(["brakes"]), products: new Set(["brakes/pads"]), vehicles: new Set(["prado"]) };
+  const index = toRouteIndex({ categories: ["brakes"], products: ["brakes/pads"], vehicles: ["prado"] });
 
   it("accepts real pages and refuses unknown ones", () => {
     expect(routeExists([], index)).toBe(true);

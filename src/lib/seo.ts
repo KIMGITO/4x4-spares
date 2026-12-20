@@ -21,6 +21,11 @@ interface PageMetaInput {
 
 const STORE_SUFFIX = " | 4x4 Parts Connect";
 
+/** The first title that fits without clipping, longest wording first: "Gearboxes & transmission for 4x4s in Kenya" -> "... for 4x4s". */
+export function fittingTitle(first: string, ...shorter: readonly string[]): string {
+  return [first, ...shorter].find((title) => title.length <= MAX_TITLE - STORE_SUFFIX.length) ?? shorter.at(-1) ?? first;
+}
+
 /** Title, description, canonical, Open Graph and Twitter tags for a public page, within the length limits. */
 export function pageMetadata({ title, description, path, image, noindex }: PageMetaInput): Metadata {
   const shortTitle = clip(title, MAX_TITLE - STORE_SUFFIX.length);

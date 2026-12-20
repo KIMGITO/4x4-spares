@@ -12,20 +12,29 @@ export class DatabaseNotConfiguredError extends Error {
 }
 
 /**
- * One Prisma client per request. Cloudflare Workers cannot share a connection
- * pool between requests; Hyperdrive does the pooling in production.
+ * On Cloudflare: one Prisma client per request. Workers cannot share a connection
+ * pool between requests; Hyperdrive does the pooling.
+ * In Node (next build, next dev, scripts): one shared client per process, so prerendering
+ * many pages does not open a new pool per query and exhaust the database's connection limit (D-64).
  */
 export function createDb(): PrismaClient {
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString: connectionString() }) });
+  const hyperdrive = cloudflareEnv()?.HYPERDRIVE;
+  if (hyperdrive) return newClient(hyperdrive.connectionString);
+  nodeClient ??= newClient(databaseUrl());
+  return nodeClient;
+}
+
+let nodeClient: PrismaClient | undefined;
+
+function newClient(connectionString: string): PrismaClient {
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
 /** The request's client. Inside "use cache" functions call createDb() instead: cached code may not reuse request-scoped objects. */
 export const getDb = cache(createDb);
 
-/** On Cloudflare: the Hyperdrive binding (pooled, near Supabase). Locally: DATABASE_URL. */
-function connectionString(): string {
-  const hyperdrive = cloudflareEnv()?.HYPERDRIVE;
-  if (hyperdrive) return hyperdrive.connectionString;
+/** Outside Cloudflare: DATABASE_URL. */
+function databaseUrl(): string {
   const url = process.env.DATABASE_URL;
   if (!url) throw new DatabaseNotConfiguredError();
   return url;

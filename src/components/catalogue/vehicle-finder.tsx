@@ -8,7 +8,7 @@ import { controlClass } from "@/components/ui/control";
 import { Dropdown } from "@/components/ui/dropdown";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
-import { findVehicleByChassis, type VehicleOption, vehicleYears } from "@/lib/vehicles";
+import { findVehicleByChassis, type VehicleOption, vehicleMakes, vehicleYears } from "@/lib/vehicles";
 import { useVehicleStore } from "@/stores/vehicle-store";
 
 interface VehicleFinderProps {
@@ -36,7 +36,7 @@ export function VehicleFinder({ vehicles, vehiclesPath, shopPath, requestPartPat
   const [chassis, setChassis] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const makes = useMemo(() => [...new Set(vehicles.map((v) => v.make))].map((m) => ({ value: m, label: m })), [vehicles]);
+  const makes = useMemo(() => vehicleMakes(vehicles).map((m) => ({ value: m, label: m })), [vehicles]);
   const models = useMemo(() => vehicles.filter((v) => v.make === make).map((v) => ({ value: v.slug, label: v.model })), [vehicles, make]);
   const chosen = vehicles.find((v) => v.slug === slug);
   const years = chosen ? vehicleYears(chosen).map((y) => ({ value: String(y), label: String(y) })) : [];

@@ -4,6 +4,12 @@ import { indexingAllowed } from "./src/lib/site-url";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    // Cloudflare Workers reject the 500 MB limit Next.js passes to zlib when it inflates a page's
+    // saved (postponed) state, so every partially prerendered page fell back to a slow full render
+    // ("Failed to parse postponed state", ERR_OUT_OF_RANGE). Storing it uncompressed avoids zlib (D-63).
+    disableResumeDataCacheCompression: true,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

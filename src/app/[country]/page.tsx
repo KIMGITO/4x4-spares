@@ -15,6 +15,7 @@ import { COUNTRIES, toCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
+import { makesPhrase, vehicleMakes } from "@/lib/vehicles";
 import { buildListing } from "@/server/catalogue/filter";
 import { getCatalogue, getCategories, getVehicles } from "@/server/catalogue/queries";
 import { getPricingRules } from "@/server/pricing/load";
@@ -35,8 +36,8 @@ export const instant = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = toCountryCode((await params).country);
   return pageMetadata({
-    title: `Genuine Japanese 4x4 parts in ${COUNTRIES[country].name}`,
-    description: "Genuine parts for Toyota, Nissan, Mitsubishi, Isuzu and Subaru 4x4s, plus laptops and phones. Imported from Dubai, delivered across Kenya. Pay with M-Pesa or card.",
+    title: `4x4 spare parts in ${COUNTRIES[country].name}, from Dubai`,
+    description: `Parts for ${makesPhrase(vehicleMakes(await getVehicles()))}, plus laptops and phones. Shipped from Dubai, delivered across Kenya. Pay by M-Pesa or card.`,
     path: paths(country).home,
     image: HERO_IMAGE,
   });
@@ -200,6 +201,7 @@ function OrganizationJsonLd({ settings, url }: { readonly settings: Awaited<Retu
         telephone: settings.phoneDisplay,
         address: { "@type": "PostalAddress", addressLocality: settings.location, addressCountry: "KE" },
         description: settings.footerBlurb,
+        ...(settings.tagline ? { slogan: settings.tagline } : {}),
       }}
     />
   );

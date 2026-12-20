@@ -3,6 +3,8 @@ import { type ReactElement, Suspense } from "react";
 import { toCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
+import { makesPhrase, vehicleMakes } from "@/lib/vehicles";
+import { getVehicles } from "@/server/catalogue/queries";
 import { ListingContent } from "../_catalogue/listing-content";
 import { ListingFallback } from "../_catalogue/listing-fallback";
 
@@ -10,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[country]/shop">)
   const { country } = await params;
   return pageMetadata({
     title: "Shop genuine 4x4 parts in Kenya",
-    description: "Genuine Japanese parts for Toyota, Nissan, Mitsubishi, Isuzu and Subaru 4x4s. Find parts by vehicle or chassis number; pay with M-Pesa or card.",
+    description: `Genuine and aftermarket parts for ${makesPhrase(vehicleMakes(await getVehicles()))}. Find parts by vehicle or chassis number; pay with M-Pesa or card.`,
     path: paths(toCountryCode(country)).shop,
   });
 }

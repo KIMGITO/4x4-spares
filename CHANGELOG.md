@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-20: Client company profile merged (D-57..D-62)
+- "Japanese" dropped from all copy; home title is now "4x4 spare parts in Kenya, from Dubai"; product badge says "Genuine".
+- Page descriptions take the makes from the vehicle list (first four, then "and more") instead of a hard-coded list.
+- Sample makes merged with the client's: Lexus LX570, Mazda BT-50, Mercedes-Benz G-Class W463, Ford Ranger PX, Suzuki Jimny JB74 added.
+- New Store setting `tagline` ("Quality parts. Trusted connections.", SAMPLE) under the footer logo and as `slogan` in Organization data. Migration `20261220190000_store_tagline`.
+- Phones are Samsung and Apple only: Tecno sample replaced by an iPhone 14; the seed removes the old row.
+- New category "Gearboxes & transmission".
+- Open: real contact details and social links (Q-12); Nairobi stock and pickup (Q-13).
+
+## 2026-12-20: Phase 2 catalogue finished
+- Proxy no longer loads Prisma (it broke every page on Cloudflare Workers): it fetches the catalogue route index from `/api/catalogue/routes` and keeps it for 60 s (D-42).
+- Fixed: "Change vehicle" was undone by the page being left; filters and sort now navigate inside the app and drop empty fields; filter form rebuilt when the URL changes.
+- Favicon and Apple touch icon from the logo; unknown country paths give a clean 404 everywhere.
+- Decisions D-45 to D-56 recorded (in-memory filtering, minimum shipping charge, rounding, working days, quote items, selected vehicle storage, related items, laptops copy, newsletter in Phase 3).
+- Tests: 86 unit, 3 database; e2e 48 passed and 4 skipped across desktop and mobile, each test run twice (C-01, C-02, C-03 Pass; C-08 partial).
+- Screens 1, 2, 3, 6 and 7 Built. SEO report filled in; Lighthouse still to be measured.
+
 ## 2026-12-20: Phase 2 catalogue (in progress) and pre-launch noindex
 - Catalogue pages: shop, category, product, laptops & phones, vehicles (list and model), deals and search, with filters, sort, pagination, breadcrumbs and JSON-LD. Product page has gallery, purchase panel, delivery estimate and fees. Cart and selected-vehicle Zustand stores.
 - Unknown category, product or vehicle returns a real 404 through the proxy's route index (D-42).

@@ -93,7 +93,7 @@ async function ProductContent({ params }: Pick<Props, "params">): Promise<ReactE
       <ProductJsonLd product={product} url={href} quoteOnly={quoteOnly} />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <ProductGallery images={product.images} badge={product.condition === "new_genuine" && product.kind === "part" ? <Badge tone="red">Genuine Japanese</Badge> : undefined} />
+        <ProductGallery images={product.images} badge={product.condition === "new_genuine" && product.kind === "part" ? <Badge tone="red">Genuine</Badge> : undefined} />
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap justify-between gap-2 text-body-s text-gray-500">

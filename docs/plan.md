@@ -1,11 +1,11 @@
 # Build plan
 
-Status: **approved 20 Dec 2026**. Phase 1 (foundation) built 20 Dec 2026; Phase 2 next.
+Status: **approved 20 Dec 2026**. Phase 1 (foundation) built 20 Dec 2026. Phase 2 (catalogue) built 20 Dec 2026; Phase 3 next.
 Screens, routes and test IDs per screen: `docs/screens.md`. Rules: `CLAUDE.md`, `docs/flows.md`.
 
 ## Summary
 
-1. Online store for Kenya (KES): genuine Japanese 4x4 parts, plus laptops and phones, shipped from Dubai or held in Nairobi.
+1. Online store for Kenya (KES): genuine and aftermarket 4x4 parts, plus laptops and Samsung and Apple phones, shipped from Dubai or held in Nairobi.
 2. Every charge is calculated at checkout from admin shipping rules, so the total is final. Only quote requests are priced later (48 h pay or decline link).
 3. Paystack only (M-Pesa, card). Orders only on the website; WhatsApp is for questions.
 4. Customers: Google, email, phone code sign-in; garage; order tracking; verified reviews.
@@ -13,7 +13,7 @@ Screens, routes and test IDs per screen: `docs/screens.md`. Rules: `CLAUDE.md`, 
 6. Content: blog, FAQs and versioned legal pages in one editor; SEO and AI-answer-first writing.
 7. Privacy: nothing beyond necessary cookies until consent (Kenya Data Protection Act).
 8. Built country-ready (`/ke/`) for Uganda and Tanzania later.
-9. Code: React + Next.js on Cloudflare, Supabase Postgres in Frankfurt, components first, DRY.
+9. Code: React + Next.js on Cloudflare, Supabase Postgres in Ireland (eu-west-1), components first, DRY.
 
 ## Phases
 
@@ -37,7 +37,7 @@ Keys go in Cloudflare secrets and a local `.env` that is never committed.
 | --- | --- | --- | --- |
 | Domain | The domain name (e.g. 4x4partsconnect.co.ke) with DNS on Cloudflare | Phase 1 | Needed for email, OAuth and Paystack callbacks |
 | Cloudflare | Account, Workers Paid plan (about $5/month); I create R2, Hyperdrive, Turnstile | Phase 1 | Add me via an API token scoped to the account |
-| Supabase | Project in Frankfurt (eu-central-1), Pro plan (about $25/month) for daily backups; pooled and direct connection strings | Phase 1 | |
+| Supabase | Project in Ireland (eu-west-1), created 20 Dec 2026, Pro plan (about $25/month) for daily backups; pooled and direct connection strings | Phase 1 | |
 | Google Cloud | OAuth client ID and secret (customer sign-in) | Phase 3 | Consent screen with the store name and logo |
 | Africa's Talking | Username, API key, approved sender ID | Phase 3 | Sender ID approval can take days: start now |
 | Resend | API key, domain verified (DNS records) | Phase 3 | For password reset, receipts, quotes |

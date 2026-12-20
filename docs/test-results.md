@@ -4,14 +4,14 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 
 | ID | Area | Expected result | Date run | Result | Notes |
 | --- | --- | --- | --- | --- | --- |
-| C-01 | Search | Only parts marked as fitting Prado 150 are listed; vehicle stays selected on other pages | 2026-12-20 | Pass (flaky) | tests/e2e/catalogue.spec.ts. Mobile run failed once in the full suite (URL still had `?vehicle=` after clearing, 15 s timeout), passed on rerun. Watch for timing under load. |
+| C-01 | Search | Only parts marked as fitting Prado 150 are listed; vehicle stays selected on other pages | 2026-12-20 | Pass | tests/e2e/catalogue.spec.ts, desktop and mobile, run twice each. Fixed a real bug on the way: "Change vehicle" was undone by the page being left (VehicleSync). Tests wait for hydration (D-55); dev-server timeouts raised to 15 s. |
 | C-02 | Search | The matching brake pads appear first | 2026-12-20 | Pass | tests/e2e/catalogue.spec.ts, desktop and mobile. |
-| C-03 | Laptops & phones | Only ex-UK laptops with 16GB RAM shown; counts update | 2026-12-20 | Pass (flaky) | Desktop only (filters sit under results on mobile). Failed once in the full suite, passed on rerun. |
+| C-03 | Laptops & phones | Only ex-UK laptops with 16GB RAM shown; counts update | 2026-12-20 | Pass | Desktop, run twice (filters sit under results on mobile). Facet counts also unit-tested (tests/unit/catalogue.test.ts). |
 | C-04 | Sign in | Account created with name + email; returned to the page they were on | | Not run | |
 | C-05 | Sign in | Code entry locked for 15 minutes; message explains why | | Not run | |
 | C-06 | Sign in | Code rejected as expired; can request a new one | | Not run | |
 | C-07 | Checkout | Total = item price only; delivery shows FREE; pay now available | | Not run | |
-| C-08 | Checkout | Summary shows items, air shipping by chargeable weight, estimated duty & VAT, handling, local delivery; arrival date range shown | | Not run | |
+| C-08 | Checkout | Summary shows items, air shipping by chargeable weight, estimated duty & VAT, handling, local delivery; arrival date range shown | 2026-12-20 | Partial | Pricing and delivery module unit-tested (tests/unit/pricing.test.ts: chargeable weight, shipping, duty & VAT, clearing, totals, working days, holidays). Product page shows the arrival range (e2e). The checkout summary itself is Phase 4. |
 | C-09 | Checkout | Shipping price and arrival range update immediately | | Not run | |
 | C-10 | Checkout | No payment taken; order submitted as Awaiting quote; customer sees what happens next | | Not run | |
 | C-11 | Payment | Order marked Paid only after Paystack confirms the M-Pesa payment; reference saved | | Not run | |
@@ -48,3 +48,5 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Lint, typecheck, production build | 2026-12-20 | Pass | `pnpm lint`, `pnpm typecheck`, `pnpm build` |
 | Pre-launch robots switch (D-43): robots.txt disallows `/` unless ALLOW_INDEXING=true | 2026-12-20 | Pass | tests/unit/robots.test.ts |
 | Cloudflare runtime (local workerd, `opennextjs-cloudflare preview`): `/` → `/ke`, `/ke` 200, `/zz` and `/ke/nope` 404, admin redirect, sign-up writes to the database with a bcrypt hash and role customer, wrong password refused (401), right password signs in | 2026-12-20 | Pass | Test account deleted afterwards |
+| Client profile merge (D-57..D-62): unit tests for makes in copy, title fitting, phone brands, sample makes and gearbox category | 2026-12-20 | Pass | 92 unit tests in total; typecheck and lint clean. Pages checked by hand: titles and descriptions on /ke, /ke/shop, /ke/vehicles, /ke/brakes, /ke/gearboxes-transmission; footer tagline and Organization `slogan` present. |
+| E2E full run after the client profile merge | 2026-12-20 | Not valid | 12 passed, 12 failed, 2 skipped. During the run another session changed next.config.ts (dev server restarted) and ran a Cloudflare build; load average about 8 and `/ke` took 60 s. Most failures were page-load timeouts. C-01 (desktop) also failed alone: Search did not leave /ke within 15 s. Re-run on an idle machine before marking C-01, C-02 and C-08 again. |

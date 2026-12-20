@@ -51,7 +51,8 @@ export function SiteFooter({ settings, paths, shopLinks, year }: SiteFooterProps
         <Container className="hidden justify-between gap-12 pt-13 pb-10 md:flex">
           <div className="max-w-[330px]">
             <Logo storeName={settings.storeName} tone="white" height={84} />
-            <p className="mt-4 mb-5 leading-relaxed">{settings.footerBlurb}</p>
+            {settings.tagline ? <p className="mt-4 font-bold text-white">{settings.tagline}</p> : null}
+            <p className={settings.tagline ? "mt-2 mb-5 leading-relaxed" : "mt-4 mb-5 leading-relaxed"}>{settings.footerBlurb}</p>
             <PaymentLogos bordered={false} />
             <p className="mt-2 inline-block rounded-sm bg-black-800 px-2.5 py-1.5 text-label font-extrabold text-white">
               Secured by Paystack
@@ -90,6 +91,7 @@ export function SiteFooter({ settings, paths, shopLinks, year }: SiteFooterProps
         </Container>
         <Container className="flex flex-col items-center gap-3 py-6 text-center md:hidden">
           <Logo storeName={settings.storeName} tone="white" height={56} />
+          {settings.tagline ? <p className="font-bold text-white">{settings.tagline}</p> : null}
           <PaymentLogos size={14} bordered={false} className="justify-center" />
         </Container>
         <Container className="flex flex-col items-center gap-2 border-t border-black-800 py-5 text-label md:flex-row md:justify-between md:text-body-s">

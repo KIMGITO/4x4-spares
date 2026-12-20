@@ -81,6 +81,8 @@ export const SAMPLE_CATEGORIES: readonly SampleCategory[] = [
   { slug: "electrical", name: "Electrical", kind: "part", duty: "lights-electrical", showInNav: true, sortOrder: 5 },
   { slug: "body-lights", name: "Body & lights", kind: "part", duty: "lights-electrical", imageUrl: "/sample/cat-lights.webp", sortOrder: 6 },
   { slug: "off-road-gear", name: "Off-road gear", kind: "part", duty: "off-road", showInNav: true, sortOrder: 7 },
+  // Client profile, 20 Dec 2026 (D-61). Not in the header (design shows six links); listed in Shop filters and search.
+  { slug: "gearboxes-transmission", name: "Gearboxes & transmission", kind: "part", duty: "engine", sortOrder: 8 },
   { slug: "brake-pads", name: "Brake pads", kind: "part", parent: "brakes", sortOrder: 1 },
   { slug: "brake-discs", name: "Brake discs", kind: "part", parent: "brakes", sortOrder: 2 },
   { slug: "laptops", name: "Laptops", kind: "device", duty: "laptops", sortOrder: 10 },
@@ -112,6 +114,7 @@ export const SAMPLE_VEHICLES: readonly SampleVehicle[] = [
   { slug: "toyota-fortuner-an50", make: "Toyota", family: "Fortuner", model: "Fortuner AN50", yearFrom: 2005, yearTo: 2015, chassisCodes: ["KUN51", "TGN51"], sortOrder: 8 },
   { slug: "toyota-fj-cruiser", make: "Toyota", family: "FJ Cruiser", model: "FJ Cruiser", yearFrom: 2006, yearTo: 2018, chassisCodes: ["GSJ15"], sortOrder: 9 },
   { slug: "toyota-4runner-n280", make: "Toyota", family: "4Runner", model: "4Runner N280", yearFrom: 2009, yearTo: 2024, chassisCodes: ["GRN280", "GRN285"], sortOrder: 10 },
+  { slug: "lexus-lx570", make: "Lexus", family: "LX", model: "LX570", yearFrom: 2007, yearTo: 2021, chassisCodes: ["URJ201"], sortOrder: 11 },
   { slug: "lexus-gx460", make: "Lexus", family: "GX", model: "GX460", yearFrom: 2009, yearTo: 2023, chassisCodes: ["URJ150"], sortOrder: 19 },
   { slug: "nissan-navara-d40", make: "Nissan", family: "Navara", model: "Navara D40", yearFrom: 2005, yearTo: 2015, chassisCodes: ["D40"], featured: true, sortOrder: 12 },
   { slug: "nissan-patrol-y61", make: "Nissan", family: "Patrol", model: "Patrol Y61", yearFrom: 1997, yearTo: 2016, chassisCodes: ["Y61"], featured: true, sortOrder: 13 },
@@ -120,6 +123,11 @@ export const SAMPLE_VEHICLES: readonly SampleVehicle[] = [
   { slug: "isuzu-d-max", make: "Isuzu", family: "D-Max", model: "D-Max", yearFrom: 2012, yearTo: 2020, chassisCodes: ["TFR86", "TFS86"], featured: true, sortOrder: 16 },
   { slug: "subaru-forester", make: "Subaru", family: "Forester", model: "Forester", yearFrom: 2013, yearTo: 2023, chassisCodes: ["SJ5", "SJG", "SK9"], sortOrder: 17 },
   { slug: "honda-cr-v", make: "Honda", family: "CR-V", model: "CR-V", yearFrom: 2012, yearTo: 2022, chassisCodes: ["RM1", "RM4", "RW1"], sortOrder: 20 },
+  // Makes from the client profile, 20 Dec 2026 (D-58). Chassis prefixes left empty where not confirmed; the owner adds them in Admin.
+  { slug: "mazda-bt-50", make: "Mazda", family: "BT-50", model: "BT-50", yearFrom: 2011, yearTo: 2020, chassisCodes: [], sortOrder: 21 },
+  { slug: "mercedes-benz-g-class-w463", make: "Mercedes-Benz", family: "G-Class", model: "G-Class W463", yearFrom: 1990, yearTo: 2018, chassisCodes: ["WDB463"], sortOrder: 22 },
+  { slug: "ford-ranger-px", make: "Ford", family: "Ranger", model: "Ranger PX", yearFrom: 2011, yearTo: 2022, chassisCodes: [], sortOrder: 23 },
+  { slug: "suzuki-jimny-jb74", make: "Suzuki", family: "Jimny", model: "Jimny JB74", yearFrom: 2018, yearTo: 2024, chassisCodes: ["JB74W"], sortOrder: 24 },
 ];
 
 interface SampleImage {
@@ -270,10 +278,10 @@ export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
     specs: [["Screen", "14 inch"], ["Processor", "AMD Ryzen 5 Pro"], ["RAM", "16GB"], ["Storage", "256GB SSD"], ["Condition", "Ex-UK, graded"], ["Warranty", "6 months"]],
   },
   {
-    slug: "tecno-camon-30", category: "phones", kind: "device", brand: "Tecno", name: "Tecno Camon 30", summary: "256GB, 8GB RAM, 5000mAh",
-    description: "Brand new Tecno Camon 30.", sku: "4PC-PHN-TEC-C30", price: 27_500, condition: "new_device", deviceType: "phone", ramGb: 8, storageGb: 256, warrantyMonths: 6, label: "new_arrival",
-    stockLocation: "nairobi", stockQty: 12, parcel: [400, 200, 120, 60], sortOrder: 25, images: [IMG.phoneGreen],
-    specs: [["Storage", "256GB"], ["RAM", "8GB"], ["Battery", "5000mAh"], ["Condition", "Brand new"], ["Warranty", "6 months"]],
+    slug: "iphone-14-128gb", category: "phones", kind: "device", brand: "Apple", name: "iPhone 14", summary: "128GB, Unlocked, Battery 90%+",
+    description: "Ex-UK iPhone 14, unlocked, battery health 90% or more.", sku: "4PC-PHN-APL-IP14", price: 74_500, condition: "ex_uk", deviceType: "phone", ramGb: 6, storageGb: 128, warrantyMonths: 6, label: "new_arrival",
+    stockLocation: "nairobi", stockQty: 5, parcel: [400, 200, 120, 60], sortOrder: 25, images: [IMG.phoneGreen],
+    specs: [["Storage", "128GB"], ["Network", "Unlocked"], ["Battery health", "90% or more"], ["Condition", "Ex-UK, graded"], ["Warranty", "6 months"]],
   },
   {
     slug: "macbook-air-m1-13", category: "laptops", kind: "device", brand: "Apple", name: "MacBook Air M1 13\"", summary: "8GB, 256GB SSD, Space Grey",
@@ -288,5 +296,11 @@ export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
     specs: [["Storage", "128GB"], ["RAM", "8GB"], ["Network", "5G"], ["Condition", "Ex-UK, graded"], ["Warranty", "6 months"]],
   },
 ];
+
+/** Phones are Samsung and Apple only (owner, 20 Dec 2026, D-60). */
+export const PHONE_BRANDS = ["Samsung", "Apple"] as const;
+
+/** Sample products removed after an owner decision; the seed deletes them from databases seeded earlier. */
+export const RETIRED_SAMPLE_SLUGS = ["tecno-camon-30"] as const;
 
 export const MINOR_PER_SHILLING = KES;

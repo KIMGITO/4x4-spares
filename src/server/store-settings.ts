@@ -24,6 +24,7 @@ export async function getStoreSettings(country: CountryCode): Promise<StoreSetti
     storeName: row.storeName,
     location: row.location,
     topBarMessage: row.topBarMessage,
+    tagline: row.tagline,
     footerBlurb: row.footerBlurb,
     phoneDisplay: row.phoneDisplay,
     whatsappNumber: row.whatsappNumber,

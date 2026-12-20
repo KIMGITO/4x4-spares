@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { CountryCode } from "@/lib/countries";
 import { createDb } from "../db";
+import type { RouteIndexData } from "@/lib/route-index";
 import type { CatalogueItem } from "./filter";
 
 /** Revalidated with updateTag(CATALOGUE_TAG) whenever an admin saves a product, category or vehicle. */
@@ -220,5 +221,23 @@ export async function getProduct(country: CountryCode, slug: string): Promise<Pr
     fits: [...row.fitments]
       .sort((a, b) => a.vehicle.sortOrder - b.vehicle.sortOrder)
       .map((fit) => ({ vehicleSlug: fit.vehicle.slug, make: fit.vehicle.make, model: fit.vehicle.model, yearFrom: fit.yearFrom, yearTo: fit.yearTo })),
+  };
+}
+
+/** Every catalogue URL that exists, for the proxy's 404 check (src/lib/route-index.ts). */
+export async function getRouteIndexData(): Promise<RouteIndexData> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(CATALOGUE_TAG);
+  const db = createDb();
+  const [categories, products, vehicles] = await Promise.all([
+    db.category.findMany({ select: { slug: true } }),
+    db.product.findMany({ where: { hidden: false }, select: { slug: true, category: { select: { slug: true, parent: { select: { slug: true } } } } } }),
+    db.vehicle.findMany({ select: { slug: true } }),
+  ]);
+  return {
+    categories: categories.map((c) => c.slug),
+    products: products.map((p) => `${(p.category.parent ?? p.category).slug}/${p.slug}`),
+    vehicles: vehicles.map((v) => v.slug),
   };
 }

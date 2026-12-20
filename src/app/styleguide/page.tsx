@@ -77,7 +77,7 @@ export default function StyleguidePage(): ReactElement {
         <p className="font-display text-h3 font-bold">Order summary</p>
         <p className="font-display text-price font-extrabold">KES 6,500</p>
         <p className="text-body-l">Imported from Dubai, delivered across Kenya.</p>
-        <p className="text-body">Genuine Japanese parts for 4x4s.</p>
+        <p className="text-body">Genuine parts for 4x4s.</p>
         <p className="text-body-s font-medium">Ships within 24 hours</p>
         <p className="text-label font-semibold uppercase">Chassis no.</p>
         <p className="text-overline font-extrabold text-red-600 uppercase">How it works</p>
@@ -148,7 +148,7 @@ export default function StyleguidePage(): ReactElement {
             />
           ))}
           <FeatureTile icon="shield" title="100% genuine parts" className="self-start">
-            Japanese OEM and trusted brands
+            OEM and trusted brands
           </FeatureTile>
         </div>
       </Section>

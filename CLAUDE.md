@@ -4,7 +4,7 @@ You are building the 4x4 Parts Connect online store and its admin dashboard. Rea
 
 ## 1. What the business is
 
-- Online store in **Kenya (KES)** selling genuine Japanese **4x4 parts**, plus **laptops and phones**.
+- Online store in **Kenya (KES)** selling genuine and aftermarket **4x4 parts** (Toyota, Lexus, Nissan, Mitsubishi, Mazda, Mercedes-Benz, Ford, Suzuki and more), plus **laptops** and **phones (Samsung and Apple only)**. Never call the parts "Japanese".
 - Stock is sourced and shipped from **Dubai**; some items are held in Nairobi.
 - Built so more countries (Uganda, Tanzania) can be switched on later without a rebuild.
 
@@ -78,7 +78,7 @@ Allowed motion: simple hover colour changes and a 150–200 ms fade for menus an
 
 **Platform**
 - **Cloudflare**: Next.js on Workers via `@opennextjs/cloudflare`; **R2** for images (re-encoded to WebP/AVIF on upload with the Cloudflare Images binding); **Turnstile** CAPTCHA; **WAF** rule for the "admin only from Kenyan IPs" option; **Cron Triggers** for 48 h quote expiry and scheduled blog posts; **Hyperdrive** to the database.
-- **Supabase** (Frankfurt, eu-central-1): Postgres only (Pro plan for daily backups and point-in-time restore). Supabase Auth and Storage are not used. Access is checked on the server in our code.
+- **Supabase** (Ireland, eu-west-1; see D-18): Postgres only (Pro plan for daily backups and point-in-time restore). Supabase Auth and Storage are not used. Access is checked on the server in our code.
 - **Prisma** with the Postgres driver adapter (Workers-compatible).
 - **Resend** for email, templates built with React Email from shared components.
 - **Africa's Talking** for SMS codes and order updates.

@@ -61,7 +61,7 @@ interface FeatureTileProps {
   readonly className?: string;
 }
 
-/** Trust feature card: "100% genuine parts / Japanese OEM & trusted brands". */
+/** Trust feature card: "100% genuine parts / OEM & trusted brands". */
 export function FeatureTile({ icon, title, children, className }: FeatureTileProps): ReactElement {
   return (
     <Card className={cn("flex items-center gap-3 p-4", className)}>
