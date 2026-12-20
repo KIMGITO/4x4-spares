@@ -2,6 +2,7 @@
 
 ## 2026-12-20: Owner answers before Phase 2
 - Q-06, Q-10 and Q-11 answered (D-36 to D-38): Managers may edit shipping settings; the newsletter sign-up is kept and will be built with consent and double opt-in; no lifecycle diagram, flows.md text rules apply.
+- Pricing basis D-40, D-41: duty on item + shipping (CIF); shown prices include VAT, checkout adds duty and VAT on the duty for Dubai items only.
 - New rule D-39: one shared Dropdown component, searchable when it has more than 6 options.
 
 ## 2026-12-20: Phase 1, foundation

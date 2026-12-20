@@ -48,6 +48,8 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-37 | The footer "Deals & new arrivals" sign-up is kept and will be built: it stores the email with an explicit marketing consent record and sends a confirmation email (double opt-in) through Resend. Unsubscribe link in every email. | Owner answered Q-11 "keep and implement", 20 Dec 2026. Kenya Data Protection Act needs recorded consent for marketing. |
 | D-38 | No order lifecycle diagram will be supplied. The written rules in flows.md (Shipping & pricing rules, Quote requests and refunds) are the full lifecycle. | Owner answered Q-06: they have not seen the diagram, 20 Dec 2026. |
 | D-39 | Every dropdown in the app uses one shared Dropdown component. With more than 6 options it shows a search box that filters the list. | Owner rule, 20 Dec 2026, given before Phase 2. |
+| D-40 | Import duty for Dubai items = duty % for the item's category × (item price + its share of the shipping from Dubai). This is the CIF basis Kenyan customs uses. | Owner chose this, 20 Dec 2026. |
+| D-41 | Shown product prices include VAT. The checkout line "Import duty & VAT" for Dubai items = the duty (D-40) plus VAT % on that duty. Nairobi-stock items have no duty line, because they are already imported. | Owner chose this, 20 Dec 2026. Keeps "VAT incl." on the product page true. |
 
 ## Open questions for the owner
 
