@@ -169,3 +169,332 @@ model AuditLog {
   @@index([actorId])
   @@map("audit_log")
 }
+
+// ---------- Catalogue (Phase 2) ----------
+
+/// Parts are vehicle parts with fitment; devices are laptops, phones, tablets and accessories with specs.
+enum ProductKind {
+  part
+  device
+
+  @@map("product_kind")
+}
+
+/// Parts: new_genuine, new_aftermarket, used_tested. Devices: new_device ("Brand new"), ex_uk ("Ex-UK (refurbished)").
+enum ProductCondition {
+  new_genuine
+  new_aftermarket
+  used_tested
+  new_device
+  ex_uk
+
+  @@map("product_condition")
+}
+
+enum DeviceType {
+  laptop
+  phone
+  tablet
+  accessory
+
+  @@map("device_type")
+}
+
+/// Where the stock is held: decides shipping (Dubai methods or local delivery only).
+enum StockLocation {
+  nairobi
+  dubai
+
+  @@map("stock_location")
+}
+
+/// Merchandising label set by admin. LOW STOCK, EX-UK and IN STOCK are derived, not stored.
+enum ProductLabel {
+  genuine
+  best_seller
+  pair
+  new_arrival
+
+  @@map("product_label")
+}
+
+model Category {
+  id             String      @id @default(uuid()) @db.Uuid
+  slug           String      @unique
+  name           String
+  kind           ProductKind
+  /// Sub-categories (e.g. Brake pads under Brakes) for breadcrumbs.
+  parentId       String?     @map("parent_id") @db.Uuid
+  parent         Category?   @relation("CategoryTree", fields: [parentId], references: [id])
+  children       Category[]  @relation("CategoryTree")
+  /// Category tile image on the home page.
+  imageUrl       String?     @map("image_url")
+  /// Shown in the header nav and home tiles, in this order.
+  showInNav      Boolean     @default(false) @map("show_in_nav")
+  sortOrder      Int         @default(0) @map("sort_order")
+  dutyRateId     String?     @map("duty_rate_id") @db.Uuid
+  dutyRate       DutyRate?   @relation(fields: [dutyRateId], references: [id])
+  seoTitle       String?     @map("seo_title")
+  seoDescription String?     @map("seo_description")
+  products       Product[]
+
+  @@index([parentId])
+  @@map("category")
+}
+
+/// A vehicle generation, e.g. Toyota Land Cruiser Prado 150 (2009-2023).
+model Vehicle {
+  id           String    @id @default(uuid()) @db.Uuid
+  slug         String    @unique
+  make         String
+  /// Model family shown in "Shop by vehicle", e.g. "Land Cruiser Prado".
+  family       String
+  /// Generation shown in the finder, e.g. "Prado 150".
+  model        String
+  yearFrom     Int       @map("year_from")
+  yearTo       Int       @map("year_to")
+  /// Chassis codes that identify this vehicle, e.g. GRJ150, TRJ150.
+  chassisCodes String[]  @map("chassis_codes")
+  /// Listed under "Shop by vehicle" on the home page.
+  featured     Boolean   @default(false)
+  sortOrder    Int       @default(0) @map("sort_order")
+  intro        String?
+  fitments     Fitment[]
+
+  @@index([make])
+  @@map("vehicle")
+}
+
+model Product {
+  id             String           @id @default(uuid()) @db.Uuid
+  slug           String           @unique
+  kind           ProductKind
+  categoryId     String           @map("category_id") @db.Uuid
+  category       Category         @relation(fields: [categoryId], references: [id])
+  /// Manufacturer shown above the name: TOYOTA for parts, HP for laptops.
+  brand          String
+  name           String
+  /// Short line under the name on cards (engines, specs). Years and OEM number are added for parts.
+  summary        String?
+  description    String
+  sku            String           @unique
+  oemNumber      String?          @map("oem_number")
+  /// OEM number with only letters and digits, lowercase, for search ("04465-60320" -> "0446560320").
+  oemSearch      String?          @map("oem_search")
+  /// Price in KES minor units (cents), VAT included (D-41).
+  priceMinor     Int              @map("price_minor")
+  compareAtMinor Int?             @map("compare_at_minor")
+  /// Cost for margin reports. Owner and Manager only.
+  costMinor      Int?             @map("cost_minor")
+  /// What the price buys, e.g. "set of 4".
+  unitLabel      String?          @map("unit_label")
+  condition      ProductCondition
+  deviceType     DeviceType?      @map("device_type")
+  ramGb          Int?             @map("ram_gb")
+  storageGb      Int?             @map("storage_gb")
+  warrantyMonths Int?             @map("warranty_months")
+  label          ProductLabel?
+  stockLocation  StockLocation    @map("stock_location")
+  stockQty       Int              @default(0) @map("stock_qty")
+  lowStockAt     Int              @default(3) @map("low_stock_at")
+  /// Weight and box size decide the chargeable weight. Without them the item is quote required.
+  weightGrams    Int?             @map("weight_grams")
+  lengthMm       Int?             @map("length_mm")
+  widthMm        Int?             @map("width_mm")
+  heightMm       Int?             @map("height_mm")
+  quoteRequired  Boolean          @default(false) @map("quote_required")
+  featured       Boolean          @default(false)
+  sortOrder      Int              @default(0) @map("sort_order")
+  hidden         Boolean          @default(false)
+  /// Countries it is sold in.
+  countries      String[]         @default(["ke"])
+  seoTitle       String?          @map("seo_title")
+  seoDescription String?          @map("seo_description")
+  /// True for seed data that is not a real listing.
+  isSample       Boolean          @default(false) @map("is_sample")
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+  images         ProductImage[]
+  specs          ProductSpec[]
+  fitments       Fitment[]
+
+  @@index([categoryId])
+  @@index([kind, hidden])
+  @@index([oemSearch])
+  @@map("product")
+}
+
+model ProductImage {
+  id        String  @id @default(uuid()) @db.Uuid
+  productId String  @map("product_id") @db.Uuid
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String
+  width     Int
+  height    Int
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@index([productId])
+  @@map("product_image")
+}
+
+/// "Specifications" table on the product page (Position: Front axle; RAM: 16GB).
+model ProductSpec {
+  id        String  @id @default(uuid()) @db.Uuid
+  productId String  @map("product_id") @db.Uuid
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  value     String
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@index([productId])
+  @@map("product_spec")
+}
+
+/// A part fits a vehicle for these years (inside the vehicle's own range).
+model Fitment {
+  productId String  @map("product_id") @db.Uuid
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  vehicleId String  @map("vehicle_id") @db.Uuid
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  yearFrom  Int     @map("year_from")
+  yearTo    Int     @map("year_to")
+
+  @@id([productId, vehicleId])
+  @@index([vehicleId])
+  @@map("fitment")
+}
+
+// ---------- Shipping settings (Admin, Settings, Shipping) ----------
+// Every price and delivery date is calculated from these by src/server/pricing (one module).
+// Seed values are SAMPLE placeholders until the owner sets real rates.
+
+model ShippingSettings {
+  countryCode         String   @id @map("country_code")
+  /// Volumetric weight (kg) = L x W x H (cm) / divisor.
+  volumetricDivisor   Int      @map("volumetric_divisor")
+  clearingFeeMinor    Int      @map("clearing_fee_minor")
+  /// Handling % on the value of items shipped from Dubai, in basis points (100 = 1%).
+  handlingBp          Int      @map("handling_bp")
+  /// KES for 1 AED. Recorded on each order (locked); used for Dubai cost and margin.
+  exchangeRate        Decimal  @map("exchange_rate") @db.Decimal(12, 4)
+  exchangeRateAt      DateTime @map("exchange_rate_at")
+  /// Checkout holds the price this long.
+  priceLockMinutes    Int      @map("price_lock_minutes")
+  noWeightMeansQuote  Boolean  @default(true) @map("no_weight_means_quote")
+  /// Dubai packing and dispatch, working days.
+  dispatchDaysMin     Int      @map("dispatch_days_min")
+  dispatchDaysMax     Int      @map("dispatch_days_max")
+  /// Kenya customs clearing, working days.
+  clearingDaysMin     Int      @map("clearing_days_min")
+  clearingDaysMax     Int      @map("clearing_days_max")
+  skipSundaysHolidays Boolean  @default(true) @map("skip_sundays_holidays")
+  isSample            Boolean  @default(true) @map("is_sample")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("shipping_settings")
+}
+
+enum ShippingMethodCode {
+  air_express
+  air_economy
+  sea_freight
+  nairobi_stock
+
+  @@map("shipping_method_code")
+}
+
+enum RateBasis {
+  per_kg
+  per_cbm
+  local_only
+
+  @@map("rate_basis")
+}
+
+model ShippingMethod {
+  id               String             @id @default(uuid()) @db.Uuid
+  countryCode      String             @map("country_code")
+  code             ShippingMethodCode
+  name             String
+  description      String
+  rateBasis        RateBasis          @map("rate_basis")
+  /// KES minor units per kg (per_kg) or per cubic metre (per_cbm).
+  rateMinor        Int                @default(0) @map("rate_minor")
+  /// Lowest charge for a shipment by this method.
+  minChargeMinor   Int                @default(0) @map("min_charge_minor")
+  /// Flight or sailing plus handover in Kenya, working days.
+  transitDaysMin   Int                @map("transit_days_min")
+  transitDaysMax   Int                @map("transit_days_max")
+  /// Chargeable weight limit; null means no limit.
+  weightLimitGrams Int?               @map("weight_limit_grams")
+  recommended      Boolean            @default(false)
+  active           Boolean            @default(true)
+  sortOrder        Int                @default(0) @map("sort_order")
+
+  @@unique([countryCode, code])
+  @@map("shipping_method")
+}
+
+/// Import duty % per group of categories, plus VAT % on the duty (D-40, D-41).
+model DutyRate {
+  id          String     @id @default(uuid()) @db.Uuid
+  countryCode String     @map("country_code")
+  name        String
+  /// Basis points: 2500 = 25%.
+  dutyBp      Int        @map("duty_bp")
+  vatBp       Int        @map("vat_bp")
+  sortOrder   Int        @default(0) @map("sort_order")
+  categories  Category[]
+
+  @@map("duty_rate")
+}
+
+model DeliveryZone {
+  id          String   @id @default(uuid()) @db.Uuid
+  countryCode String   @map("country_code")
+  name        String
+  /// Towns in this zone, offered in the town picker.
+  towns       String[]
+  feeMinor    Int      @map("fee_minor")
+  /// Working days after arrival in Nairobi (0 = same day).
+  daysMin     Int      @map("days_min")
+  daysMax     Int      @map("days_max")
+  /// Wording shown to customers, e.g. "Same / next day", "Ready in 2 hours".
+  timeLabel   String   @map("time_label")
+  isPickup    Boolean  @default(false) @map("is_pickup")
+  /// Pickup point address, e.g. "Industrial Area".
+  pickupPoint String?  @map("pickup_point")
+  sortOrder   Int      @default(0) @map("sort_order")
+
+  @@map("delivery_zone")
+}
+
+/// Public holidays skipped by delivery estimates.
+model Holiday {
+  countryCode String   @map("country_code")
+  date        DateTime @db.Date
+  name        String
+
+  @@id([countryCode, date])
+  @@map("holiday")
+}
+
+// ---------- Newsletter (D-37) ----------
+
+model NewsletterSubscriber {
+  id             String    @id @default(uuid()) @db.Uuid
+  email          String    @unique
+  countryCode    String    @map("country_code")
+  /// Consent wording the subscriber agreed to, kept as proof (Kenya Data Protection Act).
+  consentText    String    @map("consent_text")
+  consentAt      DateTime  @default(now()) @map("consent_at")
+  /// Set when they click the confirmation link (double opt-in). Only confirmed addresses get email.
+  confirmedAt    DateTime? @map("confirmed_at")
+  /// SHA-256 of the confirmation token; the token itself is only in the email.
+  tokenHash      String?   @unique @map("token_hash")
+  unsubscribedAt DateTime? @map("unsubscribed_at")
+  ipAddress      String?   @map("ip_address")
+
+  @@map("newsletter_subscriber")
+}

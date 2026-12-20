@@ -10,10 +10,12 @@ export interface Country {
   readonly currency: CurrencyCode;
   /** BCP 47 locale for hreflang and number formatting. */
   readonly locale: string;
+  /** IANA time zone: "today" for delivery estimates. */
+  readonly timeZone: string;
 }
 
 export const COUNTRIES = {
-  ke: { code: "ke", name: "Kenya", currency: "KES", locale: "en-KE" },
+  ke: { code: "ke", name: "Kenya", currency: "KES", locale: "en-KE", timeZone: "Africa/Nairobi" },
 } as const satisfies Record<string, Country>;
 
 export type CountryCode = keyof typeof COUNTRIES;
