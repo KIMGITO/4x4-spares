@@ -7,8 +7,8 @@ def img(name):
 
 LOGO, LOGOW = img('logo.png'), img('logo-white.png')
 PAYD = D + '../../logo/payments/'
-PAY = {n: 'data:image/png;base64,' + base64.b64encode(open(PAYD + n + '.png', 'rb').read()).decode() for n in ('mpesa', 'visa', 'mastercard')}
-PAYSCALE = {'mpesa': 1.45, 'visa': 0.85, 'mastercard': 1.35}  # optical balance: logos have different padding
+PAY = {n: 'data:image/svg+xml;base64,' + base64.b64encode(open(PAYD + n + '.svg', 'rb').read()).decode() for n in ('mpesa', 'visa', 'mastercard')}
+PAYSCALE = {'mpesa': 1.5, 'visa': 0.7, 'mastercard': 1.25}  # optical balance: logos have different padding
 def paylogo(n, h=20, border=True):
     b = 'border:1px solid #E5E7EB;' if border else ''
     return f'<span style="background:#fff;{b}border-radius:6px;height:{h+12}px;padding:0 8px;display:inline-flex;align-items:center"><img src="{PAY[n]}" alt="{ {"mpesa":"M-Pesa","visa":"Visa","mastercard":"Mastercard"}[n] }" style="height:{round(h*PAYSCALE[n])}px"></span>'

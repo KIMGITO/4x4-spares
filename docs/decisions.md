@@ -17,9 +17,10 @@ Choices not spelled out in `docs/flows.md`, and places where the designs or CLAU
 | D-08 | Stack: React + Next.js on Cloudflare Workers, Supabase Postgres (database only), Prisma, Better Auth, Zustand, Resend, Africa's Talking, R2, Turnstile. Full detail in CLAUDE.md section 6. | Owner's choices. Better Auth replaces Auth.js because phone OTP, TOTP 2FA, roles and DB sessions come built in. |
 | D-09 | Passwords are hashed with Argon2id, not Better Auth's default scrypt. | flows.md allows only bcrypt or Argon2. |
 | D-10 | Code rules: components first, DRY, Zustand for client state only, no Claude attribution on commits. | Owner rules. |
-| D-11 | Payment marks use the owner's logo files (`design/logo/payments/`: mpesa, visa, mastercard), always on a white tile, through one shared helper. Used in the footer, product price card, cart payment options and admin Payment methods. | Owner supplied the logos. On black they're unreadable, so they always sit on white. For the live site, swap in the official SVG files from Safaricom, Visa and Mastercard for sharp rendering. |
+| D-11 | Payment marks are SVG files in `design/logo/payments/` (mpesa, visa, mastercard): vector versions from Wikimedia Commons, checked for scripts and external links, with editor metadata stripped. They always sit on a white tile and are drawn through one shared helper. Used in the footer, product price card, cart payment options and admin Payment methods. | Owner asked for SVGs. On black they're unreadable, so they always sit on white. Before launch, check them against the official brand files (Mastercard Brand Center, Visa brand site, Safaricom) and the 'Secured by Paystack' badge rules. |
 | D-12 | Admin Payments: removed the "Airtel Money, not offered (off)" toggle. | Rule: Paystack M-Pesa and card only. An off switch invites someone to turn it on. |
 | D-13 | Product page: "Lipa na M-Pesa accepted" changed to "M-Pesa or card, through Paystack". | Lipa na M-Pesa is Safaricom's own till and paybill service. Payments here go through Paystack. |
+| D-14 | Admin FAQs: removed the hidden FAQ "Do you accept Airtel Money?". | Owner: Paystack only, no Airtel anywhere. |
 
 ## Open questions for the owner
 
