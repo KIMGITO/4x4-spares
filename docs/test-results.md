@@ -72,3 +72,12 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Unit: Dropdown, including "opened by touch, search box not focused" | 2026-12-21 | Pass | 11 tests; typecheck and lint clean. |
 | Phone viewport 390px: page width, scroll position while using Sort by and Model, list height, chip removal, forced dark mode | 2026-12-21 | Pass | Page was 395px wide on a 390px screen before; now 390. List 311px tall before, 231px now. |
 | E2E storefront-polish (desktop + Pixel 7) on the local dev server | 2026-12-21 | Partial | 12 passed, including the new D-91 test; 8 failed. The failures seen were page-load timeouts on a slow dev server. CI runs the full suite on push. |
+
+## Free plan speed (21 Dec 2026, D-93)
+
+| Check | Date | Result | Notes |
+| --- | --- | --- | --- |
+| Unit: tests/unit/serve.test.ts, and the full unit suite | 2026-12-21 | Pass | Typecheck and lint clean. |
+| Every saved page loaded twice on a Cloudflare preview version | 2026-12-21 | Pass | 388 of 388 complete; median 0.7 s, then 0.2 s. |
+| Chrome, desktop and Pixel 7, on the preview: home, product, delivery dates, add to cart, back, filter link, sign-in page | 2026-12-21 | Pass | No page errors. |
+| Same run: typed search | 2026-12-21 | Fail | 503 on the free plan (needs Next.js). Passes in the local Workers runtime, which has no CPU limit. |

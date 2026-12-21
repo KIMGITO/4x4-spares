@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  // Sends saved pages without starting Next.js; everything else goes to .open-next/worker.js (D-93).
+  "main": "cloudflare/worker.mjs",
   "name": "pc4x4-store",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

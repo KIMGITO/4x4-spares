@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: Public pages work on Cloudflare's free plan (D-93, D-94)
+- Home, shop, category, vehicle, product, deals, laptops & phones and sign-in pages, and the filter links on them, are saved as files at deploy time and sent without starting Next.js.
+- Typed search, combined filters, account, forms and checkout still need Next.js: one retry, then a "try again" page. They stay unreliable on the free plan.
+- The site is redeployed every night just after midnight in Nairobi so delivery dates stay right.
+
 ## 2026-12-21: Phone fixes: dropdowns, filter chips, dark mode logo (D-91, D-92)
 - Shop pages no longer slide sideways on phones when filters are applied.
 - Dropdowns on phones are shorter, do not open the keyboard until the search box is tapped, and never scroll the page behind them.

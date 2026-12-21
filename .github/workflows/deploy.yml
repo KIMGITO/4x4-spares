@@ -7,6 +7,9 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [main]
+  # Every night just after midnight in Nairobi: pages are saved at deploy time, so this renews delivery dates (D-93).
+  schedule:
+    - cron: "7 21 * * *"
   # Manual re-deploy from the Actions tab, e.g. after changing a secret.
   workflow_dispatch:
 
@@ -21,11 +24,15 @@ jobs:
     # called "main"), so no outside code is ever built with the production secrets.
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
     environment:
       name: production
       url: ${{ vars.SITE_URL }}
@@ -40,6 +47,12 @@ jobs:
       # Pre-launch: search engines are blocked until this is "true" (D-43). Set the repository variable at launch.
       ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
     steps:
+      # The nightly run has no CI run of its own: only redeploy a commit that passed.
+      - name: Check that main passed CI
+        if: github.event_name == 'schedule'
+        run: test "$(gh run list --repo "$GITHUB_REPOSITORY" --workflow CI --commit "$GITHUB_SHA" --status success --json databaseId --jq length)" -gt 0
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/checkout@v4
         with:
           # Deploy exactly the commit CI tested.
@@ -59,8 +72,8 @@ jobs:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
 
       # next build pre-renders pages from the database through the transaction pooler, port 6543 (D-44).
-      - name: Build for Workers
-        run: pnpm exec opennextjs-cloudflare build
+      - name: Build for Workers and save the public pages
+        run: pnpm build:worker
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_BUILD_DB_URL }}
           CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: ${{ secrets.SUPABASE_DB_URL }}
