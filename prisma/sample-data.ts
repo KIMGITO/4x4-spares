@@ -189,7 +189,7 @@ export interface SampleProduct {
 
 export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
   {
-    slug: "prado-150-front-brake-pads", category: "brake-pads", kind: "part", brand: "Toyota", name: "Front Brake Pads — Toyota Land Cruiser Prado 150",
+    slug: "prado-150-front-brake-pads", category: "brake-pads", kind: "part", brand: "Toyota", name: "Front Brake Pads - Toyota Land Cruiser Prado 150",
     description: "Genuine Toyota front brake pads for the Land Cruiser Prado 150. Built for heavy 4x4 use: rough roads, towing and long-distance safaris. Low dust, quiet braking and long life. Sold as a set of 4 for the front axle.",
     sku: "4PC-TOY-PRD-BP-01", oemNumber: "04465-60320", price: 6500, compareAt: 7800, unitLabel: "set of 4", condition: "new_genuine", label: "genuine",
     stockLocation: "nairobi", stockQty: 12, parcel: [2100, 300, 200, 100], featured: true, sortOrder: 1,
@@ -198,50 +198,50 @@ export const SAMPLE_PRODUCTS: readonly SampleProduct[] = [
     fits: [["toyota-land-cruiser-prado-150", 2009, 2023], ["toyota-fj-cruiser", 2010, 2018], ["toyota-4runner-n280", 2010, 2023], ["lexus-gx460", 2010, 2023]],
   },
   {
-    slug: "hilux-prado-fortuner-oil-filter", category: "filters", kind: "part", brand: "Toyota", name: "Oil Filter — Hilux / Prado / Fortuner", summary: "1KD, 2KD, 1GD engines",
+    slug: "hilux-prado-fortuner-oil-filter", category: "filters", kind: "part", brand: "Toyota", name: "Oil Filter - Hilux / Prado / Fortuner", summary: "1KD, 2KD, 1GD engines",
     description: "Genuine Toyota oil filter for diesel Hilux, Prado and Fortuner engines (1KD, 2KD and 1GD).",
     sku: "4PC-TOY-OF-01", price: 1450, condition: "new_genuine", label: "best_seller", stockLocation: "nairobi", stockQty: 40, parcel: [400, 120, 100, 100], featured: true, sortOrder: 2,
     images: [IMG.oilfilter], specs: [["Engines", "1KD, 2KD, 1GD"], ["Origin", "Japan, via Dubai"]],
     fits: [["toyota-hilux-vigo", 2005, 2015], ["toyota-hilux-revo", 2015, 2024], ["toyota-land-cruiser-prado-150", 2009, 2023], ["toyota-fortuner-an50", 2005, 2015], ["toyota-fortuner-an160", 2015, 2024]],
   },
   {
-    slug: "navara-d40-front-shock-absorbers-pair", category: "suspension", kind: "part", brand: "Nissan", name: "Front Shock Absorbers (pair) — Navara D40",
+    slug: "navara-d40-front-shock-absorbers-pair", category: "suspension", kind: "part", brand: "Nissan", name: "Front Shock Absorbers (pair) - Navara D40",
     description: "Front shock absorbers for the Nissan Navara D40, sold as a pair.",
     sku: "4PC-NIS-NAV-SA-01", price: 24_500, unitLabel: "pair", condition: "new_aftermarket", label: "pair", stockLocation: "dubai", stockQty: 6, parcel: [9000, 700, 250, 200], featured: true, sortOrder: 3,
     images: [IMG.shocks], specs: [["Position", "Front"], ["Quantity", "Pair"]], fits: [["nissan-navara-d40", 2005, 2015]],
   },
   {
-    slug: "cr-v-battery-12v-70ah", category: "electrical", kind: "part", brand: "Honda", name: "Battery 12V 70Ah — CR-V",
+    slug: "cr-v-battery-12v-70ah", category: "electrical", kind: "part", brand: "Honda", name: "Battery 12V 70Ah - CR-V",
     description: "12V 70Ah battery for the Honda CR-V.",
     sku: "4PC-HON-CRV-BAT-01", price: 13_800, condition: "new_aftermarket", stockLocation: "nairobi", stockQty: 8, parcel: [18_000, 280, 175, 190], featured: true, sortOrder: 4,
     images: [IMG.battery], specs: [["Voltage", "12V"], ["Capacity", "70Ah"]], fits: [["honda-cr-v", 2012, 2022]],
   },
   {
-    slug: "forester-iridium-spark-plugs-4", category: "engine-parts", kind: "part", brand: "Subaru", name: "Iridium Spark Plugs (4 pcs) — Forester",
+    slug: "forester-iridium-spark-plugs-4", category: "engine-parts", kind: "part", brand: "Subaru", name: "Iridium Spark Plugs (4 pcs) - Forester",
     description: "Iridium spark plugs for the Subaru Forester, set of 4.",
     sku: "4PC-SUB-FOR-SP-01", price: 5600, compareAt: 6400, unitLabel: "set of 4", condition: "new_genuine", label: "genuine", stockLocation: "dubai", stockQty: 20, parcel: [300, 150, 100, 50], featured: true, sortOrder: 5,
     images: [IMG.sparkplugs], specs: [["Type", "Iridium"], ["Quantity", "4 pieces"]], fits: [["subaru-forester", 2013, 2023]],
   },
   {
-    slug: "pajero-air-filter", category: "filters", kind: "part", brand: "Mitsubishi", name: "Air Filter — Pajero / Pajero Sport",
+    slug: "pajero-air-filter", category: "filters", kind: "part", brand: "Mitsubishi", name: "Air Filter - Pajero / Pajero Sport",
     description: "Air filter for the Mitsubishi Pajero and Pajero Sport.",
     sku: "4PC-MIT-PAJ-AF-01", price: 2900, condition: "new_aftermarket", label: "new_arrival", stockLocation: "dubai", stockQty: 15, parcel: [800, 250, 250, 150], featured: true, sortOrder: 6,
     images: [IMG.airfilter], specs: [["Type", "Panel air filter"]], fits: [["mitsubishi-pajero-v80", 2008, 2021], ["mitsubishi-pajero-sport", 2008, 2021]],
   },
   {
-    slug: "land-cruiser-200-front-brake-disc", category: "brake-discs", kind: "part", brand: "Toyota", name: "Front Brake Disc — Land Cruiser 200",
+    slug: "land-cruiser-200-front-brake-disc", category: "brake-discs", kind: "part", brand: "Toyota", name: "Front Brake Disc - Land Cruiser 200",
     description: "Front brake disc for the Toyota Land Cruiser 200.",
     sku: "4PC-TOY-LC200-BD-01", price: 11_900, condition: "new_genuine", stockLocation: "nairobi", stockQty: 2, parcel: [9500, 380, 380, 80], featured: true, sortOrder: 7,
     images: [IMG.disc], specs: [["Position", "Front axle"], ["Quantity", "1 disc"]], fits: [["toyota-land-cruiser-200", 2008, 2021]],
   },
   {
-    slug: "fortuner-led-headlight-right", category: "body-lights", kind: "part", brand: "Toyota", name: "LED Headlight (Right) — Fortuner",
+    slug: "fortuner-led-headlight-right", category: "body-lights", kind: "part", brand: "Toyota", name: "LED Headlight (Right) - Fortuner",
     description: "Right-hand LED headlight unit for the Toyota Fortuner.",
     sku: "4PC-TOY-FOR-HL-R", price: 38_500, condition: "new_genuine", label: "genuine", stockLocation: "dubai", stockQty: 4, parcel: [4500, 700, 450, 350], featured: true, sortOrder: 8,
     images: [IMG.headlight], specs: [["Side", "Right (driver's side in Kenya)"], ["Type", "LED"]], fits: [["toyota-fortuner-an160", 2016, 2020]],
   },
   {
-    slug: "prado-120-1kd-engine-used", category: "engine-parts", kind: "part", brand: "Toyota", name: "Complete Engine 1KD — Prado 120 (used, tested)",
+    slug: "prado-120-1kd-engine-used", category: "engine-parts", kind: "part", brand: "Toyota", name: "Complete Engine 1KD - Prado 120 (used, tested)",
     description: "Used, tested 1KD engine for the Prado 120. Heavy item: we price it after you order and send you a quote to pay or decline.",
     sku: "4PC-TOY-PRD120-ENG-01", price: 385_000, condition: "used_tested", stockLocation: "dubai", stockQty: 1, quoteRequired: true, sortOrder: 9,
     images: [IMG.engine], specs: [["Engine", "1KD"], ["Condition", "Used, tested"]], fits: [["toyota-land-cruiser-prado-120", 2002, 2009]],
