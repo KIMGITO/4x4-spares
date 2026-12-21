@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { type ReactElement, Suspense } from "react";
 import { CheckoutColumns, CheckoutLayout, NeedHelp, Panel } from "@/components/checkout/checkout-parts";
 import { EmptyCartOnce } from "@/components/checkout/empty-cart-once";
-import { ItemRow } from "@/components/orders/item-row";
+import { OrderItems } from "@/components/orders/order-items";
 import { PriceSummary } from "@/components/orders/price-summary";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -14,7 +14,8 @@ import { type Paths, paths } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/store-settings";
 import { requireCustomer } from "@/server/auth/customer";
-import { arrivalText, getMyOrder, isPaid, numberOf, orderCharges, type OrderRecord } from "@/server/orders/queries";
+import { arrivalText, isPaid, numberOf, orderCharges } from "@/server/orders/order-data";
+import { getMyOrder, type OrderRecord } from "@/server/orders/queries";
 import { getStoreSettings } from "@/server/store-settings";
 
 type Props = PageProps<"/[country]/checkout/confirmed/[order]">;
@@ -77,18 +78,7 @@ async function Confirmation({ params }: Pick<Props, "params">): Promise<ReactEle
         side={
           <>
             <Panel title={waiting ? "Your request" : "Receipt"}>
-              <ul className="mb-3 divide-y divide-gray-200 border-b border-gray-200">
-                {order.lines.map((line) => (
-                  <li key={line.id} className="py-2.5">
-                    <ItemRow
-                      name={line.name}
-                      imageUrl={line.imageUrl ?? "/brand/logo-colour.webp"}
-                      detail={`Qty ${line.quantity}`}
-                      trailing={<span className="text-body-s font-semibold whitespace-nowrap">{line.unitPriceMinor === null ? "On quote" : formatMoney(line.unitPriceMinor * line.quantity)}</span>}
-                    />
-                  </li>
-                ))}
-              </ul>
+              <OrderItems items={order.lines} />
               {waiting ? <p className="text-body-s text-gray-500">The quote will list every charge and the arrival dates.</p> : <PriceSummary rows={priceRows(orderCharges(order))} totalMinor={order.totalMinor} totalLabel="Total paid" arrives={arrivalText(order)} />}
             </Panel>
             <NeedHelp whatsappUrl={whatsappHref(settings, `Question about order ${numberOf(order)}`)} />

@@ -1,6 +1,6 @@
 /* eslint-disable ts-patterns/no-magic-numbers -- quantities and SAMPLE prices are test data */
 import { expect, type Page, test } from "@playwright/test";
-import { addToCart, db, onPath, ready, signIn } from "./support";
+import { addToCart, db, onPath, ready, restock, signIn } from "./support";
 
 /**
  * Phase 4: cart, delivery and shipping (screens 4 and 12). C-07 to C-10 from docs/flows.md.
@@ -31,6 +31,7 @@ async function chooseTown(page: Page, town: string): Promise<void> {
 test.describe("cart, delivery and shipping (Phase 4)", () => {
   test.skip(!db, "Needs DATABASE_URL (local Postgres)");
   test.setTimeout(SLOW_TEST_MS);
+  test.beforeAll(restock);
 
   test("cart: quantities, remove, and sign-in at checkout keeps the cart", async ({ page }) => {
     await addToCart(page, PADS);

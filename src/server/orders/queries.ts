@@ -1,9 +1,6 @@
 import "server-only";
 import type { CountryCode } from "@/lib/countries";
-import type { OrderCharges } from "@/lib/orders/price-rows";
-import { type OrderStatus, orderNumber } from "@/lib/orders/status";
 import { getDb } from "@/server/db";
-import { type DateRange, formatDateRange } from "@/server/pricing/calendar";
 
 /** Customer reads. The user id always comes from requireCustomer(), so customers only see their own orders. */
 
@@ -14,8 +11,6 @@ const ORDER_INCLUDE = {
   payments: { orderBy: { createdAt: "desc" } },
   quote: true,
 } as const;
-
-const ISO_DATE_LENGTH = 10;
 
 function findOrder(where: { readonly id: string; readonly userId: string; readonly countryCode: CountryCode }) {
   return getDb().order.findFirst({ where, include: ORDER_INCLUDE });
@@ -32,36 +27,4 @@ export function isUuid(value: string): boolean {
 /** One of this customer's orders, or null (also for someone else's). */
 export async function getMyOrder(userId: string, country: CountryCode, orderId: string): Promise<OrderRecord | null> {
   return isUuid(orderId) ? findOrder({ id: orderId, userId, countryCode: country }) : null;
-}
-
-type ChargeColumns = Pick<
-  OrderRecord,
-  "itemsMinor" | "shippingMinor" | "dutyVatMinor" | "clearingMinor" | "deliveryMinor" | "discountMinor" | "totalMinor" | "shipsFromDubai" | "methodName" | "chargeableGrams" | "isPickup" | "town"
-> & { readonly lines: readonly { readonly quantity: number }[] };
-
-/** The order's stored charges for priceRows(). */
-export function orderCharges(order: ChargeColumns): OrderCharges {
-  return { ...order, itemCount: order.lines.reduce((total, { quantity }) => total + quantity, 0) };
-}
-
-export function arrivalRange(order: Pick<OrderRecord, "arrivesFrom" | "arrivesTo">): DateRange | null {
-  if (!order.arrivesFrom || !order.arrivesTo) return null;
-  return { from: order.arrivesFrom.toISOString().slice(0, ISO_DATE_LENGTH), to: order.arrivesTo.toISOString().slice(0, ISO_DATE_LENGTH) };
-}
-
-/** "3–9 Jan 2027", or undefined before the order is priced. */
-export function arrivalText(order: Pick<OrderRecord, "arrivesFrom" | "arrivesTo">): string | undefined {
-  const range = arrivalRange(order);
-  return range ? formatDateRange(range, { withYear: true }) : undefined;
-}
-
-/** Statuses from payment onwards. */
-const PAID_STATUSES: ReadonlySet<OrderStatus> = new Set(["paid", "packed", "shipped", "arrived", "cleared", "out_for_delivery", "delivered"]);
-
-export function isPaid(status: OrderStatus): boolean {
-  return PAID_STATUSES.has(status);
-}
-
-export function numberOf(order: { readonly seq: number }): string {
-  return orderNumber(order.seq);
 }

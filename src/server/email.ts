@@ -1,12 +1,14 @@
 import "server-only";
 import { canLogInsteadOfSending, logDelivery } from "./dev-delivery";
 
-/** Outgoing email through Resend (sign-in links now; order emails with React Email in Phase 4). */
+/** Outgoing email through Resend (sign-in links, and order emails from the outbox). */
 export interface EmailMessage {
   readonly to: string;
   readonly subject: string;
   /** Plain text. */
   readonly text: string;
+  /** Formatted version, for order emails. */
+  readonly html?: string;
 }
 
 export class EmailNotConfiguredError extends Error {
@@ -29,7 +31,7 @@ export function emailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }
 
-export async function sendEmail({ to, subject, text }: EmailMessage): Promise<void> {
+export async function sendEmail({ to, subject, text, html }: EmailMessage): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
   if (!apiKey || !from) {
@@ -39,7 +41,7 @@ export async function sendEmail({ to, subject, text }: EmailMessage): Promise<vo
   const response = await fetch(RESEND_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to, subject, text }),
+    body: JSON.stringify({ from, to, subject, text, html }),
   });
   if (!response.ok) throw new EmailFailedError(response.status);
 }

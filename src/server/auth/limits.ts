@@ -19,6 +19,8 @@ export const LIMITS = {
   emailsPerAddress: { max: 3, windowSeconds: 15 * 60 },
   /** Orders and quote requests placed by one customer. */
   ordersPerCustomer: { max: 20, windowSeconds: 60 * 60 },
+  /** Payments started from one IP address. */
+  paymentsPerIp: { max: 30, windowSeconds: 15 * 60 },
 } as const;
 
 export interface Limit {

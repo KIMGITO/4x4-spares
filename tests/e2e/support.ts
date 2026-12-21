@@ -88,3 +88,10 @@ export async function addToCart(page: Page, productPath: string, button = "Add t
   await page.getByRole("main").getByRole("button", { name: button, exact: true }).first().click();
   await expect(page.getByRole("main").getByText("Added to cart").first()).toBeVisible();
 }
+
+const SAMPLE_STOCK = 20;
+
+/** Paid test orders take stock; put it back so the next run does not find the sample items sold out. */
+export async function restock(): Promise<void> {
+  await db!.query("update product set stock_qty = $1 where is_sample and stock_qty < $1 and not quote_required", [SAMPLE_STOCK]);
+}
