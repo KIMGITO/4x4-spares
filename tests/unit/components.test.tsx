@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { initials } from "@/components/layout/admin-shell";
 import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
+import { Rating } from "@/components/ui/rating";
 import { Input } from "@/components/ui/form";
 import { Badge, StatusTag } from "@/components/ui/tag";
 import { isCountryCode } from "@/lib/countries";
@@ -64,10 +65,46 @@ describe("ProductCard", () => {
     );
     expect(screen.getByText("KES 6,500")).toBeInTheDocument();
     expect(screen.getByText("KES 7,800").closest("s")).not.toBeNull();
-    expect(screen.getByRole("link", { name: "Front Brake Pads, Land Cruiser Prado 150" })).toHaveAttribute(
-      "href",
-      "/ke/brakes/prado-150-front-brake-pads",
+    expect(
+      screen.getByRole("link", {
+        name: "Front Brake Pads, Land Cruiser Prado 150",
+      }),
+    ).toHaveAttribute("href", "/ke/brakes/prado-150-front-brake-pads");
+  });
+});
+
+describe("Rating (approved reviews only)", () => {
+  it("says no reviews yet when there are none", () => {
+    render(<Rating size="md" />);
+    expect(screen.getByText("No reviews yet")).toBeInTheDocument();
+  });
+
+  it("shows the average and count", () => {
+    render(<Rating rating={{ average: 4.6, count: 25 }} />);
+    expect(screen.getByText(/Rated 4\.6 out of 5/)).toBeInTheDocument();
+    expect(screen.getByText(/\(25 reviews\)/)).toBeInTheDocument();
+  });
+});
+
+describe("ProductCard layout (D-69)", () => {
+  it("uses a square photo, a regular-weight two-line name and a rating row", () => {
+    const { container } = render(
+      <ProductCard
+        product={{
+          href: "/ke/brakes/pads",
+          imageUrl: "/sample/p-brakepads.webp",
+          imageAlt: "Pads",
+          overline: "Toyota",
+          name: "Front Brake Pads",
+          stock: { level: "in_stock", text: "In stock" },
+          priceMinor: toMinor(6500),
+        }}
+      />,
     );
+    expect(container.querySelector("a.aspect-square")).not.toBeNull();
+    const heading = screen.getByRole("heading", { name: "Front Brake Pads" });
+    expect(heading).toHaveClass("font-normal", "line-clamp-2");
+    expect(screen.getByText("No reviews")).toBeInTheDocument();
   });
 });
 

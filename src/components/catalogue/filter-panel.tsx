@@ -4,6 +4,7 @@ import { Checkbox } from "@/components/ui/form";
 import { controlClass } from "@/components/ui/control";
 import { Icon } from "@/components/ui/icon";
 import { Card } from "@/components/ui/layout";
+import { clearFiltersHref } from "@/lib/active-filters";
 import { cn } from "@/lib/cn";
 import {
   type CatalogueQuery,
@@ -25,7 +26,10 @@ import { VehicleFilterFields } from "./vehicle-filter-fields";
 
 export interface FilterOptions {
   readonly makes: readonly string[];
-  readonly categories: readonly { readonly slug: string; readonly name: string }[];
+  readonly categories: readonly {
+    readonly slug: string;
+    readonly name: string;
+  }[];
   readonly vehicles: readonly VehicleOption[];
   readonly brands: readonly string[];
 }
@@ -41,6 +45,8 @@ interface FilterPanelProps {
   readonly showCategory?: boolean;
   readonly showVehicle?: boolean;
   readonly requestPartPath: string;
+  /** How many filters are applied, shown next to the heading. */
+  readonly appliedCount?: number;
 }
 
 const TB = 1000;
@@ -53,11 +59,21 @@ const storageLabel = (gb: number, last: boolean): string => {
  * Shop filters (screens 2 and 7). A plain GET form: every change reloads the page with the new
  * URL, so results are server-rendered and shareable. Counts show how many results each option gives.
  */
-export function FilterPanel({ kind, action, query, facets, options, showCategory = true, showVehicle = true, requestPartPath }: FilterPanelProps): ReactElement {
+export function FilterPanel({
+  kind,
+  action,
+  query,
+  facets,
+  options,
+  showCategory = true,
+  showVehicle = true,
+  requestPartPath,
+  appliedCount = 0,
+}: FilterPanelProps): ReactElement {
   const conditions = kind === "part" ? PART_CONDITIONS : DEVICE_CONDITIONS;
   const lastStorage = STORAGE_OPTIONS[STORAGE_OPTIONS.length - 1];
   return (
-    <Card className="self-start">
+    <Card id="filters" className="scroll-mt-4 self-start">
       {/* Keyed by the URL: checkboxes take their state from it only when created, so the form is rebuilt when it changes. */}
       <AutoSubmitForm key={toSearchParams(query).toString()} action={action} aria-label="Filters">
         {query.q ? <input type="hidden" name="q" value={query.q} /> : null}
@@ -68,8 +84,9 @@ export function FilterPanel({ kind, action, query, facets, options, showCategory
           <h2 className="flex items-center gap-2 text-body font-bold">
             <Icon name="filter" size={18} />
             Filters
+            {appliedCount > 0 ? <span className="rounded-xs bg-red-600 px-1.5 text-label font-bold text-white">{appliedCount}</span> : null}
           </h2>
-          <ClearVehicleLink href={query.q ? `${action}?q=${encodeURIComponent(query.q)}` : action} className="text-body-s font-bold text-red-600 hover:text-red-700">
+          <ClearVehicleLink href={clearFiltersHref(action, query)} className="text-body-s font-bold text-red-600 hover:text-red-700">
             Clear all
           </ClearVehicleLink>
         </div>

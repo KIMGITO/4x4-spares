@@ -24,21 +24,22 @@ export function PurchasePanel({ item, cartPath, stockQty, quoteOnly }: PurchaseP
   const soldOut = stockQty <= 0;
   const max = Math.max(1, Math.min(MAX_LINE_QUANTITY, stockQty));
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    // Phones: quantity and Add to cart share a row, Buy now takes the next. Wider screens: one row. Labels never wrap (D-69).
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
       <QuantityStepper value={quantity} onChange={setQuantity} max={max} label={`Quantity of ${item.name}`} />
       <AddToCartButton
         item={item}
         quantity={quantity}
         size="lg"
-        block={false}
-        className="min-w-40 flex-1 uppercase"
+        className="px-4 uppercase"
         disabled={soldOut}
         label={quoteOnly ? "Request a quote" : "Add to cart"}
       />
       <Button
         variant="secondary"
         size="lg"
-        className="min-w-40 flex-1 uppercase"
+        block
+        className="col-span-2 min-w-0 px-4 uppercase sm:col-span-1"
         disabled={soldOut}
         onClick={() => {
           add(item, quantity);
@@ -46,7 +47,7 @@ export function PurchasePanel({ item, cartPath, stockQty, quoteOnly }: PurchaseP
         }}
       >
         <Icon name="bolt" size={18} strokeWidth={2.2} />
-        Buy now
+        <span className="truncate">Buy now</span>
       </Button>
     </div>
   );

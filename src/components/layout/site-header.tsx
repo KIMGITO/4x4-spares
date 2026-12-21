@@ -2,9 +2,7 @@ import Link from "next/link";
 import type { ReactElement } from "react";
 import { Logo } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icon";
-import { Dropdown } from "@/components/ui/dropdown";
 import { Container } from "@/components/ui/layout";
-import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/tag";
 import type { Country } from "@/lib/countries";
 import type { Paths } from "@/lib/paths";
@@ -12,6 +10,7 @@ import { type StoreSettings, whatsappHref } from "@/lib/store-settings";
 import { HeaderAction } from "./header-action";
 import { HeaderCart } from "./header-cart";
 import { MobileMenu } from "./mobile-menu";
+import { SearchForm } from "./search-form";
 
 export interface NavItem {
   readonly label: string;
@@ -34,7 +33,10 @@ interface SiteHeaderProps {
   readonly paths: Paths;
   readonly nav: readonly NavItem[];
   /** Options for the search category filter. */
-  readonly searchCategories: readonly { readonly slug: string; readonly name: string }[];
+  readonly searchCategories: readonly {
+    readonly slug: string;
+    readonly name: string;
+  }[];
   readonly visitor?: HeaderVisitor;
 }
 
@@ -71,21 +73,12 @@ function mobileMenuLinks(nav: readonly NavItem[], paths: Paths): readonly NavIte
   ];
 }
 
+/** Black strip: the store tagline (a Store setting, D-59, D-67), and help links on desktop. Empty tagline leaves the mobile strip out. */
 function TopBar({ settings, country, paths }: Pick<SiteHeaderProps, "settings" | "country" | "paths">): ReactElement {
   return (
     <div className="bg-black-950 text-label text-gray-200">
       <Container className="hidden h-[38px] items-center justify-between gap-6 md:flex">
-        <div className="flex items-center gap-5">
-          <span className="flex items-center gap-1.5">
-            <Icon name="pin" size={15} className="text-red-600" />
-            {settings.location}
-          </span>
-          <span>{settings.topBarMessage}</span>
-          <span className="flex items-center gap-1.5">
-            <Icon name="truck" size={15} className="text-red-600" />
-            Delivery across {country.name}
-          </span>
-        </div>
+        <p className="font-semibold text-white">{settings.tagline}</p>
         <nav aria-label="Help" className="flex items-center gap-6">
           <Link href={paths.track} className="hover:text-white">
             Track order
@@ -103,49 +96,8 @@ function TopBar({ settings, country, paths }: Pick<SiteHeaderProps, "settings" |
           </span>
         </nav>
       </Container>
-      <p className="flex h-[30px] items-center justify-center gap-1.5 text-tag md:hidden">
-        <Icon name="truck" size={13} className="text-red-600" />
-        Delivery across {country.name}, Pay with M-Pesa or card
-      </p>
+      {settings.tagline ? <p className="flex h-[30px] items-center justify-center px-4 font-semibold text-white md:hidden">{settings.tagline}</p> : null}
     </div>
-  );
-}
-
-interface SearchFormProps {
-  readonly action: string;
-  readonly categories: SiteHeaderProps["searchCategories"];
-  readonly compact?: boolean;
-  readonly className?: string;
-}
-
-/** Plain GET form: works without JavaScript. */
-function SearchForm({ action, categories, compact, className }: SearchFormProps): ReactElement {
-  return (
-    <form action={action} method="get" role="search" className={cn("flex h-12 rounded-sm border-2 border-red-600 bg-white", className)}>
-      {compact ? null : (
-        <Dropdown
-          name="category"
-          label="Category"
-          defaultValue=""
-          options={[{ value: "", label: "All categories" }, ...categories.map((c) => ({ value: c.slug, label: c.name }))]}
-          className="rounded-l-xs border-r border-gray-300 bg-gray-100"
-          triggerClassName="h-full w-auto min-w-40 rounded-none border-0 bg-transparent pl-4 text-gray-700 hover:border-0"
-        />
-      )}
-      <label className="flex flex-1">
-        <span className="sr-only">Search</span>
-        <input
-          type="search"
-          name="q"
-          placeholder={compact ? "Search parts or vehicle..." : "Search parts, vehicles, laptops or phones..."}
-          className="w-full rounded-l-xs px-4 text-body-s placeholder:text-gray-500 focus:outline-none"
-        />
-      </label>
-      <button type="submit" className="flex items-center gap-2 rounded-r-xs bg-red-600 px-4 font-bold text-white hover:bg-red-700 md:px-6">
-        <Icon name="search" size={18} strokeWidth={2.2} />
-        <span className={compact ? "sr-only" : "text-body"}>Search</span>
-      </button>
-    </form>
   );
 }
 

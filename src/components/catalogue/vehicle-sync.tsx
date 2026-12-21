@@ -47,10 +47,20 @@ export function VehicleSync({ current, applySaved }: VehicleSyncProps): null {
 }
 
 /** A link that also forgets the selected vehicle ("Change vehicle", "Clear all"). */
-export function ClearVehicleLink({ href, className, children }: { readonly href: string; readonly className?: string; readonly children: ReactNode }): ReactElement {
+export function ClearVehicleLink({
+  href,
+  className,
+  children,
+  "aria-label": ariaLabel,
+}: {
+  readonly href: string;
+  readonly className?: string;
+  readonly children: ReactNode;
+  readonly "aria-label"?: string;
+}): ReactElement {
   const clear = useVehicleStore((state) => state.clear);
   return (
-    <Link href={href} className={className} onClick={() => clear()}>
+    <Link href={href} className={className} aria-label={ariaLabel} scroll={false} onClick={() => clear()}>
       {children}
     </Link>
   );

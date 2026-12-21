@@ -24,13 +24,14 @@ export function ProductGrid({ items, paths, priorityCount = 0, className }: Prod
       {items.map((item, index) => {
         const card = toProductCard(item, paths);
         return (
-          <li key={item.id} className="flex">
+          <li key={item.id} className="flex min-w-0">
             <ProductCard
               className="w-full"
               product={card}
               priority={index < priorityCount}
               action={
                 <AddToCartButton
+                  compact
                   variant={BUTTON_VARIANTS[index % BUTTON_VARIANTS.length]}
                   disabled={card.stock.level === "out_of_stock"}
                   label={card.quoteOnly ? "Request a quote" : undefined}

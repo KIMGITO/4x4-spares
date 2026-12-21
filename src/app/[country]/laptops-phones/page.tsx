@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { type ReactElement, Suspense } from "react";
-import { deliverySummary } from "@/components/catalogue/trust-row";
 import { ButtonLink } from "@/components/ui/button";
 import { FeatureTile } from "@/components/ui/layout";
 import { toCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
 import { getCatalogue } from "@/server/catalogue/queries";
+import { deliverySummary } from "@/server/pricing/delivery-summary";
 import { getPricingRules } from "@/server/pricing/load";
 import { ListingContent } from "../_catalogue/listing-content";
 import { ListingFallback } from "../_catalogue/listing-fallback";

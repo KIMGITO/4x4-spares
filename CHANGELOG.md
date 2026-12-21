@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-21: Storefront polish (D-66..D-73)
+- Dropdown lists always open on top of other content (portal, fixed position, open upwards when needed).
+- Native scrollbars, number arrows and search clear buttons hidden across the site, desktop and mobile.
+- Top bar shows the tagline "Quality parts. Trusted connections." instead of "Delivery across Kenya, Pay with M-Pesa or card".
+- Trust tiles removed from home and product page.
+- Mobile footer completed: Shop, Help and Company links, newsletter, contacts, Secured by Paystack.
+- Product card redesigned: square photo, lighter two-line name, rating row, buttons that never wrap. Product page: smaller title, rating line, smaller description text, buttons on one line.
+- Product photos: arrows, "1 of 4" count and scrolling thumbnails on phones too.
+- Applied filters are listed above the results, each removable; "Filters (N)" on phones.
+- Search and filter changes show "Searching…" / "Updating results…" with skeleton cards.
+
+## 2026-12-20: First Cloudflare deploy
+- Live (search engines blocked, D-43): https://pc4x4-store.kimanthidennis02.workers.dev
+- Supabase project in Ireland (eu-west-1) instead of Frankfurt (D-18); 3 migrations applied, SAMPLE seed loaded. Hyperdrive and R2 cache bucket created.
+- Fixes found on Cloudflare: Hyperdrive on the session pooler with 10 connections (two transaction poolers returned wrong rows) and the build on the transaction pooler (D-44); one Prisma client per Node process (D-64); postponed state stored uncompressed, pages went from 16 to 18 s to about 1 s (D-63). Deploy steps in D-65.
+- Known issue: on Cloudflare, `/ke/shop`, `/ke/laptops-phones` and `/ke/search` log "Expected the resume to render <sc>" and their product list renders in the browser, not in the server HTML. Same build under `next start` is correct. Must be fixed before launch (SEO check: content visible without JavaScript).
+
 ## 2026-12-20: Client company profile merged (D-57..D-62)
 - "Japanese" dropped from all copy; home title is now "4x4 spare parts in Kenya, from Dubai"; product badge says "Genuine".
 - Page descriptions take the makes from the vehicle list (first four, then "and more") instead of a hard-coded list.

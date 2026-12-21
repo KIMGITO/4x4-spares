@@ -34,3 +34,15 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 - Sitemap `/sitemap.xml`: home, shop, vehicles, laptops & phones, deals, every category, vehicle and product. Search, cart, checkout, account and admin are left out.
 - Titles and descriptions are clipped to 60 and 155 characters by `src/lib/seo.ts`.
 - Lighthouse not measured yet: it is not installed here. Run it against the deployed site before Phase 2 is signed off, and record the scores above.
+
+## Open issue before launch (found 20 Dec 2026, first Cloudflare deploy)
+
+- On Cloudflare Workers, `/ke/shop`, `/ke/laptops-phones` and `/ke/search` fail to resume their prerendered shell ("Expected the resume to render <sc> in this slot but instead it rendered <sc3>"). React falls back to client rendering, so the product list is not in the server HTML. `/ke/brakes` and other `[category]` pages are fine; the same build under `next start` is fine. Fix before `ALLOW_INDEXING=true` (D-43).
+
+## Storefront polish checks (21 Dec 2026, D-66..D-73)
+
+- Product page: still one `<h1>` (now Inter semibold, smaller); Product + Offer JSON-LD unchanged. No AggregateRating until approved reviews exist (Phase 6).
+- Footer: the mobile link groups are `<details>` sections; the links are in the server HTML and crawlable when folded. Desktop and mobile copies of the footer links are both in the HTML (one hidden by CSS).
+- Listing pages: the applied-filter chips are plain links to filtered URLs, which already carry their canonical tags; no new indexable URLs.
+- Product card photos keep explicit `sizes`, alt text and lazy loading below the fold.
+- Lighthouse still not measured (see above).

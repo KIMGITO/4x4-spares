@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { type ReactElement, type ReactNode, Suspense } from "react";
+import { type ReactElement, Suspense } from "react";
 import { Breadcrumbs } from "@/components/catalogue/breadcrumbs";
 import { ProductGrid } from "@/components/catalogue/product-grid";
 import { DeliveryEstimate } from "@/components/product/delivery-estimate";
@@ -11,8 +11,9 @@ import { ProductGallery } from "@/components/product/product-gallery";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PaymentLogos } from "@/components/ui/brand";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 import { Card, Container, SectionHeading } from "@/components/ui/layout";
+import { Rating } from "@/components/ui/rating";
 import { Tabs } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/tag";
 import { CONDITION_LABELS, type ConditionKey } from "@/lib/catalogue-query";
@@ -103,7 +104,11 @@ async function ProductContent({ params }: Pick<Props, "params">): Promise<ReactE
             </p>
             <p>SKU: {product.sku}</p>
           </div>
-          <h1 className="font-display text-h2 font-extrabold md:text-h1">{product.name}</h1>
+          <div className="flex flex-col gap-2">
+            <h1 className="text-h3 font-semibold text-black-900 md:text-h2">{product.name}</h1>
+            {/* Approved reviews arrive in Phase 6; until then this reads "No reviews yet". */}
+            <Rating size="md" />
+          </div>
           <StockLine product={product} />
           <PriceBox product={product} quoteOnly={quoteOnly} />
           {product.kind === "part" ? <FitsCard product={product} paths={p} settings={settings} /> : <KeySpecs product={product} />}
@@ -126,16 +131,6 @@ async function ProductContent({ params }: Pick<Props, "params">): Promise<ReactE
               <Estimate product={product} rules={rules} />
             </Suspense>
           </DeliveryFees>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body-s text-gray-500">
-            <TrustItem icon="shieldCheck">Genuine verified</TrustItem>
-            <TrustItem icon="return">
-              <Link href={p.legal("returns")} className="hover:text-red-600">
-                Easy returns
-              </Link>
-            </TrustItem>
-            {product.kind === "part" ? <TrustItem icon="check">Fit checked by chassis no.</TrustItem> : <TrustItem icon="check">Tested and graded</TrustItem>}
-            <TrustItem icon="support">Expert advice</TrustItem>
-          </ul>
         </div>
       </div>
 
@@ -205,7 +200,7 @@ function PriceBox({ product, quoteOnly }: { readonly product: ProductDetail; rea
         ) : (
           <p className="mt-1">
             <span className="font-display text-h1 font-extrabold">{formatMoney(product.priceMinor)}</span>
-            <span className="ml-2 text-body text-gray-500">
+            <span className="block text-body text-gray-500 sm:ml-2 sm:inline">
               {product.unitLabel ? `/ ${product.unitLabel}, ` : ""}VAT incl.
             </span>
           </p>
@@ -277,16 +272,15 @@ function SpecTable({ specs }: { readonly specs: readonly { readonly label: strin
   );
 }
 
-function TrustItem({ icon, children }: { readonly icon: IconName; readonly children: ReactNode }): ReactElement {
-  return (
-    <li className="flex items-center gap-1.5">
-      <Icon name={icon} size={16} className="text-red-600" />
-      {children}
-    </li>
-  );
-}
-
-function tabItems(product: ProductDetail, rules: PricingRules, p: Paths): readonly { readonly id: string; readonly label: string; readonly content: ReactElement }[] {
+function tabItems(
+  product: ProductDetail,
+  rules: PricingRules,
+  p: Paths,
+): readonly {
+  readonly id: string;
+  readonly label: string;
+  readonly content: ReactElement;
+}[] {
   const details = [
     { label: "SKU", value: product.sku },
     ...(product.oemNumber ? [{ label: "OEM number", value: product.oemNumber }] : []),
@@ -299,7 +293,7 @@ function tabItems(product: ProductDetail, rules: PricingRules, p: Paths): readon
       label: "Description",
       content: (
         <div className="grid gap-6 md:grid-cols-2">
-          <p className="text-body text-gray-700">{product.description}</p>
+          <p className="text-body-s text-gray-700">{product.description}</p>
           <SpecTable specs={product.specs} />
         </div>
       ),

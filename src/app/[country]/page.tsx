@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactElement } from "react";
 import { CategoryTiles } from "@/components/catalogue/category-tiles";
 import { ProductGrid } from "@/components/catalogue/product-grid";
-import { deliverySummary, TrustRow } from "@/components/catalogue/trust-row";
 import { VehicleFinder } from "@/components/catalogue/vehicle-finder";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -19,6 +18,7 @@ import { makesPhrase, vehicleMakes } from "@/lib/vehicles";
 import { buildListing } from "@/server/catalogue/filter";
 import { getCatalogue, getCategories, getVehicles } from "@/server/catalogue/queries";
 import { getPricingRules } from "@/server/pricing/load";
+import { deliverySummary } from "@/server/pricing/delivery-summary";
 import { getStoreSettings } from "@/server/store-settings";
 
 type Props = PageProps<"/[country]">;
@@ -180,9 +180,7 @@ export default async function HomePage({ params }: Props): Promise<ReactElement>
         </div>
       </Container>
 
-      <Container className="my-10 md:my-12">
-        <TrustRow zones={rules.zones} />
-      </Container>
+      <div aria-hidden className="h-10 md:h-12" />
     </>
   );
 }

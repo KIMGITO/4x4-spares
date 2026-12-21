@@ -39,6 +39,7 @@
   --color-green-500: #1faf55; /* WhatsApp (questions only) */
   --color-green-700: #15803d; /* in stock, success text */
   --color-amber-100: #fef3c7; /* amber tag background */
+  --color-amber-500: #f59e0b; /* rating stars only (screen 21, D-68) */
   --color-amber-700: #b45309; /* low stock, warnings */
   --color-amber-800: #92400e; /* amber tag text */
   --color-blue-100: #dbeafe; /* blue tag background (admin "Packed") */
@@ -94,6 +95,35 @@
   :focus-visible {
     outline: 2px solid var(--color-red-600);
     outline-offset: 2px;
+  }
+
+  /* No native scrollbars anywhere, desktop or mobile (owner rule, D-66). Scrolling still works by wheel, touch and keyboard. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* No native number arrows, search clear button or summary marker: the app draws its own controls. */
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 

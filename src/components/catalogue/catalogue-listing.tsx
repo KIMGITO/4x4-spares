@@ -1,12 +1,16 @@
 import type { ReactElement, ReactNode } from "react";
 import { ButtonLink, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/layout";
-import { type CatalogueQuery, catalogueHref, PAGE_SIZE } from "@/lib/catalogue-query";
+import { Icon } from "@/components/ui/icon";
+import { activeFilters, clearFiltersHref } from "@/lib/active-filters";
+import { catalogueHref, PAGE_SIZE } from "@/lib/catalogue-query";
 import type { Paths } from "@/lib/paths";
 import type { ListingPage } from "@/server/catalogue/listing";
+import { ActiveFilters } from "./active-filters";
 import { FilterPanel } from "./filter-panel";
 import { type Chip, FilterChips, SortForm } from "./listing-toolbar";
 import { Pagination } from "./pagination";
+import { PendingResults } from "./pending-results";
 import { ProductGrid } from "./product-grid";
 import { ClearVehicleLink } from "./vehicle-sync";
 
@@ -28,6 +32,8 @@ interface CatalogueListingProps {
 /** Filters, chips, sort, product grid and pages: shared by shop, category, vehicle, deals, search and laptops & phones. */
 export function CatalogueListing({ kind, path, page, paths, chips, banner, showCategory, showVehicle, noun = "products" }: CatalogueListingProps): ReactElement {
   const { listing, query, options } = page;
+  const applied = activeFilters(query, options, { fixedVehicle: !showVehicle });
+  const clearHref = clearFiltersHref(path, query);
   const first = listing.total === 0 ? 0 : (listing.page - 1) * PAGE_SIZE + 1;
   const last = Math.min(listing.page * PAGE_SIZE, listing.total);
   return (
@@ -42,33 +48,51 @@ export function CatalogueListing({ kind, path, page, paths, chips, banner, showC
           showCategory={showCategory}
           showVehicle={showVehicle}
           requestPartPath={paths.requestPart}
+          appliedCount={applied.length}
         />
       </div>
       <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-2">
         {banner}
         <div className="flex flex-wrap items-center justify-between gap-3">
           {chips ? <FilterChips chips={chips} /> : <span />}
-          <SortForm action={path} query={query} />
+          <div className="flex items-center gap-3">
+            {/* On phones and tablets the filter panel sits under the results. */}
+            <a
+              href="#filters"
+              className={buttonVariants({
+                variant: "outline",
+                size: "md",
+                className: "gap-1.5 lg:hidden",
+              })}
+            >
+              <Icon name="filter" size={16} />
+              Filters{applied.length > 0 ? ` (${applied.length})` : ""}
+            </a>
+            <SortForm action={path} query={query} />
+          </div>
         </div>
-        {listing.total === 0 ? (
-          <EmptyResults path={path} query={query} paths={paths} kind={kind} />
-        ) : (
-          <>
-            <ProductGrid items={listing.items} paths={paths} priorityCount={4} />
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-body-s text-gray-500" aria-live="polite">
-                Showing {first}–{last} of {listing.total} {noun}
-              </p>
-              <Pagination page={listing.page} pageCount={listing.pageCount} hrefFor={(n) => catalogueHref(path, query, { page: n })} />
-            </div>
-          </>
-        )}
+        <ActiveFilters filters={applied} path={path} query={query} clearHref={clearHref} />
+        <PendingResults>
+          {listing.total === 0 ? (
+            <EmptyResults clearHref={clearHref} paths={paths} kind={kind} />
+          ) : (
+            <>
+              <ProductGrid items={listing.items} paths={paths} priorityCount={4} />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-body-s text-gray-500" aria-live="polite">
+                  Showing {first}–{last} of {listing.total} {noun}
+                </p>
+                <Pagination page={listing.page} pageCount={listing.pageCount} hrefFor={(n) => catalogueHref(path, query, { page: n })} />
+              </div>
+            </>
+          )}
+        </PendingResults>
       </div>
     </div>
   );
 }
 
-function EmptyResults({ path, query, paths, kind }: { readonly path: string; readonly query: CatalogueQuery; readonly paths: Paths; readonly kind: "part" | "device" }): ReactElement {
+function EmptyResults({ clearHref, paths, kind }: { readonly clearHref: string; readonly paths: Paths; readonly kind: "part" | "device" }): ReactElement {
   return (
     <Card className="flex flex-col items-start gap-3 p-6">
       <h2 className="font-display text-h3 font-extrabold">Nothing matches these filters</h2>
@@ -81,7 +105,7 @@ function EmptyResults({ path, query, paths, kind }: { readonly path: string; rea
         <ButtonLink href={paths.requestPart} size="sm">
           Request a part
         </ButtonLink>
-        <ClearVehicleLink href={query.q ? `${path}?q=${encodeURIComponent(query.q)}` : path} className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <ClearVehicleLink href={clearHref} className={buttonVariants({ variant: "outline", size: "sm" })}>
           Clear filters
         </ClearVehicleLink>
       </div>
