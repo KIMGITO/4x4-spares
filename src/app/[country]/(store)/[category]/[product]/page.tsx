@@ -165,6 +165,7 @@ async function Estimate({ product, rules }: { readonly product: ProductDetail; r
     stockLocation: product.stockLocation,
     parcel: product.parcel,
     quoteRequired: product.quoteRequired,
+    stockQty: product.stockQty,
   };
   return <DeliveryEstimate delivery={productDelivery(line, rules, todayIn(rules.timeZone, new Date()))} />;
 }

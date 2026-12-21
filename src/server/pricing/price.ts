@@ -16,6 +16,8 @@ export interface PriceLine {
   readonly parcel: Parcel;
   /** The admin's "quote required" switch on the product. */
   readonly quoteRequired: boolean;
+  /** Units in stock; ordering more needs a quote. */
+  readonly stockQty: number;
 }
 
 /** Charges are rounded up to whole shillings: prices are shown without cents. */
@@ -37,10 +39,11 @@ function sum(values: readonly number[]): number {
 
 /**
  * True when the item cannot be priced at checkout and goes to the admin as a quote request:
- * the product's switch is on, or it ships from Dubai without weight and box size (and the admin rule is on).
+ * the product's switch is on, there is not enough stock, or it ships from Dubai without weight and
+ * box size (and the admin rule is on). flows.md: "no weight, bulky, out of stock".
  */
 export function needsQuote(line: PriceLine, rules: Pick<PricingRules, "noWeightMeansQuote" | "volumetricDivisor">): boolean {
-  if (line.quoteRequired) return true;
+  if (line.quoteRequired || line.quantity > line.stockQty) return true;
   if (line.stockLocation !== "dubai") return false;
   return rules.noWeightMeansQuote && chargeableGrams(line.parcel, rules.volumetricDivisor) === null;
 }

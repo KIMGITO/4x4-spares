@@ -49,6 +49,10 @@ export interface PricingRules {
   readonly clearingFeeMinor: number;
   readonly handlingBp: number;
   readonly noWeightMeansQuote: boolean;
+  /** KES for 1 AED, as a decimal string; copied onto each order (D-06). */
+  readonly exchangeRate: string;
+  /** How long checkout holds a price. */
+  readonly priceLockMinutes: number;
   readonly dispatchDays: DaySpan;
   readonly clearingDays: DaySpan;
   readonly skipSundaysHolidays: boolean;

@@ -9,7 +9,8 @@ import { stockText, toProductCard } from "@/server/catalogue/card";
 import { applyFilters, buildListing, type CatalogueItem, facetCounts, relatedItems, searchScore, storageMatches } from "@/server/catalogue/filter";
 import { routeExists, toRouteIndex } from "@/lib/route-index";
 import { PHONE_BRANDS, SAMPLE_CATEGORIES, SAMPLE_PRODUCTS, SAMPLE_VEHICLES } from "../../prisma/sample-data";
-import { cartCount, cartSubtotal, MAX_LINE_QUANTITY, useCartStore } from "@/stores/cart-store";
+import { MAX_LINE_QUANTITY } from "@/lib/cart";
+import { cartCount, cartSubtotal, useCartStore } from "@/stores/cart-store";
 
 function item(overrides: Partial<CatalogueItem> & Pick<CatalogueItem, "id" | "name">): CatalogueItem {
   return {

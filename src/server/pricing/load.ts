@@ -44,6 +44,8 @@ export async function getPricingRules(country: CountryCode): Promise<PricingRule
     clearingFeeMinor: settings.clearingFeeMinor,
     handlingBp: settings.handlingBp,
     noWeightMeansQuote: settings.noWeightMeansQuote,
+    exchangeRate: settings.exchangeRate.toString(),
+    priceLockMinutes: settings.priceLockMinutes,
     dispatchDays: { min: settings.dispatchDaysMin, max: settings.dispatchDaysMax },
     clearingDays: { min: settings.clearingDaysMin, max: settings.clearingDaysMax },
     skipSundaysHolidays: settings.skipSundaysHolidays,

@@ -3,7 +3,7 @@ import type { Paths } from "@/lib/paths";
 import type { CatalogueItem } from "./filter";
 
 /** Fallback picture when a product has no photo yet. */
-const NO_IMAGE_URL = "/brand/logo-colour.webp";
+export const NO_IMAGE_URL = "/brand/logo-colour.webp";
 
 export function stockLevel(item: Pick<CatalogueItem, "stockQty" | "lowStockAt" | "quoteRequired">): StockLevel {
   if (item.quoteRequired) return "quote_required";

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { MAX_LINE_QUANTITY } from "@/lib/cart";
 
 /**
  * The cart, kept in this browser so visitors can shop without an account (flows.md, Customer flows).
@@ -13,8 +14,6 @@ export interface CartLine {
   readonly unitPriceMinor: number;
   readonly quantity: number;
 }
-
-export const MAX_LINE_QUANTITY = 99;
 
 interface CartState {
   readonly lines: readonly CartLine[];

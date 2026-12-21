@@ -5,7 +5,8 @@ import { type ReactElement, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
-import { type CartLine, MAX_LINE_QUANTITY, useCartStore } from "@/stores/cart-store";
+import { MAX_LINE_QUANTITY } from "@/lib/cart";
+import { type CartLine, useCartStore } from "@/stores/cart-store";
 import { AddToCartButton } from "./add-to-cart-button";
 
 interface PurchasePanelProps {

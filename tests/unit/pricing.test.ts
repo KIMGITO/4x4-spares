@@ -59,6 +59,8 @@ const RULES: PricingRules = {
   clearingFeeMinor: 50_000,
   handlingBp: 100, // 1%
   noWeightMeansQuote: true,
+  exchangeRate: "35.2000",
+  priceLockMinutes: 30,
   dispatchDays: { min: 1, max: 2 },
   clearingDays: { min: 2, max: 3 },
   skipSundaysHolidays: true,
@@ -76,6 +78,7 @@ const BRAKE_PADS: PriceLine = {
   stockLocation: "dubai",
   parcel: { weightGrams: 2100, lengthMm: 300, widthMm: 200, heightMm: 100 },
   quoteRequired: false,
+  stockQty: 20,
 };
 
 describe("chargeable weight (flows.md: greater of actual and volumetric)", () => {
@@ -108,6 +111,12 @@ describe("quote required", () => {
     const noWeight = { ...BRAKE_PADS, parcel: { ...BRAKE_PADS.parcel, weightGrams: null } };
     expect(needsQuote(noWeight, RULES)).toBe(true);
     expect(needsQuote(noWeight, { ...RULES, noWeightMeansQuote: false })).toBe(false);
+  });
+
+  it("is required when the item is out of stock or more are ordered than are in stock", () => {
+    expect(needsQuote({ ...BRAKE_PADS, stockQty: 0 }, RULES)).toBe(true);
+    expect(needsQuote({ ...BRAKE_PADS, stockQty: 2, quantity: 3 }, RULES)).toBe(true);
+    expect(needsQuote({ ...BRAKE_PADS, stockQty: 2, quantity: 2 }, RULES)).toBe(false);
   });
 
   it("is not required for Nairobi stock without weight (no international shipping)", () => {
