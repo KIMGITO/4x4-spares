@@ -32,6 +32,9 @@ test("a request with a photo is saved, and the store is told by email", async ({
   await fillIn(page, partName, local);
   await page.locator('input[type="file"]').setInputFiles([PHOTO, PHOTO]);
   await page.getByRole("button", { name: /^Remove/ }).first().click();
+  // With Turnstile keys set, the form can be sent only once the check has finished.
+  const check = page.locator('input[name="cf-turnstile-response"]');
+  if ((await check.count()) > 0) await expect(check).not.toHaveValue("");
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("We have your request")).toBeVisible();
   const { rows } = await db!.query("select r.phone_number, r.town, count(p.id)::int as photos from part_request r left join part_request_photo p on p.request_id = r.id where r.part_name = $1 group by r.id", [partName]);

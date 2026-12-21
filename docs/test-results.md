@@ -73,6 +73,15 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Phone viewport 390px: page width, scroll position while using Sort by and Model, list height, chip removal, forced dark mode | 2026-12-21 | Pass | Page was 395px wide on a 390px screen before; now 390. List 311px tall before, 231px now. |
 | E2E storefront-polish (desktop + Pixel 7) on the local dev server | 2026-12-21 | Partial | 12 passed, including the new D-91 test; 8 failed. The failures seen were page-load timeouts on a slow dev server. CI runs the full suite on push. |
 
+## Free plan speed (21 Dec 2026, D-93)
+
+| Check | Date | Result | Notes |
+| --- | --- | --- | --- |
+| Unit: tests/unit/serve.test.ts, and the full unit suite | 2026-12-21 | Pass | Typecheck and lint clean. |
+| Every saved page loaded twice on a Cloudflare preview version | 2026-12-21 | Pass | 388 of 388 complete; median 0.7 s, then 0.2 s. |
+| Chrome, desktop and Pixel 7, on the preview: home, product, delivery dates, add to cart, back, filter link, sign-in page | 2026-12-21 | Pass | No page errors. |
+| Same run: typed search | 2026-12-21 | Fail | 503 on the free plan (needs Next.js). Passes in the local Workers runtime, which has no CPU limit. |
+
 ## Checkout (Phase 4, 21 Dec 2026)
 
 | Check | Date | Result | Notes |
@@ -86,4 +95,5 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Cloudflare runtime: Paystack webhook | 2026-12-21 | Pass | Unsigned or forged: 401. Wrong amount: flagged, order stays Awaiting payment. Right amount: Paid. Repeated: no change. |
 | Cloudflare runtime: photo upload with Turnstile test keys, stored as WebP; request without a Turnstile token refused | 2026-12-21 | Pass | Local R2 and Images. |
 | Cloudflare runtime: cron runs `/api/scheduled`; without the secret 401 | 2026-12-21 | Pass | |
+| Merged with the free plan speed branch: 256 unit and database tests, lint, types, build with 195 saved pages, 22 browser tests plus photo upload, cron and webhook refusal on local workerd | 2026-12-21 | Pass | Request a part is left out of the saved pages (D-102). |
 | Full E2E run, including accounts.spec.ts after its helpers moved | | Not run | |

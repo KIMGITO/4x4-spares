@@ -3,7 +3,7 @@ import { runScheduled } from "@/server/scheduled";
 
 const HTTP_UNAUTHORIZED = 401;
 
-/** Called every five minutes by the Cloudflare Cron Trigger (worker.ts), and by nobody else. */
+/** Called every five minutes by the Cloudflare Cron Trigger (cloudflare/worker.mjs), and by nobody else. */
 export async function POST(request: Request): Promise<Response> {
   if (!authorised(request.headers.get("authorization"))) return new Response("Unauthorized", { status: HTTP_UNAUTHORIZED });
   return Response.json(await runScheduled());

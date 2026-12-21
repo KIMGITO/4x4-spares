@@ -45,7 +45,7 @@ describe.skipIf(!testDb)("quotes", { timeout: DB_TIMEOUT_MS }, () => {
     arrives: { from: "2027-02-02", to: "2027-02-16" },
   });
   const send = (order: { readonly id: string; readonly lineId: string }, actor = MANAGER) => sendQuote(db, priceOf(order), actor, NOW);
-  const read = (id: string) => db.order.findUniqueOrThrow({ where: { id }, include: { quote: true, lines: true, notifications: true, payments: true, events: true } });
+  const read = (id: string) => db.order.findUniqueOrThrow({ where: { id }, include: { quote: true, lines: true, notifications: true, payments: true, events: { orderBy: { at: "asc" } } } });
 
   it("C-14: stores the priced charges, sends the link and charges nothing", async () => {
     const order = await request();

@@ -1,11 +1,16 @@
 # Changelog
 
-## 2026-12-21: Checkout, payments, quotes, tracking and part requests (Phase 4, D-93..D-100)
+## 2026-12-21: Checkout, payments, quotes, tracking and part requests (Phase 4, D-95..D-102)
 - Cart, delivery and shipping choice with every charge shown, payment by M-Pesa or card through Paystack, and order confirmation.
 - Quote requests: pay or decline from a link that lasts 48 hours.
 - My orders and a tracking link that needs no sign-in and shows only first name and town.
 - Request a part form with private photos.
 - Order messages by SMS and email. Payments tested against a simulated Paystack only.
+
+## 2026-12-21: Public pages work on Cloudflare's free plan (D-93, D-94)
+- Home, shop, category, vehicle, product, deals, laptops & phones and sign-in pages, and the filter links on them, are saved as files at deploy time and sent without starting Next.js.
+- Typed search, combined filters, account, forms and checkout still need Next.js: one retry, then a "try again" page. They stay unreliable on the free plan.
+- The site is redeployed every night just after midnight in Nairobi so delivery dates stay right.
 
 ## 2026-12-21: Phone fixes: dropdowns, filter chips, dark mode logo (D-91, D-92)
 - Shop pages no longer slide sideways on phones when filters are applied.

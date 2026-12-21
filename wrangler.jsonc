@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // OpenNext's worker plus the scheduled job below.
-  "main": "worker.ts",
+  // Sends saved pages without starting Next.js; everything else goes to .open-next/worker.js (D-93).
+  // Also holds the scheduled job below.
+  "main": "cloudflare/worker.mjs",
   "name": "pc4x4-store",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

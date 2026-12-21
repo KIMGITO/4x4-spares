@@ -8,8 +8,8 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 | 1 | Home (desktop) | `design/screens/1-home-desktop.png` | `/ke` | 2 | C-01, C-02 | Built |
 | 2 | Shop (parts) | `design/screens/2-shop-desktop.png` | `/ke/shop, /ke/[category], /ke/vehicles/[model]` | 2 | C-01, C-02 | Built |
 | 3 | Product | `design/screens/3-product-desktop.png` | `/ke/[category]/[slug]` | 2 | C-08 (estimate) | Built (simplified, D-79) |
-| 4 | Cart & checkout | `design/screens/4-cart-checkout-desktop.png` | `/ke/cart` | 4 | C-07, C-10, C-11, C-12, C-13 | Built (separate steps, D-93) |
-| 5 | Request a part | `design/screens/5-request-part-desktop.png` | `/ke/request-a-part` | 4 | - | Built (D-100) |
+| 4 | Cart & checkout | `design/screens/4-cart-checkout-desktop.png` | `/ke/cart` | 4 | C-07, C-10, C-11, C-12, C-13 | Built (separate steps, D-95) |
+| 5 | Request a part | `design/screens/5-request-part-desktop.png` | `/ke/request-a-part` | 4 | - | Built (D-102) |
 | 6 | Home (mobile) | `design/screens/6-home-mobile.png` | `/ke` | 2 | C-01 | Built (no tab bar, D-79) |
 | 7 | Laptops & phones | `design/screens/7-laptops-phones-desktop.png` | `/ke/laptops-phones` | 2 | C-03 | Built (no trust tiles, D-79) |
 | 8 | Sign in (desktop) | `design/screens/8-sign-in-desktop.png` | `/ke/sign-in` | 3 | C-04 | Tested (D-74) |
@@ -18,7 +18,7 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 | 11 | My account | `design/screens/11-my-account-desktop.png` | `/ke/account`, `/account/garage`, `/wishlist`, `/addresses`, `/security`, `/privacy` | 3 | - | Tested (D-75, D-76) |
 | 12 | Checkout: delivery & shipping | `design/screens/12-checkout-shipping-desktop.png` | `/ke/checkout/delivery` | 4 | C-08, C-09 | Built |
 | 13 | Pay a quote (mobile) | `design/screens/13-pay-quote-mobile.png` | `/ke/quote/[token]` | 4 | C-14, C-15 | Built |
-| 14 | Order tracking | `design/screens/14-order-tracking-desktop.png` | `/ke/track/[token], /ke/account/orders/[id]` | 4 | C-17, C-18 | Built (D-98) |
+| 14 | Order tracking | `design/screens/14-order-tracking-desktop.png` | `/ke/track/[token], /ke/account/orders/[id]` | 4 | C-17, C-18 | Built (D-100) |
 | 15 | Blog list | `design/screens/15-blog-desktop.png` | `/ke/blog` | 6 | A-08 | Not started |
 | 16 | Blog article | `design/screens/16-blog-article-desktop.png` | `/ke/blog/[slug]` | 6 | A-08, A-09 | Not started |
 | 17 | FAQs | `design/screens/17-faqs-desktop.png` | `/ke/faqs` | 6 | A-10 | Not started |
