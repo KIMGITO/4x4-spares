@@ -17,7 +17,7 @@ export function AccountNav({ items, signOut }: { readonly items: readonly Accoun
   const pathname = usePathname();
   // The overview (My orders) is active only on its own page; others also match their sub-pages.
   const active = (href: string, index: number): boolean => (index === 0 ? pathname === href : pathname.startsWith(href));
-  const row = "flex shrink-0 items-center gap-3 rounded-sm px-3 py-2.5 text-body font-semibold transition-colors duration-150 lg:px-4";
+  const row = "flex shrink-0 items-center gap-3 whitespace-nowrap rounded-sm px-3 py-2.5 text-body font-semibold transition-colors duration-150 lg:px-4";
   return (
     <nav aria-label="My account">
       <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0">

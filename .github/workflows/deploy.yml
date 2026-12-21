@@ -30,6 +30,8 @@ jobs:
       name: production
       url: ${{ vars.SITE_URL }}
     env:
+      # Also read by `prisma generate` during install; steps below override it where they need another pooler.
+      DATABASE_URL: ${{ secrets.SUPABASE_BUILD_DB_URL }}
       SITE_URL: ${{ vars.SITE_URL }}
       BETTER_AUTH_URL: ${{ vars.SITE_URL }}
       BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}

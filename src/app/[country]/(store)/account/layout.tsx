@@ -26,7 +26,7 @@ export default async function AccountLayout({ children, params }: LayoutProps<"/
   return (
     <Container className="py-6 md:py-8">
       <div className="grid items-start gap-5 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-6">
-        <aside className="flex flex-col gap-4 lg:rounded-md lg:border lg:border-gray-200 lg:bg-white lg:p-4">
+        <aside className="flex min-w-0 flex-col gap-4 lg:rounded-md lg:border lg:border-gray-200 lg:bg-white lg:p-4">
           <Suspense fallback={<div className="h-14" />}>
             <AccountOwner />
           </Suspense>

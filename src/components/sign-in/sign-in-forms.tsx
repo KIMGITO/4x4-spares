@@ -69,7 +69,7 @@ export function CreateAccountForm({ action }: { readonly action: Action }): Reac
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <Input label="Full name" autoComplete="name" error={errors.name?.message} {...form.register("name")} />
       <Input label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={errors.email?.message} {...form.register("email")} />
-      <PasswordInput label="Password" autoComplete="new-password" hint="8 to 64 characters" error={errors.password?.message} {...form.register("password")} />
+      <PasswordInput label="Password" autoComplete="new-password" hint="Strong Password" error={errors.password?.message} {...form.register("password")} />
       <ResultMessage result={result} />
       <SubmitButton pending={pending} pendingLabel="Creating account">
         Create account

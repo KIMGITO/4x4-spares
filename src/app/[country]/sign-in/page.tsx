@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { type ReactElement, Suspense } from "react";
-import { AuthHeading, GoogleButton, PhoneLink, ProtectedNote, SignInTabs, TermsNote } from "@/components/sign-in/auth-parts";
+import { AuthHeading, GoogleButton, PhoneLink, SignInTabs, TermsNote } from "@/components/sign-in/auth-parts";
 import { CreateAccountForm, EmailSignInForm } from "@/components/sign-in/sign-in-forms";
 import { FormAlert, TextDivider } from "@/components/ui/notice";
 import { toCountryCode } from "@/lib/countries";
@@ -71,7 +71,7 @@ async function SignInContent({ params, searchParams }: Pick<Props, "params" | "s
         <EmailSignInForm action={signInWithEmail.bind(null, country, next)} forgotHref={`${p.signIn}/forgot`} />
       )}
       <PhoneLink href={withNext(`${p.signIn}/phone`, next)} />
-      <ProtectedNote />
+      
       <TermsNote paths={p} />
     </div>
   );

@@ -142,7 +142,6 @@ function PaymentNote(): ReactElement {
   return (
     <div>
       <PaymentLogos bordered={false} />
-      <p className="mt-2 inline-block rounded-sm bg-black-800 px-2.5 py-1.5 text-label font-extrabold text-white">Secured by Paystack</p>
     </div>
   );
 }
