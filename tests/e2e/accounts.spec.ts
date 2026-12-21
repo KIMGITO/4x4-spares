@@ -22,6 +22,7 @@ const WRONG_CODE = "000000";
 /** Wrong codes allowed before the lock (C-05). */
 const ATTEMPTS = 5;
 const NOT_FOUND = 404;
+const JOURNEY_TIMEOUT_MS = 180_000;
 const DECIMAL = 10;
 const CODE_LIFETIME_MINUTES = 10;
 
@@ -123,6 +124,8 @@ test.describe("sign-in and My account (Phase 3)", () => {
   });
 
   test("My account: garage, address, privacy, sign out", async ({ page }) => {
+    // The longest journey in the suite (sign-in, four account pages, export, sign-out).
+    test.setTimeout(JOURNEY_TIMEOUT_MS);
     const { local, e164 } = newPhone();
     await requestCode(page, local);
     await typeCode(page, await codeFor(e164));
