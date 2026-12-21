@@ -41,14 +41,15 @@ const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).map((key) => ({ val
 export function SortForm({ action, query }: { readonly action: string; readonly query: CatalogueQuery }): ReactElement {
   const keep = toSearchParams({ ...query, sort: "featured", page: 1 });
   return (
-    <AutoSubmitForm key={toSearchParams(query).toString()} action={action} className="flex items-center gap-3">
+    <AutoSubmitForm key={toSearchParams(query).toString()} action={action} className="flex min-w-0 items-center gap-3">
       {[...keep.entries()].map(([name, value], index) => (
         <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
       ))}
-      <span className="text-body-s whitespace-nowrap text-gray-500" aria-hidden>
+      {/* Hidden on phones, where it would push the dropdown off the screen (D-91); screen readers get the label from the Dropdown. */}
+      <span className="hidden text-body-s whitespace-nowrap text-gray-500 sm:inline" aria-hidden>
         Sort by
       </span>
-      <Dropdown label="Sort by" name="sort" options={SORT_OPTIONS} defaultValue={query.sort} submitOnChange className="w-44" />
+      <Dropdown label="Sort by" name="sort" options={SORT_OPTIONS} defaultValue={query.sort} submitOnChange className="w-44 min-w-0" />
       <noscript>
         <button type="submit" className="h-11 rounded-sm bg-black-900 px-3 text-body-s font-bold text-white">
           Sort

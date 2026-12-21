@@ -12,6 +12,9 @@ export function chipClass(active = false): string {
   );
 }
 
+/** Applied filter that is removed by a tap: a taller target, tinted, with the cross in its own circle (D-91). */
+export const removableChipClass = cn(chipClass(), "group h-9 gap-1.5 bg-gray-100 pr-1.5 hover:bg-white active:bg-gray-200 aria-busy:opacity-60");
+
 /** One line of chips that scrolls sideways on narrow screens. Items should be <li>. */
 export function ChipRow({ className, ...props }: HTMLAttributes<HTMLUListElement>): ReactElement {
   return <ul className={cn("flex min-w-0 flex-nowrap gap-2 overflow-x-auto overscroll-x-contain", className)} {...props} />;

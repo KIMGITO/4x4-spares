@@ -87,6 +87,7 @@
 
 @layer base {
   html {
+    color-scheme: only light; /* no forced dark mode (D-92) */
     -webkit-text-size-adjust: 100%;
   }
   body {

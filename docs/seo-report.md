@@ -7,7 +7,7 @@ One row per public route, filled in when the route is built (CLAUDE.md section 8
 | `/ke` | "4x4 spare parts in Kenya, from Dubai"; description names makes from the vehicle list (D-58), 155 max (`pageMetadata`) | One H1 "The right part. Any terrain." | Organization + AutoPartsStore (from Store settings, with `slogan`) | Canonical `/ke`, OG + Twitter with hero image, in sitemap | Not measured | 2026-12-20 | Home is indexable in code; the whole site is noindex until launch (D-43). |
 | `/ke/shop`, `/ke/[category]` | Per page; category SEO title/description from admin fields when set | One H1 in the banner ("Brakes for your 4x4", or "Brakes for Toyota Prado 150" with a vehicle) | BreadcrumbList | Canonical without filters, OG + Twitter, every category in sitemap | Not measured | 2026-12-20 | Filtered URLs (`?make=`) share the canonical of the base page. |
 | `/ke/vehicles`, `/ke/vehicles/[vehicle]` | "[Make] [model] parts in Kenya" | One H1 | BreadcrumbList | Canonical, OG, every vehicle in sitemap | Not measured | 2026-12-20 | FAQPage and a unique intro per model wait for content (admin, Phase 6); `intro` column exists. Parts are a filtered grid, not yet grouped by category. |
-| `/ke/[category]/[slug]` | Name + OEM number in title ("Front Brake Pads — Toyota Land Cruiser Prado 150 04465-60320", clipped to 60) | One H1 | Product + Offer (KES, availability, condition, mpn), BreadcrumbList; quote items have no Offer | Canonical, OG with product photo, every product in sitemap | Not measured | 2026-12-20 | AggregateRating added with approved reviews (Phase 6). Internal links to vehicle pages from the fit list. |
+| `/ke/[category]/[slug]` | Name + OEM number in title ("Front Brake Pads - Toyota Land Cruiser Prado 150 04465-60320", clipped to 60) | One H1 | Product + Offer (KES, availability, condition, mpn), BreadcrumbList; quote items have no Offer | Canonical, OG with product photo, every product in sitemap | Not measured | 2026-12-20 | AggregateRating added with approved reviews (Phase 6). Internal links to vehicle pages from the fit list. |
 | `/ke/laptops-phones` | "Laptops and phones in Kenya, new and ex-UK" | One H1 in the hero | BreadcrumbList | Canonical, OG, in sitemap | Not measured | 2026-12-20 | |
 | `/ke/deals` | "Deals on 4x4 parts, laptops and phones" | One H1 | BreadcrumbList | Canonical, in sitemap | Not measured | 2026-12-20 | |
 | `/ke/search` | "Search" | One H1 ("Results for …") | BreadcrumbList | noindex, follow; not in sitemap | Not measured | 2026-12-20 | Result pages change per query. |
@@ -61,3 +61,9 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 
 - `/ke/sign-in` (and `/phone`, `/verify`, `/forgot`, `/reset`) and `/ke/account/*`: `noindex` meta, disallowed in robots.txt (`sign-in`, `account`), left out of the sitemap (CLAUDE.md 8). One `<h1>` each.
 - Store pages are unchanged and still cached: the account name, wishlist count and hearts load after the page shows (D-86).
+
+## Phone fixes (21 Dec 2026, D-91, D-92)
+
+- Applied-filter chips are still plain links in the server HTML; no new URLs. Headings, titles and structured data unchanged.
+- **Open, blocks launch:** the live Worker intermittently answers 503 "error code: 1102" (CPU limit exceeded). Checked 21 Dec 2026: `/ke`, `/ke/search`, `/ke/brakes` and `/ke/shop?make=toyota` failed; `/ke/shop` (9 products in the HTML) and `/ke/laptops-phones` (8) answered 200. This is separate from D-78. The plan calls for Workers Paid (docs/plan.md); check the account's plan first.
+- Lighthouse still not measured (see above).

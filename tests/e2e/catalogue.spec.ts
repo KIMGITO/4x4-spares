@@ -61,7 +61,7 @@ test("C-02: searching 04465-60320 shows the matching brake pads first", async ({
   const box = page.getByRole("searchbox").first();
   await box.fill("04465-60320");
   await box.press("Enter");
-  await expect(page.locator("article h3").filter({ visible: true }).first()).toHaveText("Front Brake Pads — Toyota Land Cruiser Prado 150");
+  await expect(page.locator("article h3").filter({ visible: true }).first()).toHaveText("Front Brake Pads - Toyota Land Cruiser Prado 150");
 });
 
 test("C-03: Laptops + Ex-UK + 16GB shows only ex-UK 16GB laptops and the counts update", async ({ page }, testInfo) => {
@@ -93,7 +93,7 @@ test("C-03: Laptops + Ex-UK + 16GB shows only ex-UK 16GB laptops and the counts 
 
 test("C-08: product page shows price, fit, delivery fees and an arrival estimate; Add to cart updates the header", async ({ page }) => {
   await open(page, "/ke/brakes/prado-150-front-brake-pads");
-  await expect(page.locator("h1")).toHaveText("Front Brake Pads — Toyota Land Cruiser Prado 150");
+  await expect(page.locator("h1")).toHaveText("Front Brake Pads - Toyota Land Cruiser Prado 150");
   await expect(page.getByText("KES 6,500").first()).toBeVisible();
   await expect(page.getByText("Toyota Prado 150 (2009–2023)")).toBeVisible();
   await expect(page.getByText("Arrives", { exact: false }).first()).toBeVisible();

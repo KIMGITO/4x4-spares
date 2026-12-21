@@ -15,7 +15,11 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0a" };
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  // The store has one light design: asks phone browsers not to recolour it in their dark mode (D-92).
+  colorScheme: "only light",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">): ReactElement {
   return (

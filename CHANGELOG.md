@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Phone fixes: dropdowns, filter chips, dark mode logo (D-91, D-92)
+- Shop pages no longer slide sideways on phones when filters are applied.
+- Dropdowns on phones are shorter, do not open the keyboard until the search box is tapped, and never scroll the page behind them.
+- Applied filters: larger chips on their own line, with an instant response when tapped.
+- Logo stays readable when a phone browser forces dark mode.
+- My account menu no longer widens the page on phones; "Secured by Paystack" chip removed from the footer and the protection note from sign-in; the deploy workflow has the database address it needs during install.
+
 ## 2026-12-21: Storefront clean-up and make filter fix (D-79, D-80)
 - Product cards: no tags and no "No reviews" text, tighter photo padding and corners, shorter on phones.
 - Filter chips and applied-filter chips are smaller and scroll sideways on one line; form and checkbox labels and table cells never wrap.

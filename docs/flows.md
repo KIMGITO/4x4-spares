@@ -58,13 +58,13 @@ A customer can browse and build a cart without an account, but must sign in to p
 
 ### Checkout
 
-1. **Cart** — quantities, remove items, coupon code.
-2. **Delivery** — address or pickup, then **shipping method** (Air express, Air economy, Sea freight, or Already in Nairobi stock). Each method shows its price and an arrival date range.
-3. **Price check** — the order summary shows every charge separately: items, international shipping (by weight), import duty & VAT, clearing & handling, local delivery. All of these come from the rules the admin has set, so the total at checkout is the final price.
+1. **Cart** - quantities, remove items, coupon code.
+2. **Delivery** - address or pickup, then **shipping method** (Air express, Air economy, Sea freight, or Already in Nairobi stock). Each method shows its price and an arrival date range.
+3. **Price check** - the order summary shows every charge separately: items, international shipping (by weight), import duty & VAT, clearing & handling, local delivery. All of these come from the rules the admin has set, so the total at checkout is the final price.
 4. If every item has a set price → customer pays now.
 5. If any item is a **quote request** (no weight, heavy/bulky, or not in stock) → customer submits the request **without paying**; the admin prices it; the customer gets a link to **pay the quote** or decline.
-6. **Payment** — through **Paystack** only: M-Pesa (customer enters PIN on their own phone) or card. No Airtel Money, bank transfer or pay on delivery for now.
-7. **Confirmation** — order number, receipt, and the tracking link.
+6. **Payment** - through **Paystack** only: M-Pesa (customer enters PIN on their own phone) or card. No Airtel Money, bank transfer or pay on delivery for now.
+7. **Confirmation** - order number, receipt, and the tracking link.
 
 ### Pay a quote
 
@@ -177,7 +177,7 @@ Methods, rates per kg / per m³, volumetric divisor, weight limits, duty % per c
 1. **Blog posts**: list with status (Draft, Scheduled, Published), author, category, views.
 2. **Editor**: rich text (headings, bold/italic, lists, links, quotes, images, tables, embedded product cards, YouTube), autosave, preview, SEO panel (title, URL, meta description, Google preview), featured image, categories/tags, schedule or publish.
 3. **FAQs**: grouped by topic (Ordering, Shipping from Dubai, Payments, Returns, Laptops & phones), drag to reorder, publish/hide.
-4. **Pages**: Terms & Conditions, Privacy Policy, Cookie Policy, Returns & Refunds, Shipping Policy — edited in the same editor, each with a version number and “last updated” date shown to customers.
+4. **Pages**: Terms & Conditions, Privacy Policy, Cookie Policy, Returns & Refunds, Shipping Policy - edited in the same editor, each with a version number and “last updated” date shown to customers.
 
 ### Reviews moderation
 

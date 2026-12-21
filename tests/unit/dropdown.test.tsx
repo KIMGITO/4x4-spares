@@ -62,6 +62,17 @@ describe("Dropdown", () => {
     expect(screen.getByText("No matches")).toBeInTheDocument();
   });
 
+  it("opened by touch, leaves the search box unfocused so no phone keyboard opens (D-91)", async () => {
+    const user = userEvent.setup();
+    render(<Dropdown label="Make" options={MAKES} />);
+    await user.pointer({ keys: "[TouchA]", target: trigger("Make") });
+    const search = screen.getByRole("combobox", { name: "Search make" });
+    expect(search).not.toHaveFocus();
+    expect(screen.getByRole("listbox", { name: "Make" })).toHaveFocus();
+    await user.pointer({ keys: "[TouchA]", target: search });
+    expect(search).toHaveFocus();
+  });
+
   it("picks an option with the keyboard, closes and returns focus to the button", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

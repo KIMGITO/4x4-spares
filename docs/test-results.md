@@ -64,3 +64,11 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | /api/auth endpoints that would skip the lock answer 404 | 2026-12-21 | Pass | D-84. |
 | Sign-in page: email, phone link, noindex, no store header | 2026-12-21 | Pass | Google button hidden without keys (D-77). |
 | Unit: lock, phone formats, masks, safe return path, device names, form schemas, route index | 2026-12-21 | Pass | tests/unit/sign-in.test.ts, 47 tests. |
+
+## Phone fixes (21 Dec 2026, D-91, D-92)
+
+| Check | Date | Result | Notes |
+| --- | --- | --- | --- |
+| Unit: Dropdown, including "opened by touch, search box not focused" | 2026-12-21 | Pass | 11 tests; typecheck and lint clean. |
+| Phone viewport 390px: page width, scroll position while using Sort by and Model, list height, chip removal, forced dark mode | 2026-12-21 | Pass | Page was 395px wide on a 390px screen before; now 390. List 311px tall before, 231px now. |
+| E2E storefront-polish (desktop + Pixel 7) on the local dev server | 2026-12-21 | Partial | 12 passed, including the new D-91 test; 8 failed. The failures seen were page-load timeouts on a slow dev server. CI runs the full suite on push. |

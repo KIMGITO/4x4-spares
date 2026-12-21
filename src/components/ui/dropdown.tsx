@@ -78,6 +78,7 @@ export interface DropdownProps {
  * The one dropdown used across the store and admin (D-39). It is a button that opens a listbox.
  * Lists of more than SEARCH_THRESHOLD options show a search box that filters as you type.
  * Keyboard: arrows move, Enter picks, Escape closes; focus returns to the button.
+ * Opened by touch, the search box waits for a tap, so the phone keyboard does not cover the list (D-91).
  */
 export function Dropdown({
   options,
@@ -115,6 +116,7 @@ export function Dropdown({
   const listRef = useRef<HTMLUListElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const hiddenRef = useRef<HTMLInputElement>(null);
+  const openedByTouch = useRef(false);
   const [position, setPosition] = useState<CSSProperties | null>(null);
   // Where the open list is attached: the page, or the modal dialog the dropdown sits in.
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
@@ -142,21 +144,41 @@ export function Dropdown({
     };
   }, [open]);
 
-  // Move focus into the open list (or its search box) once it is placed.
+  // Move focus into the open list once it is placed; into its search box only when opened by mouse or keyboard.
   useEffect(() => {
     if (!open || !position) return;
-    (searchable ? searchRef.current : listRef.current)?.focus({ preventScroll: true });
+    (searchable && !openedByTouch.current ? searchRef.current : listRef.current)?.focus({ preventScroll: true });
     // Focus once per opening, not on every reposition.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, searchable, position === null]);
 
-  // Keep the highlighted option in view.
+  // Keep the highlighted option in view. Scrolls the list only: scrollIntoView would move the page as well.
   useEffect(() => {
-    if (!open) return;
-    document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
+    const list = listRef.current;
+    const option = document.getElementById(optionId(active));
+    if (!open || !list || !option) return;
+    const listBox = list.getBoundingClientRect();
+    const box = option.getBoundingClientRect();
+    if (box.top < listBox.top) list.scrollTop -= listBox.top - box.top;
+    else if (box.bottom > listBox.bottom) list.scrollTop += box.bottom - listBox.bottom;
     // optionId only depends on baseId, which never changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, active]);
+  }, [open, active, position === null]);
+
+  // A finger dragged over the open list scrolls the list, never the page behind it.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!open || !panel) return;
+    const onTouchMove = (event: TouchEvent): void => {
+      const list = listRef.current;
+      const scrollsList = list?.contains(event.target as Node) && list.scrollHeight > list.clientHeight;
+      if (!scrollsList && event.touches.length === 1) event.preventDefault();
+    };
+    // React's own touch handlers are passive and cannot stop the page from scrolling.
+    panel.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => panel.removeEventListener("touchmove", onTouchMove);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, position === null]);
 
   // A click anywhere else closes the list.
   useEffect(() => {
@@ -184,7 +206,7 @@ export function Dropdown({
   function close(returnFocus: boolean): void {
     setOpen(false);
     setPosition(null);
-    if (returnFocus) triggerRef.current?.focus();
+    if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
   }
 
   function choose(next: string): void {
@@ -199,6 +221,7 @@ export function Dropdown({
   }
 
   function onTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>): void {
+    openedByTouch.current = false;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       openList();
@@ -265,6 +288,9 @@ export function Dropdown({
         // Buttons cannot carry aria-invalid; the error text reaches screen readers through describedBy.
         data-invalid={invalid || undefined}
         disabled={disabled}
+        onPointerDown={(event) => {
+          openedByTouch.current = event.pointerType === "touch";
+        }}
         onClick={() => (open ? close(true) : openList())}
         onKeyDown={onTriggerKeyDown}
         className={cn(controlClass, "flex h-11 items-center justify-between gap-2 text-left data-invalid:border-red-600", triggerClassName)}
@@ -303,7 +329,8 @@ export function Dropdown({
                         setActive(0);
                       }}
                       onKeyDown={onListKeyDown}
-                      className="h-9 w-full rounded-xs border border-gray-300 pr-2 pl-8 text-body-s placeholder:text-gray-500 focus:border-black-900 focus:outline-none"
+                      // 16px on phones: iOS zooms the whole page into inputs with smaller text.
+                      className="h-9 w-full rounded-xs border border-gray-300 pr-2 pl-8 text-body sm:text-body-s placeholder:text-gray-500 focus:border-black-900 focus:outline-none"
                     />
                   </label>
                 </div>
@@ -314,9 +341,9 @@ export function Dropdown({
                 role="listbox"
                 aria-label={label}
                 tabIndex={searchable ? -1 : 0}
-                aria-activedescendant={searchable ? undefined : activeId}
-                onKeyDown={searchable ? undefined : onListKeyDown}
-                className="max-h-64 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 focus:outline-none"
+                aria-activedescendant={activeId}
+                onKeyDown={onListKeyDown}
+                className="max-h-44 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 focus:outline-none sm:max-h-64"
               >
                 {visible.length === 0 ? (
                   <li role="presentation" className="px-3 py-2 text-body-s text-gray-500">

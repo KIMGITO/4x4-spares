@@ -107,3 +107,21 @@ test("product page: swipeable photos, plain price, no payment logos or fee box, 
   const related = page.getByRole("heading", { name: "Often bought together" }).locator("xpath=..");
   await expect(related.locator("article")).toHaveCount(0);
 });
+
+test("shop fits the screen with filters applied, and dropdowns never move the page (D-91)", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page, "/ke/shop?make=toyota&min=1000");
+  const overflow = (): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await overflow()).toBeLessThanOrEqual(0);
+  const model = page.getByRole("button", { name: /^Model/ });
+  await model.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await model.click();
+  const list = page.getByRole("listbox", { name: "Model" });
+  await expect(list).toBeVisible();
+  expect((await list.boundingBox())?.height).toBeLessThanOrEqual(176);
+  await page.keyboard.press("End");
+  await page.keyboard.press("Escape");
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  expect(await overflow()).toBeLessThanOrEqual(0);
+});

@@ -7,6 +7,9 @@ import { cn } from "@/lib/cn";
 // eslint-disable-next-line ts-patterns/no-magic-numbers -- file dimensions are data
 const LOGO = { width: 480, height: 299 } as const;
 
+/** The colour logo has a white outline: invisible on white, readable where a phone forces dark mode (D-92). */
+const LOGO_FILES = { colour: "/brand/logo-colour-outlined.webp", white: "/brand/logo-white.webp" } as const;
+
 /** Header logo height (desktop design). */
 const DEFAULT_LOGO_HEIGHT = 64;
 /** Payment logo base height and the white tile's extra height around it. */
@@ -29,7 +32,7 @@ export function Logo({ tone = "colour", height = DEFAULT_LOGO_HEIGHT, href, prio
   const width = Math.round((LOGO.width / LOGO.height) * height);
   const img = (
     <Image
-      src={`/brand/logo-${tone}.webp`}
+      src={LOGO_FILES[tone]}
       alt={href ? `${storeName}, home` : storeName}
       width={width}
       height={height}
