@@ -96,4 +96,4 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Cloudflare runtime: photo upload with Turnstile test keys, stored as WebP; request without a Turnstile token refused | 2026-12-21 | Pass | Local R2 and Images. |
 | Cloudflare runtime: cron runs `/api/scheduled`; without the secret 401 | 2026-12-21 | Pass | |
 | Merged with the free plan speed branch: 256 unit and database tests, lint, types, build with 195 saved pages, 22 browser tests plus photo upload, cron and webhook refusal on local workerd | 2026-12-21 | Pass | Request a part is left out of the saved pages (D-102). |
-| Full E2E run, including accounts.spec.ts after its helpers moved | | Not run | |
+| Full E2E run on GitHub (pull request 1), including accounts.spec.ts | 2026-12-21 | Pass | 96 passed, 2 skipped, desktop and mobile. 256 unit and database tests passed. |
