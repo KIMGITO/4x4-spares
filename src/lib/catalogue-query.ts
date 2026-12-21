@@ -136,6 +136,14 @@ export function slugify(value: string): string {
   return hyphenated.replace(/^-|-$/g, "");
 }
 
+/**
+ * True when the make filter leaves out the vehicle's make (vehicle Toyota Prado, makes [mazda]). The make
+ * the shopper picked wins and the vehicle is dropped, so a saved vehicle never hides another make (D-80).
+ */
+export function makesExcludeVehicle(makes: readonly string[], vehicleMake: string): boolean {
+  return makes.length > 0 && !makes.includes(slugify(vehicleMake));
+}
+
 /** The query as URL search parameters, leaving out defaults so URLs stay short and canonical. */
 export function toSearchParams(query: Partial<CatalogueQuery>): URLSearchParams {
   const params = new URLSearchParams();

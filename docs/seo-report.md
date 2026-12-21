@@ -48,3 +48,11 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 - Listing pages: the applied-filter chips are plain links to filtered URLs, which already carry their canonical tags; no new indexable URLs.
 - Product card photos keep explicit `sizes`, alt text and lazy loading below the fold.
 - Lighthouse still not measured (see above).
+
+## Storefront clean-up (21 Dec 2026, D-79, D-80)
+
+- Product page: still one `<h1>`; Description, Specifications and Often bought together are `<h2>` sections in the server HTML (no tabs, so nothing is hidden). Product + Offer JSON-LD unchanged. Photos after the first are lazy-loaded and keep alt text and `sizes`.
+- Often bought together links to the related product pages (internal links kept), with thumbnails only.
+- Laptops & phones: one `<h1>`; the trust tiles are gone (no headings lost).
+- Make filter fix: chips are plain links to filtered URLs, no new indexable URLs.
+- Lighthouse still not measured (see above).

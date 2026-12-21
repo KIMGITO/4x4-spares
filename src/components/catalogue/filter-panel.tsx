@@ -107,7 +107,8 @@ export function FilterPanel({
           </FilterGroup>
         ) : null}
 
-        {kind === "part" ? (
+        {/* Vehicle pages fix the vehicle, so its make is fixed too. */}
+        {kind === "part" && showVehicle ? (
           <FilterGroup title="Make">
             {options.makes.map((make) => (
               <Checkbox key={make} name="make" value={slugify(make)} label={make} defaultChecked={query.make.includes(slugify(make))} count={facets.make[slugify(make)] ?? 0} />

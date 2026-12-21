@@ -1,11 +1,11 @@
 /* eslint-disable ts-patterns/no-magic-numbers -- prices, years, counts and page numbers are test data */
 import { beforeEach, describe, expect, it } from "vitest";
-import { catalogueHref, EMPTY_QUERY, PAGE_SIZE, parseCatalogueQuery, slugify, toSearchParams } from "@/lib/catalogue-query";
+import { catalogueHref, EMPTY_QUERY, makesExcludeVehicle, PAGE_SIZE, parseCatalogueQuery, slugify, toSearchParams } from "@/lib/catalogue-query";
 import { pageList } from "@/lib/pagination";
 import { fittingTitle } from "@/lib/seo";
 import { paths } from "@/lib/paths";
 import { findVehicleByChassis, makesPhrase, vehicleMakes, vehicleYears } from "@/lib/vehicles";
-import { cardBadge, stockText, toProductCard } from "@/server/catalogue/card";
+import { stockText, toProductCard } from "@/server/catalogue/card";
 import { applyFilters, buildListing, type CatalogueItem, facetCounts, relatedItems, searchScore, storageMatches } from "@/server/catalogue/filter";
 import { routeExists, toRouteIndex } from "@/lib/route-index";
 import { PHONE_BRANDS, SAMPLE_CATEGORIES, SAMPLE_PRODUCTS, SAMPLE_VEHICLES } from "../../prisma/sample-data";
@@ -157,13 +157,21 @@ describe("listing", () => {
   });
 });
 
-describe("product card", () => {
-  it("low stock wins over the admin label; ex-UK shows on devices", () => {
-    expect(cardBadge(item({ id: "x", name: "X", stockQty: 2, label: "genuine" }))?.label).toBe("Low stock");
-    expect(cardBadge(PADS)?.label).toBe("Genuine");
-    expect(cardBadge(LAPTOP_16)?.label).toBe("Ex-UK");
+describe("a chosen make beats the saved vehicle (D-80)", () => {
+  it("a make filter without the vehicle's make excludes the vehicle", () => {
+    expect(makesExcludeVehicle(["nissan"], "Toyota")).toBe(true);
+    expect(makesExcludeVehicle(["toyota", "nissan"], "Toyota")).toBe(false);
+    expect(makesExcludeVehicle([], "Toyota")).toBe(false);
   });
 
+  it("with a Toyota vehicle selected, other makes still count their own parts, not 0", () => {
+    const counts = facetCounts(PARTS, { ...EMPTY_QUERY, vehicle: PRADO.vehicleSlug });
+    expect(counts.make.nissan).toBe(1);
+    expect(counts.make.toyota).toBe(2);
+  });
+});
+
+describe("product card", () => {
   it("stock text says where it ships from, or the warranty for devices", () => {
     expect(stockText(PADS)).toBe("In stock, ships in 24h");
     expect(stockText({ ...PADS, stockLocation: "dubai" })).toBe("In stock in Dubai");

@@ -5,7 +5,7 @@ import { PaymentLogos } from "@/components/ui/brand";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/form";
 import { Icon, type IconName } from "@/components/ui/icon";
-import { Card, Container, FeatureTile, SectionHeading } from "@/components/ui/layout";
+import { Card, Container, SectionHeading } from "@/components/ui/layout";
 import { Badge, StatusTag } from "@/components/ui/tag";
 import { toMinor } from "@/lib/money";
 import { ToggleDemo } from "./toggle-demo";
@@ -28,7 +28,6 @@ const SAMPLE_PRODUCTS: readonly ProductCardData[] = [
     stock: { level: "in_stock", text: "In stock, ships in 24h" },
     priceMinor: toMinor(6500),
     compareAtMinor: toMinor(7800),
-    badge: { label: "Genuine", tone: "red" },
   },
   {
     href: "#",
@@ -39,7 +38,6 @@ const SAMPLE_PRODUCTS: readonly ProductCardData[] = [
     detail: "1KD, 2KD, 1GD engines",
     stock: { level: "low_stock", text: "Low stock, 3 left" },
     priceMinor: toMinor(1450),
-    badge: { label: "Best seller", tone: "black" },
   },
 ];
 /* eslint-enable ts-patterns/no-magic-numbers */
@@ -147,9 +145,6 @@ export default function StyleguidePage(): ReactElement {
               }
             />
           ))}
-          <FeatureTile icon="shield" title="100% genuine parts" className="self-start">
-            OEM and trusted brands
-          </FeatureTile>
         </div>
       </Section>
 

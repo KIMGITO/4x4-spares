@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Storefront clean-up and make filter fix (D-79, D-80)
+- Product cards: no tags and no "No reviews" text, tighter photo padding and corners, shorter on phones.
+- Filter chips and applied-filter chips are smaller and scroll sideways on one line; form and checkbox labels and table cells never wrap.
+- No bottom tab bar on phones. "Shop laptops" and "Shop phones" on one row; trust tiles removed from Laptops & phones.
+- Product page: swipeable photos, plain price, description and specifications, Add to cart and Buy now. Payment logos and the delivery fee box are gone; the arrival estimate stays. "Often bought together" is a small sideways strip of thumbnails.
+- Picking another make no longer hides its parts behind a saved vehicle: the vehicle is dropped and forgotten.
+
 ## 2026-12-21: Listing pages server-rendered on Cloudflare (D-78)
 - Shop, Laptops & phones and Search now send their product lists in the page HTML on Cloudflare, so search engines see them. OpenNext's server bundle keeps function names (patched), which React needs to resume the prerendered page.
 

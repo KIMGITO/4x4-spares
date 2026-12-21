@@ -126,18 +126,38 @@ const FACET_VALUES: Readonly<Record<FacetKey, (item: CatalogueItem) => readonly 
   storage: (item) => STORAGE_OPTIONS.filter((bucket) => storageMatches(bucket, item.storageGb)).map(String),
 };
 
+/** Make of the vehicle with this slug, read from the items that fit it. */
+function vehicleMakeSlug(items: readonly CatalogueItem[], vehicleSlug: string): string | undefined {
+  const fit = items.flatMap((item) => item.fits).find((f) => f.vehicleSlug === vehicleSlug);
+  return fit ? slugify(fit.make) : undefined;
+}
+
+function countValues(items: readonly CatalogueItem[], key: FacetKey, keep: (value: string) => boolean = () => true): Record<string, number> {
+  const counts: Record<string, number> = {};
+  items.forEach((item) => {
+    FACET_VALUES[key](item)
+      .filter(keep)
+      .forEach((value) => {
+        counts[value] = (counts[value] ?? 0) + 1;
+      });
+  });
+  return counts;
+}
+
 /**
  * How many results each filter option would give, with the other groups' filters applied
- * (so ticking "16GB" updates the brand counts, test C-03).
+ * (so ticking "16GB" updates the brand counts, test C-03). Picking another make drops the selected
+ * vehicle (D-80), so other makes are counted without it: a saved Toyota never shows Mazda as 0.
  */
 export function facetCounts(items: readonly CatalogueItem[], query: CatalogueQuery): FacetCounts {
   const entries = FACET_KEYS.map((key) => {
-    const counts: Record<string, number> = {};
-    applyFilters(items, query, key).forEach((item) => {
-      FACET_VALUES[key](item).forEach((value) => {
-        counts[value] = (counts[value] ?? 0) + 1;
-      });
-    });
+    const ownMake = key === "make" && query.vehicle ? vehicleMakeSlug(items, query.vehicle) : undefined;
+    if (!ownMake) return [key, countValues(applyFilters(items, query, key), key)] as const;
+    const withoutVehicle = applyFilters(items, { ...query, vehicle: undefined, year: undefined }, key);
+    const counts = {
+      ...countValues(withoutVehicle, key, (value) => value !== ownMake),
+      ...countValues(applyFilters(items, query, key), key, (value) => value === ownMake),
+    };
     return [key, counts] as const;
   });
   return Object.fromEntries(entries) as FacetCounts; // every FacetKey is present: built from FACET_KEYS

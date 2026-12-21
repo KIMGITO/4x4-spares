@@ -36,7 +36,8 @@ export function Field({ label, hint, error, className, children }: FieldProps): 
   const note = error ?? hint;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label id={labelId} htmlFor={id} className="text-label font-semibold text-gray-700">
+      {/* Labels stay on one line; a label too long for its field is cut with an ellipsis (D-79). */}
+      <label id={labelId} htmlFor={id} className="truncate text-label font-semibold whitespace-nowrap text-gray-700">
         {label}
       </label>
       {children({ id, labelId, describedBy: note ? noteId : undefined, invalid: Boolean(error) })}
@@ -149,10 +150,10 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 /** Square red checkbox with a label (filters, consent). The whole row is clickable. */
 export function Checkbox({ label, count, className, ...props }: CheckboxProps): ReactElement {
   return (
-    <label className={cn("flex cursor-pointer items-center gap-2.5 py-1 text-body-s text-black-900", props.disabled && "cursor-default text-gray-500", className)}>
+    <label className={cn("flex min-w-0 cursor-pointer items-center gap-2.5 py-1 text-body-s whitespace-nowrap text-black-900", props.disabled && "cursor-default text-gray-500", className)}>
       <input type="checkbox" className="size-[18px] shrink-0 cursor-pointer rounded-xs accent-red-600" {...props} />
-      <span className="flex-1">{label}</span>
-      {count === undefined ? null : <span className="text-label text-gray-500">({count})</span>}
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {count === undefined ? null : <span className="shrink-0 text-label text-gray-500">({count})</span>}
     </label>
   );
 }

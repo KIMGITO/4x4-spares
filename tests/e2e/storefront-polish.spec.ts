@@ -50,13 +50,14 @@ test("applied filters are listed and each can be removed (D-71)", async ({ page 
   await expect(page.getByRole("region", { name: "Applied filters" }).getByText("1 filter applied")).toBeVisible();
 });
 
-test("product cards keep square photos and one-line buttons (D-69)", async ({ page }) => {
+test("product cards: 4:3 photos on phones, square on desktop, no tags or empty rating, one-line buttons (D-69, D-79)", async ({ page }, testInfo) => {
   await open(page, "/ke/shop");
   const cards = page.locator("article").filter({ visible: true });
   await expect(cards.first()).toBeVisible();
-  const photo = cards.first().locator("a.aspect-square");
-  const box = await photo.boundingBox();
-  expect(box && Math.abs(box.width - box.height)).toBeLessThan(2);
+  const box = await cards.first().locator("a").first().boundingBox();
+  const ratio = testInfo.project.name.includes("mobile") ? 4 / 3 : 1;
+  expect(box && Math.abs(box.width / box.height - ratio)).toBeLessThan(0.02);
+  await expect(cards.getByText(/No reviews/)).toHaveCount(0);
   for (const button of await cards.locator("button").all()) {
     const fits = await button.evaluate((el) => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().height <= 44);
     expect(fits).toBe(true);
@@ -71,4 +72,38 @@ test("search shows results for the typed text", async ({ page }, testInfo) => {
   await expect(page).toHaveURL(/\/ke\/search\?q=brake/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Results for “brake”");
   expect(testInfo.project.name).toBeTruthy();
+});
+
+test("picking another make drops the saved vehicle instead of showing an empty list (D-80)", async ({ page }) => {
+  await open(page, "/ke/vehicles/toyota-land-cruiser-prado-150");
+  await open(page, "/ke/shop");
+  // The saved Prado is applied to the URL on other pages.
+  await expect(page).toHaveURL(/vehicle=toyota-land-cruiser-prado-150/);
+  await page.getByRole("list", { name: "Quick filters" }).filter({ visible: true }).getByRole("link", { name: "Nissan" }).click();
+  await expect(page).toHaveURL(/make=nissan/);
+  await expect(page).not.toHaveURL(/vehicle=/);
+  await expect(page.locator("article h3").filter({ visible: true }).first()).toBeVisible();
+  // Another page: the saved vehicle is forgotten, so nothing is hidden.
+  await open(page, "/ke/brakes");
+  await expect(page).not.toHaveURL(/vehicle=/);
+});
+
+test("no bottom tab bar on phones; chips stay on one line (D-79)", async ({ page }) => {
+  await open(page, "/ke/shop");
+  await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
+  const chips = page.getByRole("list", { name: "Quick filters" }).filter({ visible: true }).getByRole("link");
+  const tops = await Promise.all((await chips.all()).map(async (chip) => (await chip.boundingBox())?.y ?? 0));
+  expect(new Set(tops.map(Math.round)).size).toBe(1);
+});
+
+test("product page: swipeable photos, plain price, no payment logos or fee box, small related strip (D-79)", async ({ page }) => {
+  await open(page, "/ke/brakes/prado-150-front-brake-pads");
+  await expect(page.getByRole("list", { name: "Photos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Description" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Specifications" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Delivery" })).toHaveCount(0);
+  await expect(page.getByText("M-Pesa or card, through Paystack")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Buy now/i })).toBeVisible();
+  const related = page.getByRole("heading", { name: "Often bought together" }).locator("xpath=..");
+  await expect(related.locator("article")).toHaveCount(0);
 });

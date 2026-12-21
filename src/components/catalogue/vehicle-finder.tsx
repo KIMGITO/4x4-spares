@@ -137,7 +137,7 @@ export function VehicleFinder({ vehicles, vehiclesPath, shopPath, requestPartPat
 function FinderField({ label, hidden, children }: { readonly label: string; readonly hidden?: boolean; readonly children: ReactElement }): ReactElement {
   return (
     <div className="flex flex-col gap-1">
-      <span aria-hidden className={cn("text-label font-semibold text-gray-700", hidden && "sr-only")}>
+      <span aria-hidden className={cn("truncate text-label font-semibold whitespace-nowrap text-gray-700", hidden && "sr-only")}>
         {label}
       </span>
       {children}

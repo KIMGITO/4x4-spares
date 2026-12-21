@@ -1,35 +1,37 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { ChipRow, chipClass } from "@/components/ui/chip";
 import { Dropdown } from "@/components/ui/dropdown";
-import { AutoSubmitForm } from "./auto-submit-form";
-import { cn } from "@/lib/cn";
 import { type CatalogueQuery, SORT_LABELS, type SortKey, toSearchParams } from "@/lib/catalogue-query";
+import { AutoSubmitForm } from "./auto-submit-form";
+import { ClearVehicleLink } from "./vehicle-sync";
 
 export interface Chip {
   readonly label: string;
   readonly href: string;
   readonly active: boolean;
+  /** The link also forgets the selected vehicle (a make chip that the saved vehicle does not belong to). */
+  readonly clearsVehicle?: boolean;
 }
 
-/** Quick filter chips ("All makes", "Toyota"...). Pill shape is allowed for filter chips only (CLAUDE.md section 4). */
-export function FilterChips({ chips }: { readonly chips: readonly Chip[] }): ReactElement {
+/** Quick filter chips ("All makes", "Toyota"...), one line that scrolls sideways (D-79). */
+export function FilterChips({ chips, className }: { readonly chips: readonly Chip[]; readonly className?: string }): ReactElement {
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Quick filters">
+    <ChipRow aria-label="Quick filters" className={className}>
       {chips.map((chip) => (
-        <li key={chip.label}>
-          <Link
-            href={chip.href}
-            aria-current={chip.active ? "true" : undefined}
-            className={cn(
-              "inline-flex h-10 items-center rounded-full border px-4 text-body-s font-semibold transition-colors duration-150",
-              chip.active ? "border-black-900 bg-black-900 text-white" : "border-gray-300 bg-white text-black-900 hover:border-black-900",
-            )}
-          >
-            {chip.label}
-          </Link>
+        <li key={chip.label} className="shrink-0">
+          {chip.clearsVehicle ? (
+            <ClearVehicleLink href={chip.href} className={chipClass(chip.active)} aria-current={chip.active ? "true" : undefined}>
+              {chip.label}
+            </ClearVehicleLink>
+          ) : (
+            <Link href={chip.href} aria-current={chip.active ? "true" : undefined} className={chipClass(chip.active)}>
+              {chip.label}
+            </Link>
+          )}
         </li>
       ))}
-    </ul>
+    </ChipRow>
   );
 }
 
@@ -43,7 +45,7 @@ export function SortForm({ action, query }: { readonly action: string; readonly 
       {[...keep.entries()].map(([name, value], index) => (
         <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
       ))}
-      <span className="text-body-s text-gray-500" aria-hidden>
+      <span className="text-body-s whitespace-nowrap text-gray-500" aria-hidden>
         Sort by
       </span>
       <Dropdown label="Sort by" name="sort" options={SORT_OPTIONS} defaultValue={query.sort} submitOnChange className="w-44" />

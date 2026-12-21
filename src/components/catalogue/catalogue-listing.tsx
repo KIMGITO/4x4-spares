@@ -53,9 +53,10 @@ export function CatalogueListing({ kind, path, page, paths, chips, banner, showC
       </div>
       <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-2">
         {banner}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          {chips ? <FilterChips chips={chips} /> : <span />}
-          <div className="flex items-center gap-3">
+        {/* Chips scroll sideways on one line; filters and sort keep their own line on phones (D-79). */}
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          {chips ? <FilterChips chips={chips} className="md:flex-1" /> : <span />}
+          <div className="flex shrink-0 items-center justify-between gap-3">
             {/* On phones and tablets the filter panel sits under the results. */}
             <a
               href="#filters"

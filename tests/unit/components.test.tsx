@@ -74,9 +74,9 @@ describe("ProductCard", () => {
 });
 
 describe("Rating (approved reviews only)", () => {
-  it("says no reviews yet when there are none", () => {
-    render(<Rating size="md" />);
-    expect(screen.getByText("No reviews yet")).toBeInTheDocument();
+  it("shows nothing when there are no approved reviews (D-79)", () => {
+    const { container } = render(<Rating size="md" />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("shows the average and count", () => {
@@ -86,8 +86,8 @@ describe("Rating (approved reviews only)", () => {
   });
 });
 
-describe("ProductCard layout (D-69)", () => {
-  it("uses a square photo, a regular-weight two-line name and a rating row", () => {
+describe("ProductCard layout (D-69, D-79)", () => {
+  it("uses a 4:3 photo on phones and square from tablet up, a regular-weight two-line name, no tags and no empty rating", () => {
     const { container } = render(
       <ProductCard
         product={{
@@ -101,10 +101,10 @@ describe("ProductCard layout (D-69)", () => {
         }}
       />,
     );
-    expect(container.querySelector("a.aspect-square")).not.toBeNull();
+    expect(container.querySelector("a.md\\:aspect-square")).not.toBeNull();
     const heading = screen.getByRole("heading", { name: "Front Brake Pads" });
     expect(heading).toHaveClass("font-normal", "line-clamp-2");
-    expect(screen.getByText("No reviews")).toBeInTheDocument();
+    expect(screen.queryByText(/No reviews/)).toBeNull();
   });
 });
 

@@ -105,6 +105,13 @@
     display: none;
   }
 
+  /* Table cells stay on one line (owner rule, D-79); wrap a long description cell with `whitespace-normal`.
+     Wide tables scroll sideways inside an overflow-x-auto wrapper. */
+  th,
+  td {
+    white-space: nowrap;
+  }
+
   /* No native number arrows, search clear button or summary marker: the app draws its own controls. */
   input[type="number"] {
     appearance: textfield;

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { ChipRow, chipClass } from "@/components/ui/chip";
 import { Icon } from "@/components/ui/icon";
 import type { ActiveFilter } from "@/lib/active-filters";
 import { type CatalogueQuery, catalogueHref } from "@/lib/catalogue-query";
 import { ClearVehicleLink } from "./vehicle-sync";
 
-const chipClass =
-  "inline-flex h-9 items-center gap-1.5 rounded-full border border-black-900 bg-white pr-2.5 pl-3.5 text-body-s font-semibold text-black-900 transition-colors duration-150 hover:bg-gray-100";
+const removeChipClass = `${chipClass()} pr-2`;
 
 interface ActiveFiltersProps {
   readonly filters: readonly ActiveFilter[];
@@ -17,40 +17,41 @@ interface ActiveFiltersProps {
 
 /**
  * "3 filters applied" with one chip per filter: tap a chip to remove it, or clear them all (D-71).
- * Shown above the results, so it is seen on phones where the filter panel sits below them.
+ * Shown above the results, so it is seen on phones where the filter panel sits below them. The chips
+ * stay on one line and scroll sideways (D-79).
  */
 export function ActiveFilters({ filters, path, query, clearHref }: ActiveFiltersProps): ReactElement | null {
   if (filters.length === 0) return null;
   return (
-    <section aria-label="Applied filters" className="flex flex-wrap items-center gap-2 rounded-md border border-gray-200 bg-white px-4 py-3">
-      <p className="mr-1 text-body-s font-bold">
+    <section aria-label="Applied filters" className="flex items-center gap-3 rounded-md border border-gray-200 bg-white px-3 py-2.5 md:px-4">
+      <p className="shrink-0 text-label font-bold whitespace-nowrap md:text-body-s">
         {filters.length} {filters.length === 1 ? "filter" : "filters"} applied
       </p>
-      <ul className="contents">
+      <ChipRow className="flex-1">
         {filters.map((filter) => {
           const href = catalogueHref(path, query, filter.remove);
           const content = (
             <>
               {filter.label}
-              <Icon name="close" size={14} strokeWidth={2.2} className="text-gray-500" />
+              <Icon name="close" size={12} strokeWidth={2.2} className="text-gray-500" />
             </>
           );
           return (
-            <li key={filter.key}>
+            <li key={filter.key} className="shrink-0">
               {filter.vehicle ? (
-                <ClearVehicleLink href={href} className={chipClass} aria-label={`Remove filter: ${filter.label}`}>
+                <ClearVehicleLink href={href} className={removeChipClass} aria-label={`Remove filter: ${filter.label}`}>
                   {content}
                 </ClearVehicleLink>
               ) : (
-                <Link href={href} scroll={false} className={chipClass} aria-label={`Remove filter: ${filter.label}`}>
+                <Link href={href} scroll={false} className={removeChipClass} aria-label={`Remove filter: ${filter.label}`}>
                   {content}
                 </Link>
               )}
             </li>
           );
         })}
-      </ul>
-      <ClearVehicleLink href={clearHref} className="ml-auto text-body-s font-bold text-red-600 hover:text-red-700">
+      </ChipRow>
+      <ClearVehicleLink href={clearHref} className="shrink-0 text-label font-bold whitespace-nowrap text-red-600 hover:text-red-700 md:text-body-s">
         Clear all
       </ClearVehicleLink>
     </section>

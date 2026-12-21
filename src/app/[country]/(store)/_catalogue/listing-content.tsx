@@ -58,7 +58,7 @@ export async function ListingContent(props: ListingContentProps): Promise<ReactE
         path={path}
         page={page}
         paths={p}
-        chips={kind === "part" ? makeChips(path, page) : deviceChips(path, query)}
+        chips={kind === "device" ? deviceChips(path, query) : fixedVehicle ? undefined : makeChips(path, page)}
         showCategory={showCategory}
         showVehicle={!fixedVehicle}
         noun={noun}
@@ -81,15 +81,25 @@ function Banner({ title, lead, vehicle, query, path, fixedVehicle, name }: Listi
   );
 }
 
+/**
+ * Make chips. A selected vehicle counts as its make; picking another make (or all makes) drops the
+ * vehicle and forgets the saved one, so it never hides other makes' parts (D-80).
+ */
 function makeChips(path: string, page: ListingPage): readonly Chip[] {
-  const { query, options } = page;
+  const { query, options, vehicle } = page;
+  const makes = query.make.length > 0 ? query.make : vehicle ? [slugify(vehicle.make)] : [];
+  const noVehicle = { vehicle: undefined, year: undefined };
   return [
-    { label: "All makes", href: catalogueHref(path, query, { make: [] }), active: query.make.length === 0 },
-    ...options.makes.slice(0, MAKE_CHIPS).map((make) => ({
-      label: make,
-      href: catalogueHref(path, query, { make: [slugify(make)] }),
-      active: query.make.length === 1 && query.make[0] === slugify(make),
-    })),
+    { label: "All makes", href: catalogueHref(path, query, { make: [], ...noVehicle }), active: makes.length === 0, clearsVehicle: Boolean(vehicle) },
+    ...options.makes.slice(0, MAKE_CHIPS).map((make) => {
+      const other = vehicle !== undefined && slugify(make) !== slugify(vehicle.make);
+      return {
+        label: make,
+        href: catalogueHref(path, query, { make: [slugify(make)], ...(other ? noVehicle : {}) }),
+        active: makes.length === 1 && makes[0] === slugify(make),
+        clearsVehicle: other,
+      };
+    }),
   ];
 }
 

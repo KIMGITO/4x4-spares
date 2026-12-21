@@ -20,7 +20,7 @@ interface ProductGridProps {
 /** Grid of product cards: 4 columns desktop, 2 mobile (CLAUDE.md section 4). Buttons alternate black and red as in the designs. */
 export function ProductGrid({ items, paths, priorityCount = 0, className }: ProductGridProps): ReactElement {
   return (
-    <ul className={cn("grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4", className)}>
+    <ul className={cn("grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4", className)}>
       {items.map((item, index) => {
         const card = toProductCard(item, paths);
         return (

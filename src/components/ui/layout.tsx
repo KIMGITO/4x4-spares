@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { HTMLAttributes, ReactElement, ReactNode } from "react";
+import type { HTMLAttributes, ReactElement } from "react";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./icon";
 
@@ -45,31 +45,11 @@ interface IconTileProps {
   readonly className?: string;
 }
 
-/** Red icon on a soft red square (trust features, admin KPI cards). */
+/** Red icon on a soft red square (admin KPI cards). */
 export function IconTile({ icon, className }: IconTileProps): ReactElement {
   return (
     <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-sm bg-red-50 text-red-600", className)}>
       <Icon name={icon} size={22} />
     </span>
-  );
-}
-
-interface FeatureTileProps {
-  readonly icon: IconName;
-  readonly title: string;
-  readonly children?: ReactNode;
-  readonly className?: string;
-}
-
-/** Trust feature card: "100% genuine parts / OEM & trusted brands". */
-export function FeatureTile({ icon, title, children, className }: FeatureTileProps): ReactElement {
-  return (
-    <Card className={cn("flex items-center gap-3 p-4", className)}>
-      <IconTile icon={icon} />
-      <div>
-        <p className="text-body-s font-bold">{title}</p>
-        {children ? <p className="text-label text-gray-500">{children}</p> : null}
-      </div>
-    </Card>
   );
 }
