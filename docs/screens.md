@@ -12,10 +12,10 @@ All 38 approved screens. Status: Not started, In progress, Built, Tested. Routes
 | 5 | Request a part | `design/screens/5-request-part-desktop.png` | `/ke/request-a-part` | 4 | — | Not started |
 | 6 | Home (mobile) | `design/screens/6-home-mobile.png` | `/ke` | 2 | C-01 | Built (no tab bar, D-79) |
 | 7 | Laptops & phones | `design/screens/7-laptops-phones-desktop.png` | `/ke/laptops-phones` | 2 | C-03 | Built (no trust tiles, D-79) |
-| 8 | Sign in (desktop) | `design/screens/8-sign-in-desktop.png` | `/ke/sign-in` | 3 | C-04 | Not started |
-| 9 | Sign in (mobile) | `design/screens/9-sign-in-mobile.png` | `/ke/sign-in` | 3 | C-04, C-05 | Not started |
-| 10 | Verify code (mobile) | `design/screens/10-verify-code-mobile.png` | `/ke/sign-in/verify` | 3 | C-05, C-06 | Not started |
-| 11 | My account | `design/screens/11-my-account-desktop.png` | `/ke/account (orders, garage, security, privacy)` | 3 | — | Not started |
+| 8 | Sign in (desktop) | `design/screens/8-sign-in-desktop.png` | `/ke/sign-in` | 3 | C-04 | Tested (D-74) |
+| 9 | Sign in (mobile) | `design/screens/9-sign-in-mobile.png` | `/ke/sign-in` (+ `/ke/sign-in/phone`, `/forgot`, `/reset`) | 3 | C-04, C-05 | Tested |
+| 10 | Verify code (mobile) | `design/screens/10-verify-code-mobile.png` | `/ke/sign-in/verify` | 3 | C-05, C-06 | Tested |
+| 11 | My account | `design/screens/11-my-account-desktop.png` | `/ke/account`, `/account/garage`, `/wishlist`, `/addresses`, `/security`, `/privacy` | 3 | — | Tested (D-75, D-76) |
 | 12 | Checkout: delivery & shipping | `design/screens/12-checkout-shipping-desktop.png` | `/ke/checkout/delivery` | 4 | C-08, C-09 | Not started |
 | 13 | Pay a quote (mobile) | `design/screens/13-pay-quote-mobile.png` | `/ke/quote/[token]` | 4 | C-14, C-15 | Not started |
 | 14 | Order tracking | `design/screens/14-order-tracking-desktop.png` | `/ke/track/[token], /ke/account/orders/[id]` | 4 | C-17, C-18 | Not started |

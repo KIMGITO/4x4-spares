@@ -89,3 +89,8 @@ export function PaymentLogos({ marks = PAYMENT_MARKS, size = DEFAULT_MARK_SIZE, 
     </ul>
   );
 }
+
+/** Google "G" for the Continue with Google button; Google's own colours, as their branding rules require. */
+export function GoogleMark({ size = DEFAULT_MARK_SIZE }: { readonly size?: number }): ReactElement {
+  return <Image src="/brand/google.svg" alt="" width={size} height={size} unoptimized aria-hidden />;
+}

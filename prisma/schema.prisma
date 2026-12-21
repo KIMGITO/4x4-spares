@@ -48,6 +48,10 @@ model User {
   sessions   Session[]
   accounts   Account[]
   twoFactors TwoFactor[]
+  // My account (Phase 3)
+  garage     GarageVehicle[]
+  wishlist   WishlistItem[]
+  addresses  Address[]
 
   @@index([role])
   @@map("user")
@@ -262,6 +266,7 @@ model Vehicle {
   sortOrder    Int       @default(0) @map("sort_order")
   intro        String?
   fitments     Fitment[]
+  garages      GarageVehicle[]
 
   @@index([make])
   @@map("vehicle")
@@ -319,6 +324,7 @@ model Product {
   images         ProductImage[]
   specs          ProductSpec[]
   fitments       Fitment[]
+  wishlistedBy   WishlistItem[]
 
   @@index([categoryId])
   @@index([kind, hidden])
@@ -499,4 +505,68 @@ model NewsletterSubscriber {
   ipAddress      String?   @map("ip_address")
 
   @@map("newsletter_subscriber")
+}
+
+// ---------- Customer accounts (Phase 3) ----------
+
+/// Failed sign-in counters behind the 15-minute lock: 5 wrong SMS codes or passwords (flows.md, Sign in; C-05).
+model SignInLock {
+  /// "phone:+254712345678" or "email:jane@example.com".
+  key         String    @id
+  failures    Int       @default(0)
+  lockedUntil DateTime? @map("locked_until")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("sign_in_lock")
+}
+
+/// My garage: vehicles a customer saved; choosing one filters the shop (flows.md, Find a part step 4).
+model GarageVehicle {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId String   @map("vehicle_id") @db.Uuid
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  year      Int?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, vehicleId])
+  @@map("garage_vehicle")
+}
+
+/// Wishlist (D-77): the heart on product cards and the product page.
+model WishlistItem {
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String   @map("product_id") @db.Uuid
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([userId, productId])
+  @@index([userId, createdAt])
+  @@map("wishlist_item")
+}
+
+/// Saved delivery addresses, offered at checkout (Phase 4).
+model Address {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  countryCode   String   @map("country_code")
+  /// "Home", "Office".
+  label         String
+  recipientName String   @map("recipient_name")
+  /// E.164, e.g. "+254712345678".
+  phoneNumber   String   @map("phone_number")
+  /// One of the towns in the delivery zones.
+  town          String
+  /// Estate, street, building and house number.
+  details       String
+  landmark      String?
+  isDefault     Boolean  @default(false) @map("is_default")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("address")
 }

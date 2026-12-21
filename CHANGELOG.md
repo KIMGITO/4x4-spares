@@ -7,6 +7,14 @@
 - Product page: swipeable photos, plain price, description and specifications, Add to cart and Buy now. Payment logos and the delivery fee box are gone; the arrival estimate stays. "Often bought together" is a small sideways strip of thumbnails.
 - Picking another make no longer hides its parts behind a saved vehicle: the vehicle is dropped and forgotten.
 
+## 2026-12-21: Accounts (Phase 3, D-81..D-89; C-04..C-06)
+- Sign in and create account (screens 8, 9): Google when its keys are set, email + password with email confirmation and forgot password, or phone + 6-digit SMS code (screen 10) with a resend timer. Customers return to the page they came from; the cart is kept.
+- Five wrong codes or passwords lock entry for 15 minutes; SMS codes and attempts are rate-limited per number and per IP.
+- My account (screen 11): My orders (empty until checkout), My garage (in step with Find parts), Wishlist, Addresses, Login & security (Google, password, phone, active devices with sign-out) and Privacy (correct details, download my data, delete my account).
+- Header shows the customer's first name and wishlist count.
+- Africa's Talking (SMS) and Resend (email) connected; without keys, codes and links go to the log in development only.
+- Deploys now run from GitHub: every push to `main` that passes CI is migrated, built and deployed to Cloudflare automatically (D-90).
+
 ## 2026-12-21: Listing pages server-rendered on Cloudflare (D-78)
 - Shop, Laptops & phones and Search now send their product lists in the page HTML on Cloudflare, so search engines see them. OpenNext's server bundle keeps function names (patched), which React needs to resume the prerendered page.
 

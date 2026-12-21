@@ -1,0 +1,78 @@
+name: Deploy
+
+# Every push to main that passes CI is built and deployed to Cloudflare Workers (D-90).
+# A failed CI run (lint, types, unit or browser tests) stops the deploy.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  # Manual re-deploy from the Actions tab, e.g. after changing a secret.
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one instead of racing it.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only CI runs for a push to this repository's main: never a pull request (a fork's PR branch can also be
+    # called "main"), so no outside code is ever built with the production secrets.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      BETTER_AUTH_URL: ${{ vars.SITE_URL }}
+      BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Pre-launch: search engines are blocked until this is "true" (D-43). Set the repository variable at launch.
+      ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Deploy exactly the commit CI tested.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # New tables and columns first, so the new code never runs against an older database.
+      # Session pooler, port 5432 (D-44).
+      - name: Apply database migrations (Supabase)
+        run: pnpm db:deploy
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+      # next build pre-renders pages from the database through the transaction pooler, port 6543 (D-44).
+      - name: Build for Workers
+        run: pnpm exec opennextjs-cloudflare build
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_BUILD_DB_URL }}
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: ${{ secrets.SUPABASE_DB_URL }}
+          NODE_OPTIONS: --max-old-space-size=6144
+
+      - name: Deploy to Cloudflare
+        run: pnpm exec opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: ${{ secrets.SUPABASE_DB_URL }}
+
+      - name: Check the live site
+        run: |
+          for path in /ke /ke/shop /ke/sign-in; do
+            status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$SITE_URL$path")
+            echo "$path $status"
+            test "$status" = "200"
+          done

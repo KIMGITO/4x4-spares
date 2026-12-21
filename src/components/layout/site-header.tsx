@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { HeaderAccount } from "@/components/account/header-account";
 import { Logo } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icon";
 import { Container } from "@/components/ui/layout";
@@ -7,7 +8,6 @@ import { Badge } from "@/components/ui/tag";
 import type { Country } from "@/lib/countries";
 import type { Paths } from "@/lib/paths";
 import { type StoreSettings, whatsappHref } from "@/lib/store-settings";
-import { HeaderAction } from "./header-action";
 import { HeaderCart } from "./header-cart";
 import { MobileMenu } from "./mobile-menu";
 import { SearchForm } from "./search-form";
@@ -19,14 +19,6 @@ export interface NavItem {
   readonly tag?: string;
 }
 
-/** What the header shows for the visitor; filled from the session once accounts exist (Phase 3). The cart comes from the cart store. */
-export interface HeaderVisitor {
-  readonly signedInName?: string;
-  readonly wishlistCount: number;
-}
-
-export const GUEST_VISITOR: HeaderVisitor = { wishlistCount: 0 };
-
 interface SiteHeaderProps {
   readonly settings: StoreSettings;
   readonly country: Country;
@@ -37,11 +29,10 @@ interface SiteHeaderProps {
     readonly slug: string;
     readonly name: string;
   }[];
-  readonly visitor?: HeaderVisitor;
 }
 
 /** Top bar, logo + search + account/wishlist/cart, and the black category nav (screens 1, 6). */
-export function SiteHeader({ settings, country, paths, nav, searchCategories, visitor = GUEST_VISITOR }: SiteHeaderProps): ReactElement {
+export function SiteHeader({ settings, country, paths, nav, searchCategories }: SiteHeaderProps): ReactElement {
   return (
     <header>
       <TopBar settings={settings} country={country} paths={paths} />
@@ -51,7 +42,7 @@ export function SiteHeader({ settings, country, paths, nav, searchCategories, vi
           <Logo storeName={settings.storeName} href={paths.home} priority height={44} className="mx-auto md:hidden" />
           <Logo storeName={settings.storeName} href={paths.home} priority className="hidden md:inline-flex" />
           <SearchForm action={paths.search} categories={searchCategories} className="hidden flex-1 md:flex" />
-          <HeaderActions paths={paths} visitor={visitor} />
+          <HeaderActions paths={paths} />
         </Container>
         <Container className="pb-3 md:hidden">
           <SearchForm action={paths.search} categories={searchCategories} compact />
@@ -101,16 +92,10 @@ function TopBar({ settings, country, paths }: Pick<SiteHeaderProps, "settings" |
   );
 }
 
-function HeaderActions({ paths, visitor }: { readonly paths: Paths; readonly visitor: HeaderVisitor }): ReactElement {
+function HeaderActions({ paths }: { readonly paths: Paths }): ReactElement {
   return (
     <nav aria-label="Your account" className="flex items-center gap-4 md:gap-7">
-      <HeaderAction
-        href={visitor.signedInName ? paths.account : paths.signIn}
-        icon="user"
-        caption="Account"
-        value={visitor.signedInName ?? "Sign in"}
-      />
-      <HeaderAction href={paths.wishlist} icon="heart" caption="Wishlist" value={String(visitor.wishlistCount)} className="hidden md:flex" />
+      <HeaderAccount paths={{ account: paths.account, signIn: paths.signIn, wishlist: paths.wishlist }} />
       <HeaderCart href={paths.cart} />
     </nav>
   );

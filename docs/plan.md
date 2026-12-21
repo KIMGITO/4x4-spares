@@ -1,6 +1,6 @@
 # Build plan
 
-Status: **approved 20 Dec 2026**. Phase 1 (foundation) built 20 Dec 2026. Phase 2 (catalogue) built 20 Dec 2026; Phase 3 next.
+Status: **approved 20 Dec 2026**. Phase 1 (foundation) built 20 Dec 2026. Phase 2 (catalogue) built 20 Dec 2026. Phase 3 (accounts) built 21 Dec 2026; Google, Africa's Talking and Resend keys still needed for live sign-in. Phase 4 next.
 Screens, routes and test IDs per screen: `docs/screens.md`. Rules: `CLAUDE.md`, `docs/flows.md`.
 
 ## Summary

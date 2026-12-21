@@ -56,3 +56,8 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 - Laptops & phones: one `<h1>`; the trust tiles are gone (no headings lost).
 - Make filter fix: chips are plain links to filtered URLs, no new indexable URLs.
 - Lighthouse still not measured (see above).
+
+## Accounts (Phase 3, 21 Dec 2026)
+
+- `/ke/sign-in` (and `/phone`, `/verify`, `/forgot`, `/reset`) and `/ke/account/*`: `noindex` meta, disallowed in robots.txt (`sign-in`, `account`), left out of the sitemap (CLAUDE.md 8). One `<h1>` each.
+- Store pages are unchanged and still cached: the account name, wishlist count and hearts load after the page shows (D-86).

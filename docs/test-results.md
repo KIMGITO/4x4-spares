@@ -7,9 +7,9 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | C-01 | Search | Only parts marked as fitting Prado 150 are listed; vehicle stays selected on other pages | 2026-12-20 | Pass | tests/e2e/catalogue.spec.ts, desktop and mobile, run twice each. Fixed a real bug on the way: "Change vehicle" was undone by the page being left (VehicleSync). Tests wait for hydration (D-55); dev-server timeouts raised to 15 s. |
 | C-02 | Search | The matching brake pads appear first | 2026-12-20 | Pass | tests/e2e/catalogue.spec.ts, desktop and mobile. |
 | C-03 | Laptops & phones | Only ex-UK laptops with 16GB RAM shown; counts update | 2026-12-20 | Pass | Desktop, run twice (filters sit under results on mobile). Facet counts also unit-tested (tests/unit/catalogue.test.ts). |
-| C-04 | Sign in | Account created with name + email; returned to the page they were on | | Not run | |
-| C-05 | Sign in | Code entry locked for 15 minutes; message explains why | | Not run | |
-| C-06 | Sign in | Code rejected as expired; can request a new one | | Not run | |
+| C-04 | Sign in | Account created with name + email; returned to the page they were on | 2026-12-21 | Partly run | Return to the page: Pass (tests/e2e/accounts.spec.ts, phone sign-in from a product page). Google itself not run: needs the Google OAuth keys (plan.md, Accounts to open). Google keeps only name, email, Google ID (D-85). |
+| C-05 | Sign in | Code entry locked for 15 minutes; message explains why | 2026-12-21 | Pass | tests/e2e/accounts.spec.ts (desktop): tries-left message after each wrong code, "locked for 15 minutes" on the fifth, and a new code cannot be requested while locked. Lock rule unit-tested (tests/unit/sign-in.test.ts). |
+| C-06 | Sign in | Code rejected as expired; can request a new one | 2026-12-21 | Pass | tests/e2e/accounts.spec.ts (desktop): code aged past 10 minutes in the database is rejected as expired; a new code is sent. |
 | C-07 | Checkout | Total = item price only; delivery shows FREE; pay now available | | Not run | |
 | C-08 | Checkout | Summary shows items, air shipping by chargeable weight, estimated duty & VAT, handling, local delivery; arrival date range shown | 2026-12-20 | Partial | Pricing and delivery module unit-tested (tests/unit/pricing.test.ts: chargeable weight, shipping, duty & VAT, clearing, totals, working days, holidays). Product page shows the arrival range (e2e). The checkout summary itself is Phase 4. |
 | C-09 | Checkout | Shipping price and arrival range update immediately | | Not run | |
@@ -55,3 +55,12 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Mobile screenshots checked by hand (Pixel 7): shop with filters, product page, footer | 2026-12-21 | Pass | "No reviews yet" wrapped on narrow cards and the price unit line broke badly: both fixed. |
 | Storefront clean-up (D-79, D-80): unit tests for Rating (nothing without reviews), product card (4:3 on phones, no tags), make-vs-vehicle rule and make counts with a saved vehicle | 2026-12-21 | Pass | 108 unit tests on the committed tree; typecheck and lint clean |
 | E2E storefront and catalogue specs (desktop + Pixel 7), including new D-79/D-80 tests: product card shape, no "No reviews", picking Nissan drops the saved Prado and it stays forgotten on other pages, no bottom tab bar, chips on one line, product page (photo strip, Description and Specifications, no payment logos or fee box, thumbnail strip) | 2026-12-21 | Pass | 28 passed, 2 skipped (C-03 is desktop-only). C-01 desktop timed out once as the first test on a cold dev server and passed on re-run (desktop and mobile). C-01, C-02, C-03 and C-08 pass. Run on a clean worktree of this commit. |
+
+## Accounts checks (Phase 3, 21 Dec 2026)
+
+| Check | Date | Result | Notes |
+| --- | --- | --- | --- |
+| My account: garage, address, privacy name change, data download, sign out, signed-out redirect to sign-in | 2026-12-21 | Pass | tests/e2e/accounts.spec.ts, desktop. The export contains no tokens or passwords. |
+| /api/auth endpoints that would skip the lock answer 404 | 2026-12-21 | Pass | D-84. |
+| Sign-in page: email, phone link, noindex, no store header | 2026-12-21 | Pass | Google button hidden without keys (D-77). |
+| Unit: lock, phone formats, masks, safe return path, device names, form schemas, route index | 2026-12-21 | Pass | tests/unit/sign-in.test.ts, 47 tests. |
