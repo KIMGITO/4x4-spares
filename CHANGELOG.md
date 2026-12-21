@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21: Listing pages server-rendered on Cloudflare (D-78)
+- Shop, Laptops & phones and Search now send their product lists in the page HTML on Cloudflare, so search engines see them. OpenNext's server bundle keeps function names (patched), which React needs to resume the prerendered page.
+
 ## 2026-12-21: Storefront polish (D-66..D-73)
 - Dropdown lists always open on top of other content (portal, fixed position, open upwards when needed).
 - Native scrollbars, number arrows and search clear buttons hidden across the site, desktop and mobile.

@@ -6,3 +6,5 @@ allowBuilds:
   workerd: true
   prisma: true
   "@prisma/engines": true
+patchedDependencies:
+  '@opennextjs/cloudflare': patches/@opennextjs__cloudflare.patch

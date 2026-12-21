@@ -35,9 +35,11 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 - Titles and descriptions are clipped to 60 and 155 characters by `src/lib/seo.ts`.
 - Lighthouse not measured yet: it is not installed here. Run it against the deployed site before Phase 2 is signed off, and record the scores above.
 
-## Open issue before launch (found 20 Dec 2026, first Cloudflare deploy)
+## Fixed: listing pages rendered on the client on Cloudflare (found 20 Dec, fixed 21 Dec 2026, D-78)
 
-- On Cloudflare Workers, `/ke/shop`, `/ke/laptops-phones` and `/ke/search` fail to resume their prerendered shell ("Expected the resume to render <sc> in this slot but instead it rendered <sc3>"). React falls back to client rendering, so the product list is not in the server HTML. `/ke/brakes` and other `[category]` pages are fine; the same build under `next start` is fine. Fix before `ALLOW_INDEXING=true` (D-43).
+- On Cloudflare Workers, `/ke/shop`, `/ke/laptops-phones` and `/ke/search` failed to resume their prerendered shell ("Expected the resume to render <sc> in this slot but instead it rendered <sc3>"), so the product list was not in the server HTML.
+- Cause: OpenNext bundles the server with esbuild, which renamed Next.js's root `App` component from `sc` to `sc3`; React compares component names when it resumes the shell built by `next build`.
+- Fix: esbuild `keepNames` (patch to `@opennextjs/cloudflare`). Checked 21 Dec 2026 on the deployed site: `/ke/shop` 9 product links in the HTML, `/ke/laptops-phones` 8, `/ke/search?q=pads` 1, `/ke/brakes` 2, home 20; each under 1.1 s.
 
 ## Storefront polish checks (21 Dec 2026, D-66..D-73)
 

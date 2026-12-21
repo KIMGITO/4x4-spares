@@ -1,0 +1,14 @@
+diff --git a/dist/cli/build/bundle-server.js b/dist/cli/build/bundle-server.js
+index 67b16cbc4944bd773d2f0b1c9787f258208fc918..87b11fdcaf972b41ef71992f291c72ed8210d261 100644
+--- a/dist/cli/build/bundle-server.js
++++ b/dist/cli/build/bundle-server.js
+@@ -126,6 +126,9 @@ export async function bundleServer(buildOpts, projectOpts) {
+         // Minify code as much as possible but stay safe by not renaming identifiers
+         minifyWhitespace: projectOpts.minify && !debug,
+         minifyIdentifiers: false,
++        // Keep function names: React matches component names when it resumes a partially
++        // prerendered page, and bundling renames clashing functions (Next.js App "sc" -> "sc3").
++        keepNames: true,
+         minifySyntax: projectOpts.minify && !debug,
+         legalComments: "none",
+         metafile: true,
