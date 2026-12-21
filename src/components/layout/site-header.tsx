@@ -59,7 +59,7 @@ function mobileMenuLinks(nav: readonly NavItem[], paths: Paths): readonly NavIte
     { label: "Shop by vehicle", href: paths.vehicles },
     ...nav,
     { label: "Request a part", href: paths.requestPart },
-    { label: "Track order", href: paths.track },
+    { label: "Track order", href: paths.account },
     { label: "Help centre", href: paths.faqs },
   ];
 }
@@ -71,7 +71,7 @@ function TopBar({ settings, country, paths }: Pick<SiteHeaderProps, "settings" |
       <Container className="hidden h-[38px] items-center justify-between gap-6 md:flex">
         <p className="font-semibold text-white">{settings.tagline}</p>
         <nav aria-label="Help" className="flex items-center gap-6">
-          <Link href={paths.track} className="hover:text-white">
+          <Link href={paths.account} className="hover:text-white">
             Track order
           </Link>
           <Link href={paths.faqs} className="hover:text-white">

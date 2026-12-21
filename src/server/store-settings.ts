@@ -29,5 +29,6 @@ export async function getStoreSettings(country: CountryCode): Promise<StoreSetti
     phoneDisplay: row.phoneDisplay,
     whatsappNumber: row.whatsappNumber,
     email: row.email,
+    replyHours: row.replyHours,
   };
 }

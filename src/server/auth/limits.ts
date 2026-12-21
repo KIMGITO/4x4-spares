@@ -17,6 +17,12 @@ export const LIMITS = {
   attemptsPerIp: { max: 30, windowSeconds: 15 * 60 },
   /** Password-reset and verification emails to one address. */
   emailsPerAddress: { max: 3, windowSeconds: 15 * 60 },
+  /** Orders and quote requests placed by one customer. */
+  ordersPerCustomer: { max: 20, windowSeconds: 60 * 60 },
+  /** Payments started from one IP address. */
+  paymentsPerIp: { max: 30, windowSeconds: 15 * 60 },
+  /** Request a part forms sent from one IP address. */
+  partRequestsPerIp: { max: 5, windowSeconds: 60 * 60 },
 } as const;
 
 export interface Limit {

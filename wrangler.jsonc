@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  // Sends saved pages without starting Next.js; everything else goes to .open-next/worker.js (D-93).
+  // Also holds the scheduled job below.
+  "main": "cloudflare/worker.mjs",
   "name": "pc4x4-store",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -14,7 +16,10 @@
   ],
   "r2_buckets": [
     // Create first: wrangler r2 bucket create pc4x4-store-opennext-cache
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" }
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" },
+    // Request a part photos. Private: never give this bucket a public address.
+    // Create first: wrangler r2 bucket create pc4x4-store-private-uploads
+    { "binding": "PRIVATE_UPLOADS", "bucket_name": "pc4x4-store-private-uploads" }
   ],
   "hyperdrive": [
     // Create first, pointing at the Supabase (Ireland) session pooler connection string (D-44):
@@ -32,6 +37,11 @@
     "SITE_URL": "https://pc4x4-store.kimanthidennis02.workers.dev",
     "BETTER_AUTH_URL": "https://pc4x4-store.kimanthidennis02.workers.dev"
     // ALLOW_INDEXING is left unset until launch (D-43). BETTER_AUTH_SECRET is a secret: wrangler secret put.
+  },
+  "triggers": {
+    // Missed payments, 48 h quote expiry and message retries (src/server/scheduled.ts).
+    // Needs the CRON_SECRET secret: wrangler secret put CRON_SECRET
+    "crons": ["*/5 * * * *"]
   },
   "observability": { "enabled": true }
 }

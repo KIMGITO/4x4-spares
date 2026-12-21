@@ -116,7 +116,7 @@ def footer():
 <div style="display:flex;gap:12px"><span class="btn" style="background:#fff;color:#E1000B">Request a part</span><span class="btn btn-black">{ic('wa',18,'#fff',2)}WhatsApp us</span></div></div></div>
 <div style="background:#0A0A0A;color:#9CA3AF;font-size:14px">
 <div class="wrap" style="display:flex;justify-content:space-between;gap:48px;padding-top:52px;padding-bottom:40px">
-<div style="max-width:330px"><img src="{LOGOW}" style="height:84px"><p style="line-height:1.6;margin:16px 0 18px">Genuine Japanese parts for 4x4s, SUVs and pickups — imported from Dubai and delivered across Kenya.</p><div style="display:flex;flex-wrap:wrap;gap:8px">{pay}</div></div>
+<div style="max-width:330px"><img src="{LOGOW}" style="height:84px"><p style="line-height:1.6;margin:16px 0 18px">Genuine Japanese parts for 4x4s, SUVs and pickups - imported from Dubai and delivered across Kenya.</p><div style="display:flex;flex-wrap:wrap;gap:8px">{pay}</div></div>
 {col('Shop', ['Toyota parts','Nissan parts','Mitsubishi parts','Isuzu parts','Off-road gear'])}
 {col('Help', ['Request a part','Delivery &amp; shipping','Track order','Returns','FAQs'])}
 {col('Company', ['About us','Blog &amp; guides','Contact'])}
@@ -126,15 +126,15 @@ def footer():
 </div>
 <div class="wrap" style="border-top:1px solid #262626;padding-top:18px;padding-bottom:26px;display:flex;justify-content:space-between;font-size:13px"><span>© 2026 4x4 Parts Connect, Nairobi, Kenya</span><span>Terms, Privacy, Returns, Cookie settings</span></div></div>'''
 
-PRODUCTS = [
- ('p-brakepads','TOYOTA','Front Brake Pads — Land Cruiser Prado 150','2009–2023, 04465-60320','KES 6,500','KES 7,800','GENUINE','b-red'),
- ('p-oilfilter','TOYOTA','Oil Filter — Hilux / Prado / Fortuner','1KD, 2KD, 1GD engines','KES 1,450','','BEST SELLER','b-black'),
- ('p-shocks','NISSAN','Front Shock Absorbers (pair) — Navara D40','2005–2015','KES 24,500','','PAIR','b-black'),
- ('p-battery','HONDA','Battery 12V 70Ah — CR-V','2012–2022','KES 13,800','','IN STOCK','b-green'),
- ('p-sparkplugs','SUBARU','Iridium Spark Plugs (4 pcs) — Forester','2013–2023','KES 5,600','KES 6,400','GENUINE','b-red'),
- ('p-airfilter','MITSUBISHI','Air Filter — Pajero / Pajero Sport','2008–2021','KES 2,900','','NEW','b-green'),
- ('p-disc','TOYOTA','Front Brake Disc — Land Cruiser 200','2008–2021','KES 11,900','','LOW STOCK','b-amber'),
- ('p-headlight','TOYOTA','LED Headlight (Right) — Fortuner','2016–2020','KES 38,500','','GENUINE','b-red'),
+PRODUCTS = [-
+ ('p-brakepads','TOYOTA','Front Brake Pads - Land Cruiser Prado 150','2009–2023, 04465-60320','KES 6,500','KES 7,800','GENUINE','b-red'),
+ ('p-oilfilter','TOYOTA','Oil Filter - Hilux / Prado / Fortuner','1KD, 2KD, 1GD engines','KES 1,450','','BEST SELLER','b-black'),
+ ('p-shocks','NISSAN','Front Shock Absorbers (pair) - Navara D40','2005–2015','KES 24,500','','PAIR','b-black'),
+ ('p-battery','HONDA','Battery 12V 70Ah - CR-V','2012–2022','KES 13,800','','IN STOCK','b-green'),
+ ('p-sparkplugs','SUBARU','Iridium Spark Plugs (4 pcs) - Forester','2013–2023','KES 5,600','KES 6,400','GENUINE','b-red'),
+ ('p-airfilter','MITSUBISHI','Air Filter - Pajero / Pajero Sport','2008–2021','KES 2,900','','NEW','b-green'),
+ ('p-disc','TOYOTA','Front Brake Disc - Land Cruiser 200','2008–2021','KES 11,900','','LOW STOCK','b-amber'),
+ ('p-headlight','TOYOTA','LED Headlight (Right) - Fortuner','2016–2020','KES 38,500','','GENUINE','b-red'),
 ]
 def pcard(p, btn_red=False):
     k, mk, nm, ft, pr, old, bd, bc = p
@@ -184,7 +184,7 @@ def home():
 <div style="position:relative;padding:48px 52px;width:780px">
 <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.14em;color:#FF3B3B">GENUINE PARTS FOR 4x4s, SUVs &amp; PICKUPS <span style="width:40px;height:2px;background:#FF3B3B"></span></div>
 <div class="h" style="font-weight:800;font-size:60px;line-height:1.02;margin-top:14px">The right part.<br><span style="color:#E1000B">Any terrain.</span></div>
-<div style="font-size:18px;color:#D1D5DB;margin-top:16px;line-height:1.5">Toyota, Nissan, Mitsubishi, Isuzu, Subaru — imported from Dubai, delivered across Kenya.</div>
+<div style="font-size:18px;color:#D1D5DB;margin-top:16px;line-height:1.5">Toyota, Nissan, Mitsubishi, Isuzu, Subaru - imported from Dubai, delivered across Kenya.</div>
 <div style="background:#fff;color:#141414;border-radius:14px;padding:18px 20px;margin-top:24px">
 <div style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:14px;letter-spacing:.04em;margin-bottom:12px">{ic('car',20,'#E1000B',2)}FIND PARTS THAT FIT YOUR 4x4</div>
 <div style="display:flex;gap:10px;align-items:flex-end">{sel('Make','Toyota')}{sel('Model','Prado 150')}{sel('Year','2016')}<div style="flex:1.2"><div class="lbl">Chassis no.</div><div class="input">e.g. GRJ150</div></div><span class="btn btn-red">{ic('search',16,'#fff',2.2)}Search</span></div></div>
@@ -194,7 +194,7 @@ def home():
 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:18px">{catc}</div>
 <div style="margin-top:44px;display:flex;justify-content:space-between;align-items:flex-end"><div><h2 class="sec-t">Shop by vehicle</h2><div class="muted" style="margin-top:4px">Parts for Kenya's most popular 4x4s</div></div><span style="color:#E1000B;font-weight:700">All vehicles →</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">{veh}</div>
-<div style="margin-top:44px;display:flex;justify-content:space-between;align-items:flex-end"><div><h2 class="sec-t">Featured products</h2><div class="muted" style="margin-top:4px">Genuine parts in stock — prices include VAT</div></div><span style="color:#E1000B;font-weight:700">View all products →</span></div>
+<div style="margin-top:44px;display:flex;justify-content:space-between;align-items:flex-end"><div><h2 class="sec-t">Featured products</h2><div class="muted" style="margin-top:4px">Genuine parts in stock - prices include VAT</div></div><span style="color:#E1000B;font-weight:700">View all products →</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px">{''.join(pcard(p, i%2==1) for i,p in enumerate(PRODUCTS))}</div>
 <div style="margin-top:44px;display:flex;gap:16px">
 <div style="width:300px;flex:none;border-radius:16px;background:#0A0A0A;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between">
@@ -219,12 +219,12 @@ def shop():
     grp = lambda t,b: f'<div style="padding:16px 18px;border-top:1px solid #E5E7EB"><div style="font-weight:700;margin-bottom:8px">{t}</div>{b}</div>'
     side = f'''<div class="card" style="width:280px;flex:none;align-self:flex-start">
 <div style="padding:16px 18px;display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span style="display:flex;gap:8px;align-items:center">{ic('filter',18)}Filters</span><span style="color:#E1000B;font-size:14px;font-weight:700">Clear all</span></div>
-{grp('Make', chk('Toyota','(—)',True)+chk('Nissan','(—)')+chk('Mitsubishi','(—)')+chk('Isuzu','(—)')+chk('Subaru','(—)'))}
+{grp('Make', chk('Toyota','(-)',True)+chk('Nissan','(-)')+chk('Mitsubishi','(-)')+chk('Isuzu','(-)')+chk('Subaru','(-)'))}
 {grp('Vehicle', '<div class="lbl">Model</div><div class="input" style="color:#141414">Land Cruiser Prado</div><div class="lbl" style="margin-top:10px">Year</div><div class="input" style="color:#141414">2016</div>')}
 {grp('Category', chk('Brakes','',True)+chk('Suspension &amp; steering','')+chk('Engine parts','')+chk('Filters','')+chk('Electrical','')+chk('Body &amp; lights',''))}
 {grp('Price (KES)', '<div style="height:4px;background:#E1000B;border-radius:2px;margin:12px 6px"></div><div style="display:flex;gap:8px"><div class="input" style="flex:1">500</div><div class="input" style="flex:1">50,000</div></div>')}
 {grp('Condition', chk('New – genuine','',True)+chk('New – aftermarket','')+chk('Used – tested',''))}
-<div style="margin:6px 12px 14px;background:#141414;color:#fff;border-radius:12px;padding:18px"><div class="h" style="font-weight:800;font-size:18px">Not sure it fits?</div><div style="font-size:13px;color:#C9CDD3;margin:6px 0 12px;line-height:1.5">Send your chassis number — we'll confirm the exact part.</div><span class="btn btn-red" style="height:40px">Request a part</span></div></div>'''
+<div style="margin:6px 12px 14px;background:#141414;color:#fff;border-radius:12px;padding:18px"><div class="h" style="font-weight:800;font-size:18px">Not sure it fits?</div><div style="font-size:13px;color:#C9CDD3;margin:6px 0 12px;line-height:1.5">Send your chassis number - we'll confirm the exact part.</div><span class="btn btn-red" style="height:40px">Request a part</span></div></div>'''
     pills = ''.join(f'<span style="height:38px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:600;{s}">{t}</span>' for t,s in [('All makes','background:#141414;color:#fff'),('Toyota','background:#fff;border:1px solid #D1D5DB'),('Nissan','background:#fff;border:1px solid #D1D5DB'),('Mitsubishi','background:#fff;border:1px solid #D1D5DB'),('Isuzu','background:#fff;border:1px solid #D1D5DB'),('Subaru','background:#fff;border:1px solid #D1D5DB')])
     pg = ''.join(f'<span style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;{s}">{t}</span>' for t,s in [('1','background:#E1000B;color:#fff'),('2','background:#fff;border:1px solid #E5E7EB'),('3','background:#fff;border:1px solid #E5E7EB'),('…','background:#fff;border:1px solid #E5E7EB'),('12','background:#fff;border:1px solid #E5E7EB')])
     body = f'''{header('Brakes')}
@@ -255,17 +255,17 @@ def product():
 <div style="display:flex;gap:12px;margin-top:14px">{thumbs}</div></div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;justify-content:space-between;font-size:13px" class="muted"><span>Brand: <b style="color:#E1000B">TOYOTA</b>, Part no. 04465-60320</span><span>SKU: 4PC-TOY-PRD-BP-01</span></div>
-<div class="h" style="font-weight:800;font-size:34px;line-height:1.15">Front Brake Pads — Toyota Land Cruiser Prado 150</div>
+<div class="h" style="font-weight:800;font-size:34px;line-height:1.15">Front Brake Pads - Toyota Land Cruiser Prado 150</div>
 <div style="display:flex;gap:12px;align-items:center"><span class="badge b-green" style="font-size:12px;padding:5px 10px">IN STOCK, NAIROBI</span><span class="muted" style="font-size:14px">Ships within 24 hours</span></div>
 <div class="card" style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;background:#FAFAFA"><div><div style="display:flex;gap:10px;align-items:center"><span class="muted" style="text-decoration:line-through">KES 7,800</span><span class="badge b-red">17% OFF</span></div><div style="display:flex;align-items:baseline;gap:8px"><span class="h" style="font-weight:800;font-size:40px">KES 6,500</span><span class="muted">/ set of 4, VAT incl.</span></div></div><div style="text-align:right"><div style="display:flex;gap:6px;justify-content:flex-end">{paylogos(18)}</div><div class="muted" style="font-size:12px;margin-top:6px">M-Pesa or card, through Paystack</div></div></div>
 <div class="card" style="padding:16px 20px"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px"><span style="display:flex;gap:8px;align-items:center">{ic('car',20,'#141414')}Fits these vehicles</span><span style="color:#E1000B;font-size:14px">Check my vehicle</span></div>{fit}<div style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px" class="muted">{ic('wa',16,'#1FAF55',2)}Not sure? Send your chassis number on WhatsApp and we'll confirm.</div></div>
 <div style="display:flex;gap:12px;align-items:center"><div style="display:flex;align-items:center;border:1px solid #D1D5DB;border-radius:8px;height:50px"><span style="width:44px;display:flex;justify-content:center">{ic('minus',18)}</span><span style="width:40px;text-align:center;font-weight:700">1</span><span style="width:44px;display:flex;justify-content:center">{ic('plus',18)}</span></div><span class="btn btn-red" style="flex:1;height:50px;font-size:16px">{ic('cart',18,'#fff',2)}ADD TO CART</span><span class="btn btn-black" style="flex:1;height:50px;font-size:16px">{ic('bolt',18,'#fff',2)}BUY NOW</span></div>
-<div style="display:flex;gap:10px;align-items:center;font-size:14px" class="muted">{ic('wa',18,'#1FAF55',2)}Questions about fit? <b style="color:#141414">Ask us on WhatsApp</b> — orders are placed here on the website.</div>
+<div style="display:flex;gap:10px;align-items:center;font-size:14px" class="muted">{ic('wa',18,'#1FAF55',2)}Questions about fit? <b style="color:#141414">Ask us on WhatsApp</b> - orders are placed here on the website.</div>
 <div class="card" style="padding:16px 20px;display:flex;background:#FDF2F2;border-color:#FBD5D5">{deliv}</div>
 <div style="display:flex;gap:20px;font-size:13px" class="muted">{''.join(f'<span style="display:flex;gap:6px;align-items:center">{ic(i,16,"#E1000B",2)}{t}</span>' for i,t in [('shield','Genuine verified'),('return','Easy returns'),('check','Fit checked by chassis no.'),('head','Expert advice')])}</div>
 </div></div>
 <div class="card" style="margin-top:28px"><div style="display:flex;gap:32px;padding:0 24px;border-bottom:1px solid #E5E7EB;font-weight:700">{''.join(f'<span style="padding:16px 0;{"color:#E1000B;border-bottom:3px solid #E1000B" if i==0 else "color:#6B7280"}">{t}</span>' for i,t in enumerate(['Description','Specifications','Compatibility','Reviews','Delivery &amp; returns']))}</div>
-<div style="padding:24px;display:flex;gap:40px"><p style="flex:1;margin:0;line-height:1.7;color:#374151">Genuine Toyota front brake pads for the Land Cruiser Prado 150. Built for heavy 4x4 use — rough roads, towing and long-distance safaris. Low dust, quiet braking and long life. Sold as a set of 4 for the front axle.</p>
+<div style="padding:24px;display:flex;gap:40px"><p style="flex:1;margin:0;line-height:1.7;color:#374151">Genuine Toyota front brake pads for the Land Cruiser Prado 150. Built for heavy 4x4 use - rough roads, towing and long-distance safaris. Low dust, quiet braking and long life. Sold as a set of 4 for the front axle.</p>
 <div style="flex:1;font-size:14px">{''.join(f'<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F3F4F6"><span class="muted">{a}</span><b>{b}</b></div>' for a,b in [('Position','Front axle'),('Material','Ceramic / semi-metallic'),('Quantity','Set of 4'),('OEM number','04465-60320'),('Origin','Japan, via Dubai')])}</div></div></div>
 <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:flex-end"><h2 class="sec-t">Often bought together</h2><span style="color:#E1000B;font-weight:700">View all →</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px">{''.join(pcard(p, i%2==0) for i,p in enumerate([PRODUCTS[6],PRODUCTS[1],PRODUCTS[5],PRODUCTS[2]]))}</div>
@@ -361,7 +361,7 @@ def guide():
     icons = ''.join(f'<div style="width:72px;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:48px;height:48px;border-radius:10px;background:#F3F4F6;display:flex;align-items:center;justify-content:center">{ic(k,24)}</div><span style="font-size:11px" class="muted">{k}</span></div>' for k in IC)
     sec = lambda t, b: f'<div class="card" style="padding:32px;margin-top:24px"><div class="h" style="font-weight:800;font-size:24px;margin-bottom:20px">{t}</div>{b}</div>'
     body = f'''<div style="background:#0A0A0A;color:#fff;padding:48px 56px;display:flex;justify-content:space-between;align-items:center">
-<div><div style="font-size:13px;font-weight:800;letter-spacing:.14em;color:#FF3B3B">DESIGN SYSTEM, v1</div><div class="h" style="font-weight:800;font-size:56px;margin-top:8px">4x4 Parts Connect</div><div style="color:#C9CDD3;font-size:18px;margin-top:6px">Style guide &amp; UI constants — The right part. Any terrain.</div></div>
+<div><div style="font-size:13px;font-weight:800;letter-spacing:.14em;color:#FF3B3B">DESIGN SYSTEM, v1</div><div class="h" style="font-weight:800;font-size:56px;margin-top:8px">4x4 Parts Connect</div><div style="color:#C9CDD3;font-size:18px;margin-top:6px">Style guide &amp; UI constants - The right part. Any terrain.</div></div>
 <img src="{LOGOW}" style="height:150px"></div>
 <div style="padding:8px 56px 56px">
 {sec('Logo', f'<div style="display:flex;gap:20px"><div style="flex:1;height:220px;border:1px solid #E5E7EB;border-radius:14px;display:flex;align-items:center;justify-content:center"><img src="{LOGO}" style="height:170px"></div><div style="flex:1;height:220px;background:#0A0A0A;border-radius:14px;display:flex;align-items:center;justify-content:center"><img src="{LOGOW}" style="height:170px"></div><div style="width:260px;font-size:14px;line-height:1.6" class="muted">Use the full-colour logo on white and the white version on black. Keep clear space equal to the height of the “X” around it. Minimum height on screen: 40px.</div></div>')}

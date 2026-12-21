@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { MAX_LINE_QUANTITY } from "@/lib/cart";
 
 /**
  * The cart, kept in this browser so visitors can shop without an account (flows.md, Customer flows).
@@ -14,13 +15,13 @@ export interface CartLine {
   readonly quantity: number;
 }
 
-export const MAX_LINE_QUANTITY = 99;
-
 interface CartState {
   readonly lines: readonly CartLine[];
   readonly add: (line: Omit<CartLine, "quantity">, quantity?: number) => void;
   readonly setQuantity: (productId: string, quantity: number) => void;
   readonly remove: (productId: string) => void;
+  /** Takes over the server's current name, photo and price; quantities stay. */
+  readonly sync: (current: readonly Omit<CartLine, "quantity">[]) => void;
   readonly clear: () => void;
 }
 
@@ -43,6 +44,8 @@ export const useCartStore = create<CartState>()(
       setQuantity: (productId, quantity) =>
         set((state) => ({ lines: state.lines.map((l) => (l.productId === productId ? { ...l, quantity: clampQuantity(quantity) } : l)) })),
       remove: (productId) => set((state) => ({ lines: state.lines.filter((l) => l.productId !== productId) })),
+      sync: (current) =>
+        set((state) => ({ lines: state.lines.map((l) => ({ ...l, ...current.find(({ productId }) => productId === l.productId) })) })),
       clear: () => set({ lines: [] }),
     }),
     {

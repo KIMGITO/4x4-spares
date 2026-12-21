@@ -33,8 +33,7 @@ export function ProductGrid({ items, paths, priorityCount = 0, className }: Prod
                 <AddToCartButton
                   compact
                   variant={BUTTON_VARIANTS[index % BUTTON_VARIANTS.length]}
-                  disabled={card.stock.level === "out_of_stock"}
-                  label={card.quoteOnly ? "Request a quote" : undefined}
+                  label={card.quoteOnly || card.stock.level === "out_of_stock" ? "Request a quote" : undefined}
                   item={{ productId: item.id, href: card.href, name: item.name, imageUrl: card.imageUrl, unitPriceMinor: item.priceMinor }}
                 />
               }

@@ -6,6 +6,10 @@ import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/rating";
 import { Input } from "@/components/ui/form";
+import { OptionCard } from "@/components/ui/option-card";
+import { Stepper } from "@/components/ui/stepper";
+import { PriceSummary } from "@/components/orders/price-summary";
+import { type OrderCharges, priceRows } from "@/lib/orders/price-rows";
 import { Badge, StatusTag } from "@/components/ui/tag";
 import { isCountryCode } from "@/lib/countries";
 import { paths } from "@/lib/paths";
@@ -120,5 +124,47 @@ describe("helpers", () => {
     expect(isCountryCode("toString")).toBe(false);
     expect(paths("ke").product("brakes", "prado-150-front-brake-pads")).toBe("/ke/brakes/prado-150-front-brake-pads");
     expect(paths("ke").legal("cookies")).toBe("/ke/legal/cookies");
+  });
+});
+
+describe("Stepper", () => {
+  it("marks the current step and says which steps are done", () => {
+    render(<Stepper steps={["Cart", "Delivery & shipping", "Payment"]} current={1} />);
+    const [cart, delivery, payment] = screen.getAllByRole("listitem");
+    expect(cart).toHaveTextContent("(done)");
+    expect(delivery).toHaveAttribute("aria-current", "step");
+    expect(payment).not.toHaveAttribute("aria-current");
+  });
+});
+
+describe("OptionCard", () => {
+  it("is a radio button named by its content; a disabled one cannot be chosen", () => {
+    render(
+      <OptionCard name="method" value="air" checked={false} disabled onSelect={() => undefined}>
+        Air express
+      </OptionCard>,
+    );
+    expect(screen.getByRole("radio", { name: "Air express" })).toBeDisabled();
+  });
+});
+
+describe("PriceSummary", () => {
+  const charges: OrderCharges = {
+    itemCount: 1, itemsMinor: 650_000, shippingMinor: 265_000, dutyVatMinor: 138_000, clearingMinor: 50_000, deliveryMinor: 65_000, discountMinor: 0,
+    totalMinor: 1_168_000, shipsFromDubai: true, methodName: "Air economy", chargeableGrams: 2100, isPickup: false, town: "Nakuru",
+  };
+
+  it("lists every charge of a Dubai order separately", () => {
+    render(<PriceSummary rows={priceRows(charges)} totalMinor={charges.totalMinor} />);
+    expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
+      "Items (1)", "Air economy shipping2.1 kg chargeable weight", "Import duty & VATIncluded, no extra charges on arrival", "Clearing & handling", "Delivery to Nakuru", "Total",
+    ]);
+  });
+
+  it("shows no Dubai charges for Nairobi stock, and FREE for pickup", () => {
+    expect(priceRows({ ...charges, shipsFromDubai: false, isPickup: true, deliveryMinor: 0 })).toEqual([
+      { label: "Items (1)", amount: "KES 6,500" },
+      { label: "Pickup", amount: "FREE" },
+    ]);
   });
 });

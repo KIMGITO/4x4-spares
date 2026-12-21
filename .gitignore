@@ -17,6 +17,8 @@ next-env.d.ts
 .dev.vars*
 !.dev.vars.example
 *.pem
+# photos uploaded in development
+.uploads/
 # misc
 .DS_Store
 *.log

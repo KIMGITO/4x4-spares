@@ -52,6 +52,8 @@ model User {
   garage     GarageVehicle[]
   wishlist   WishlistItem[]
   addresses  Address[]
+  // Checkout (Phase 4)
+  orders     Order[]
 
   @@index([role])
   @@map("user")
@@ -144,6 +146,8 @@ model StoreSettings {
   /// International format without "+", for wa.me links (questions only).
   whatsappNumber String   @map("whatsapp_number")
   email          String
+  /// "We usually reply within N hours" on Request a part. Hidden while empty.
+  replyHours     Int?     @map("reply_hours")
   /// True while the values are placeholders from the seed, not owner-confirmed.
   isSample       Boolean  @default(true) @map("is_sample")
   updatedAt      DateTime @updatedAt @map("updated_at")
@@ -569,4 +573,286 @@ model Address {
 
   @@index([userId])
   @@map("address")
+}
+
+// ---------- Orders (Phase 4) ----------
+// An order is a snapshot: prices, charges, address, dates and exchange rate are copied onto it and
+// never read back from the catalogue or Shipping settings. Amounts are KES minor units.
+
+/// Allowed moves are in src/lib/orders/status.ts; src/server/orders/transition.ts makes every change.
+enum OrderStatus {
+  awaiting_quote
+  awaiting_approval
+  awaiting_payment
+  paid
+  packed
+  shipped
+  arrived
+  cleared
+  out_for_delivery
+  delivered
+  declined
+  expired
+  cancelled
+
+  @@map("order_status")
+}
+
+model Order {
+  id              String              @id @default(uuid()) @db.Uuid
+  /// Shown as 4PC-10492 (orderNumber in src/lib/orders/status.ts).
+  seq             Int                 @unique @default(autoincrement())
+  /// Sent by the checkout page: submitting twice returns the same order.
+  requestId       String              @unique @map("request_id") @db.Uuid
+  countryCode     String              @map("country_code")
+  /// Empty after the customer deletes their account; the order is kept without personal details (Q-14).
+  userId          String?             @map("user_id")
+  user            User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status          OrderStatus
+  /// False when every item is in Nairobi stock: no Dubai steps on the timeline.
+  shipsFromDubai  Boolean             @map("ships_from_dubai")
+
+  // Personal details, cleared when the account is deleted.
+  contactName     String?             @map("contact_name")
+  phoneNumber     String?             @map("phone_number")
+  email           String?
+  addressDetails  String?             @map("address_details")
+  landmark        String?
+
+  zoneId          String?             @map("zone_id") @db.Uuid
+  zoneName        String              @map("zone_name")
+  town            String
+  isPickup        Boolean             @default(false) @map("is_pickup")
+  methodCode      ShippingMethodCode? @map("method_code")
+  methodName      String?             @map("method_name")
+
+  itemsMinor      Int                 @default(0) @map("items_minor")
+  shippingMinor   Int                 @default(0) @map("shipping_minor")
+  dutyVatMinor    Int                 @default(0) @map("duty_vat_minor")
+  clearingMinor   Int                 @default(0) @map("clearing_minor")
+  deliveryMinor   Int                 @default(0) @map("delivery_minor")
+  discountMinor   Int                 @default(0) @map("discount_minor")
+  totalMinor      Int                 @default(0) @map("total_minor")
+  chargeableGrams Int?                @map("chargeable_grams")
+  /// KES for 1 AED when the price was set (D-06).
+  exchangeRate    Decimal?            @map("exchange_rate") @db.Decimal(12, 4)
+  /// After this an unpaid order is priced again before payment.
+  priceHeldUntil  DateTime?           @map("price_held_until")
+  arrivesFrom     DateTime?           @map("arrives_from") @db.Date
+  arrivesTo       DateTime?           @map("arrives_to") @db.Date
+  /// Working days per step (JourneyLeg[]), so later dates are worked out as they were promised.
+  legs            Json?
+
+  /// Long random value in the tracking link; the link shows first name and town only (C-18).
+  trackingToken   String              @unique @map("tracking_token")
+  notifySms       Boolean             @default(true) @map("notify_sms")
+  notifyEmail     Boolean             @default(true) @map("notify_email")
+  /// Why staff must look at this order, e.g. "Sold out: Front Brake Pads". Empty when all is well.
+  needsAttention  String?             @map("needs_attention")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  paidAt          DateTime?           @map("paid_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+
+  lines           OrderLine[]
+  events          OrderEvent[]
+  shipment        Shipment?
+  quote           Quote?
+  payments        PaymentAttempt[]
+  notifications   Notification[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("order")
+}
+
+model OrderLine {
+  id             String        @id @default(uuid()) @db.Uuid
+  orderId        String        @map("order_id") @db.Uuid
+  order          Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// No foreign key: a product can be deleted while its orders stay.
+  productId      String?       @map("product_id") @db.Uuid
+  name           String
+  sku            String?
+  href           String?
+  imageUrl       String?       @map("image_url")
+  quantity       Int
+  /// Empty until the admin prices the quote.
+  unitPriceMinor Int?          @map("unit_price_minor")
+  stockLocation  StockLocation @map("stock_location")
+  needsQuote     Boolean       @default(false) @map("needs_quote")
+  sortOrder      Int           @default(0) @map("sort_order")
+
+  @@index([orderId])
+  @@map("order_line")
+}
+
+/// Order history: every status change with who, when and why.
+model OrderEvent {
+  id         String       @id @default(uuid()) @db.Uuid
+  orderId    String       @map("order_id") @db.Uuid
+  order      Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  at         DateTime     @default(now())
+  /// Empty for the first entry.
+  fromStatus OrderStatus? @map("from_status")
+  toStatus   OrderStatus  @map("to_status")
+  /// Shown to staff only.
+  note       String?
+  /// Staff member; empty when the customer or the system did it.
+  actorId    String?      @map("actor_id")
+  actorName  String?      @map("actor_name")
+
+  @@index([orderId, at])
+  @@map("order_event")
+}
+
+/// Filled in by staff when the parcel ships (Phase 5); shown on the tracking page.
+model Shipment {
+  orderId        String   @id @map("order_id") @db.Uuid
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrier        String?
+  /// Air waybill or vessel booking number.
+  trackingNumber String?  @map("tracking_number")
+  weightGrams    Int?     @map("weight_grams")
+  boxes          Int?
+  /// Short reason shown to the customer when the dates move.
+  delayReason    String?  @map("delay_reason")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("shipment")
+}
+
+/// The price sent for a quote request, with the pay or decline link (valid 48 h).
+model Quote {
+  orderId     String    @id @map("order_id") @db.Uuid
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Shown as Q-2041.
+  seq         Int       @unique @default(autoincrement())
+  token       String    @unique
+  /// What the price includes, e.g. "Crated, 90-day warranty".
+  note        String?
+  sentAt      DateTime  @default(now()) @map("sent_at")
+  expiresAt   DateTime  @map("expires_at")
+  respondedAt DateTime? @map("responded_at")
+
+  @@index([expiresAt])
+  @@map("quote")
+}
+
+// ---------- Payments (Phase 4, Paystack only) ----------
+
+enum PaymentStatus {
+  pending
+  succeeded
+  failed
+  /// Money arrived but does not match the order: staff decide (never changes the order by itself).
+  flagged
+
+  @@map("payment_status")
+}
+
+enum PaymentChannel {
+  mpesa
+  card
+
+  @@map("payment_channel")
+}
+
+model PaymentAttempt {
+  id          String         @id @default(uuid()) @db.Uuid
+  orderId     String         @map("order_id") @db.Uuid
+  order       Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Our reference, sent to Paystack.
+  reference   String         @unique
+  amountMinor Int            @map("amount_minor")
+  currency    String         @default("KES")
+  channel     PaymentChannel
+  status      PaymentStatus  @default(pending)
+  /// Opens Paystack's popup for this attempt.
+  accessCode  String?        @map("access_code")
+  /// M-Pesa receipt code or Paystack's card reference.
+  receipt     String?
+  /// Why it failed or was flagged.
+  reason      String?
+  createdAt   DateTime       @default(now()) @map("created_at")
+  settledAt   DateTime?      @map("settled_at")
+
+  @@index([orderId])
+  @@index([status, createdAt])
+  @@map("payment_attempt")
+}
+
+/// Webhook events already handled: Paystack repeats them, and each one may act once.
+model PaymentEvent {
+  /// "charge.success:302961".
+  key        String   @id
+  reference  String?
+  outcome    String
+  receivedAt DateTime @default(now()) @map("received_at")
+
+  @@map("payment_event")
+}
+
+// ---------- Messages to customers (Phase 4) ----------
+
+enum NotificationChannel {
+  sms
+  email
+
+  @@map("notification_channel")
+}
+
+/// Outbox: written with the change it reports, sent afterwards and retried, so a failed SMS never undoes a payment.
+model Notification {
+  id        String              @id @default(uuid()) @db.Uuid
+  orderId   String?             @map("order_id") @db.Uuid
+  order     Order?              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  channel   NotificationChannel
+  recipient String
+  subject   String?
+  text      String
+  createdAt DateTime            @default(now()) @map("created_at")
+  sentAt    DateTime?           @map("sent_at")
+  attempts  Int                 @default(0)
+  lastError String?             @map("last_error")
+
+  @@index([sentAt, createdAt])
+  @@map("notification")
+}
+
+// ---------- Request a part (Phase 4) ----------
+
+model PartRequest {
+  id          String             @id @default(uuid()) @db.Uuid
+  countryCode String             @map("country_code")
+  make        String
+  model       String
+  year        Int
+  chassis     String?
+  engine      String?
+  partName    String             @map("part_name")
+  partNumber  String?            @map("part_number")
+  notes       String?
+  contactName String             @map("contact_name")
+  /// E.164. Customers give their WhatsApp number here.
+  phoneNumber String             @map("phone_number")
+  town        String
+  createdAt   DateTime           @default(now()) @map("created_at")
+  /// Set when staff have dealt with it (Messages, Phase 5).
+  closedAt    DateTime?          @map("closed_at")
+  photos      PartRequestPhoto[]
+
+  @@index([closedAt, createdAt])
+  @@map("part_request")
+}
+
+/// Private: may show a logbook. Only the storage key is kept; there is no public address.
+model PartRequestPhoto {
+  id        String      @id @default(uuid()) @db.Uuid
+  requestId String      @map("request_id") @db.Uuid
+  request   PartRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  key       String      @unique
+  sortOrder Int         @default(0) @map("sort_order")
+
+  @@index([requestId])
+  @@map("part_request_photo")
 }

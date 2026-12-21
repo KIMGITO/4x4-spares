@@ -32,6 +32,8 @@ const CUSTOMER_SESSION_DAYS = 30;
  * My account hide it.
  */
 export const PHONE_ONLY_EMAIL_DOMAIN = "phone.invalid";
+/** Name of those accounts until the customer sets their own (D-83). */
+export const PLACEHOLDER_NAME = "Customer";
 
 /**
  * Endpoints the browser must not call directly: our server actions call them with the
@@ -133,7 +135,7 @@ function createAuth() {
         // First phone sign-in creates the account (flows.md, Sign in step 3).
         signUpOnVerification: {
           getTempEmail: (phone) => `${phone.replace("+", "")}@${PHONE_ONLY_EMAIL_DOMAIN}`,
-          getTempName: () => "Customer",
+          getTempName: () => PLACEHOLDER_NAME,
         },
         sendOTP: async ({ phoneNumber: to, code }) =>
           sendSms({ to, text: `Your 4x4 Parts Connect code is ${code}. It expires in ${SMS_CODE_TTL_MINUTES} minutes. Never share it.` }),

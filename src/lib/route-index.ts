@@ -24,13 +24,17 @@ export function toRouteIndex(data: RouteIndexData): RouteIndex {
 }
 
 /** Country-level pages that exist as their own routes. Anything else under /ke/ must be a category. */
-export const COUNTRY_PAGES: ReadonlySet<string> = new Set(["shop", "vehicles", "laptops-phones", "deals", "search"]);
+export const COUNTRY_PAGES: ReadonlySet<string> = new Set(["shop", "vehicles", "laptops-phones", "deals", "search", "cart", "request-a-part"]);
 
 /** Country-level sections with their own fixed sub-pages: /ke/sign-in/verify, /ke/account/garage (Phase 3). */
 export const SECTION_PAGES: Readonly<Record<string, ReadonlySet<string>>> = {
   "sign-in": new Set(["phone", "verify", "forgot", "reset"]),
   account: new Set(["garage", "wishlist", "addresses", "security", "privacy"]),
+  checkout: new Set(["delivery"]),
 };
+
+/** Sections whose last part is an order id or a link token; the page itself answers for unknown ones (Phase 4). */
+const ID_PAGES: ReadonlySet<string> = new Set(["checkout/payment", "checkout/confirmed", "account/orders", "quote", "track"]);
 
 /**
  * True when a path under a country is a page that exists: /ke, /ke/shop, /ke/brakes,
@@ -41,7 +45,9 @@ export function routeExists(segments: readonly string[], index: RouteIndex): boo
   if (!first) return true;
   if (first === "vehicles") return second === undefined || (index.vehicles.has(second) && rest.length === 0);
   if (COUNTRY_PAGES.has(first)) return second === undefined;
+  if (ID_PAGES.has(segments.slice(0, -1).join("/"))) return true;
   const section = SECTION_PAGES[first];
+  if (first === "checkout" && second === undefined) return false;
   if (section) return second === undefined || (section.has(second) && rest.length === 0);
   if (!index.categories.has(first)) return false;
   if (second === undefined) return true;

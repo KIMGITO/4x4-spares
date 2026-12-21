@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Page title in My account: "My orders" + "Track deliveries and download invoices" (screen 11). */
+/** Page title in My account: "My orders" and the line under it (screen 11). */
 export function AccountHeading({ title, lead, action }: { readonly title: string; readonly lead?: string; readonly action?: ReactNode }): ReactElement {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
