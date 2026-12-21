@@ -29,7 +29,7 @@ export function SiteFooter({ settings, paths, shopLinks, year }: SiteFooterProps
   const help: readonly FooterLink[] = [
     { label: "Request a part", href: paths.requestPart },
     { label: "Delivery & shipping", href: paths.legal("shipping") },
-    { label: "Track order", href: paths.track },
+    { label: "Track order", href: paths.account },
     { label: "Returns", href: paths.legal("returns") },
     { label: "FAQs", href: paths.faqs },
   ];

@@ -15,7 +15,7 @@ export function stockLevel(item: Pick<CatalogueItem, "stockQty" | "lowStockAt" |
 export function stockText(item: Pick<CatalogueItem, "kind" | "stockQty" | "lowStockAt" | "quoteRequired" | "warrantyMonths" | "stockLocation">): string {
   const level = stockLevel(item);
   if (level === "quote_required") return "Priced by quote after you order";
-  if (level === "out_of_stock") return "Out of stock";
+  if (level === "out_of_stock") return "Out of stock, ask for a quote";
   if (item.kind === "device" && item.warrantyMonths) return `In stock, ${item.warrantyMonths}-month warranty`;
   return item.stockLocation === "nairobi" ? "In stock, ships in 24h" : "In stock in Dubai";
 }

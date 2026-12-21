@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useCartStore } from "./cart-store";
+import { useCheckoutStore } from "./checkout-store";
 import { useVehicleStore } from "./vehicle-store";
 
 /**
@@ -12,6 +13,7 @@ export function StoreHydration(): null {
   useEffect(() => {
     void useCartStore.persist.rehydrate();
     void useVehicleStore.persist.rehydrate();
+    void useCheckoutStore.persist.rehydrate();
     // Marks the page as interactive (used by the browser tests to know when clicks are handled).
     document.documentElement.dataset.hydrated = "true";
   }, []);

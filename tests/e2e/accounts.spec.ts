@@ -1,5 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
-import pg from "pg";
+import { expect, test } from "@playwright/test";
+import { clearIpLimits, codeFor, db, newPhone, onPath, requestCode, typeCode } from "./support";
 
 /**
  * Phase 3: sign-in and My account (screens 8 to 11). C-04, C-05, C-06 from docs/flows.md.
@@ -7,14 +7,6 @@ import pg from "pg";
  * the tests read the code from the verification table, as only the server can see it.
  */
 
-try {
-  process.loadEnvFile(".env");
-} catch {
-  // No .env: rely on the environment.
-}
-const db = process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL }) : null;
-
-const KENYA_MOBILE_DIGITS = 8;
 const MS_PER_MINUTE = 60_000;
 /** C-06: a code used after 11 minutes. */
 const EXPIRED_AFTER_MINUTES = 11;
@@ -23,50 +15,13 @@ const WRONG_CODE = "000000";
 const ATTEMPTS = 5;
 const NOT_FOUND = 404;
 const JOURNEY_TIMEOUT_MS = 180_000;
-const DECIMAL = 10;
 const CODE_LIFETIME_MINUTES = 10;
-
-function onPath(path: string): (url: URL) => boolean {
-  return (url) => url.pathname === path;
-}
-
-/** A fresh number per test, so locks and limits from other runs never interfere: "0798765432". */
-function newPhone(): { local: string; e164: string } {
-  const digits = String(Math.floor(Math.random() * DECIMAL ** KENYA_MOBILE_DIGITS)).padStart(KENYA_MOBILE_DIGITS, "0");
-  return { local: `07${digits}`, e164: `+2547${digits}` };
-}
-
-async function codeFor(e164: string): Promise<string> {
-  const { rows } = await db!.query<{ value: string }>("select value from verification where identifier = $1", [`phone-number-otp-${e164}`]);
-  const value = rows[0]?.value;
-  if (!value) throw new Error(`No code stored for ${e164}`);
-  return value.split(":")[0] ?? "";
-}
-
-async function typeCode(page: Page, code: string): Promise<void> {
-  await page.getByRole("group", { name: "6-digit code" }).getByRole("textbox").first().click();
-  await page.keyboard.type(code);
-  await page.getByRole("button", { name: "Verify & continue" }).click();
-}
-
-async function requestCode(page: Page, local: string, next?: string): Promise<void> {
-  await page.goto(`/ke/sign-in/phone${next ? `?next=${encodeURIComponent(next)}` : ""}`);
-  await page.waitForSelector("html[data-hydrated]");
-  await page.getByLabel("Phone number").fill(local);
-  await page.getByRole("button", { name: "Send code" }).click();
-  await page.waitForURL(onPath("/ke/sign-in/verify"));
-}
 
 test.describe("sign-in and My account (Phase 3)", () => {
   test.skip(!db, "Needs DATABASE_URL (local Postgres)");
 
   test.beforeEach(async () => {
-    // Tests share one IP; clear the per-IP limits so many test sign-ins are not mistaken for abuse.
-    await db!.query("delete from rate_limit where key like '%:ip:%'");
-  });
-
-  test.afterAll(async () => {
-    await db?.end();
+    await clearIpLimits();
   });
 
   test("sign-in page: Google first when configured, email, then phone; noindex", async ({ page }) => {

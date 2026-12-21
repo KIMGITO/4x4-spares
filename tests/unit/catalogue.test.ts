@@ -268,6 +268,13 @@ describe("proxy 404 check (D-42)", () => {
     expect(routeExists(["shop", "x"], index)).toBe(false);
     expect(routeExists(["vehicles", "nope"], index)).toBe(false);
   });
+
+  it("knows the checkout, order, quote and tracking pages (Phase 4)", () => {
+    const real = [["cart"], ["checkout", "delivery"], ["checkout", "payment", "id"], ["checkout", "confirmed", "id"], ["account", "orders", "id"], ["quote", "token"], ["track", "token"]];
+    const unknown = [["checkout"], ["checkout", "nope"], ["checkout", "payment"], ["cart", "x"], ["account", "orders"], ["quote"], ["track"], ["track", "token", "x"]];
+    real.forEach((segments) => expect(routeExists(segments, index), segments.join("/")).toBe(true));
+    unknown.forEach((segments) => expect(routeExists(segments, index), segments.join("/")).toBe(false));
+  });
 });
 
 describe("cart store", () => {
