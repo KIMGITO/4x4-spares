@@ -28,3 +28,30 @@ export function isUuid(value: string): boolean {
 export async function getMyOrder(userId: string, country: CountryCode, orderId: string): Promise<OrderRecord | null> {
   return isUuid(orderId) ? findOrder({ id: orderId, userId, countryCode: country }) : null;
 }
+
+/** The order behind a tracking link. toPublicTracking() decides what of it may be shown. */
+export async function getOrderByTrackingToken(country: CountryCode, trackingToken: string) {
+  return getDb().order.findFirst({
+    where: { trackingToken, countryCode: country },
+    select: {
+      seq: true, status: true, shipsFromDubai: true, isPickup: true, town: true, contactName: true, methodCode: true, methodName: true, chargeableGrams: true,
+      legs: true, arrivesFrom: true, arrivesTo: true, shipment: true,
+      events: { orderBy: { at: "asc" }, select: { toStatus: true, at: true } },
+      lines: { orderBy: { sortOrder: "asc" }, select: { id: true, name: true, imageUrl: true, quantity: true } },
+    },
+  });
+}
+
+/** This customer's orders, newest first. */
+export async function listMyOrders(userId: string, country: CountryCode) {
+  return getDb().order.findMany({
+    where: { userId, countryCode: country },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true, seq: true, status: true, shipsFromDubai: true, isPickup: true, totalMinor: true, createdAt: true,
+      quote: { select: { token: true, expiresAt: true } },
+      lines: { orderBy: { sortOrder: "asc" }, select: { quantity: true, imageUrl: true, name: true } },
+    },
+  });
+}
+export type OrderSummary = Awaited<ReturnType<typeof listMyOrders>>[number];

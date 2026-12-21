@@ -14,6 +14,7 @@ import { ipAllowed, sendPhoneCode, TOO_MANY_REQUESTS, verifyPhoneCode } from "@/
 import { getAuth } from "@/server/auth/index";
 import { getSignInMethods } from "@/server/account/queries";
 import { getDb } from "@/server/db";
+import { anonymiseOrders, deletionBlockedBy } from "@/server/orders/anonymise";
 import { PENDING_PHONE_COOKIE, pendingPhoneCookie } from "../../sign-in/pending-phone";
 
 /**
@@ -242,18 +243,26 @@ export async function updateProfile(country: string, input: unknown): Promise<Ac
   return { ok: true, message: "Your details are saved." };
 }
 
-/** Delete my account: the customer, their garage, wishlist, addresses, sessions and newsletter signup. */
+const DELETION_BLOCKED = {
+  order: "You have a paid order that is not delivered yet. We need your details to deliver it. You can delete your account once it arrives.",
+  payment: "A payment is in progress. Wait 30 minutes, then try again.",
+} as const;
+
+/** Delete my account: the customer, their garage, wishlist, addresses, sessions and newsletter signup. Orders are kept without personal details (Q-14). */
 export async function deleteAccount(country: string, input: unknown): Promise<ActionResult> {
   const { customer, country: code } = await customerFor(country, "privacy");
   const parsed = deleteAccountSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
+  const db = getDb();
+  const blocked = await deletionBlockedBy(db, customer.id);
+  if (blocked) return fail(DELETION_BLOCKED[blocked]);
   const auth = await getAuth();
   await auth.api.signOut({ headers: await headers() });
-  const db = getDb();
-  await db.$transaction([
-    ...(customer.email ? [db.newsletterSubscriber.deleteMany({ where: { email: customer.email } })] : []),
-    db.signInLock.deleteMany({ where: { key: { in: [customer.email ? `email:${customer.email}` : "", customer.phoneNumber ? `phone:${customer.phoneNumber}` : ""] } } }),
-    db.user.delete({ where: { id: customer.id } }),
-  ]);
+  await db.$transaction(async (tx) => {
+    await anonymiseOrders(tx, customer.id);
+    if (customer.email) await tx.newsletterSubscriber.deleteMany({ where: { email: customer.email } });
+    await tx.signInLock.deleteMany({ where: { key: { in: [customer.email ? `email:${customer.email}` : "", customer.phoneNumber ? `phone:${customer.phoneNumber}` : ""] } } });
+    await tx.user.delete({ where: { id: customer.id } });
+  });
   redirect(`${paths(code).home}?account=deleted`);
 }

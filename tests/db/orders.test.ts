@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { afterAll, describe, expect, it } from "vitest";
+import { anonymiseOrders, deletionBlockedBy } from "@/server/orders/anonymise";
+import type { OrderStatus } from "@/lib/orders/status";
 import { newToken } from "@/server/orders/token";
 import { moveOrder } from "@/server/orders/transition";
 import { DB_TIMEOUT_MS, testDb, testOrder } from "../support/db";
@@ -35,5 +37,47 @@ describe.skipIf(!testDb)("moving an order", { timeout: DB_TIMEOUT_MS }, () => {
   it("gives every order its own number", async () => {
     const orders = await db.order.findMany({ where: { id: { in: [await order(), await order()] } }, select: { seq: true } });
     expect(new Set(orders.map(({ seq }) => seq)).size).toBe(2);
+  });
+
+  describe("deleting an account (Q-14)", () => {
+    async function customer(): Promise<string> {
+      const id = `test-${crypto.randomUUID()}`;
+      await db.user.create({ data: { id, name: "Wanjiru Kamau", email: `${id}@example.com` } });
+      return id;
+    }
+
+    async function orderOf(userId: string, status: OrderStatus): Promise<string> {
+      const { id } = await db.order.create({
+        data: {
+          ...testOrder({ status, trackingToken: newToken(), userId, email: "w@example.com", addressDetails: "Section 58", landmark: "Naivas" }),
+          payments: { create: { reference: `test-${crypto.randomUUID()}`, amountMinor: 100_000, channel: "mpesa", status: "succeeded", receipt: "SLL7KEEP" } },
+          notifications: { create: { channel: "sms", recipient: "+254700000000", text: "Hi" } },
+        },
+      });
+      created.push(id);
+      return id;
+    }
+
+    it("waits while a paid order is not delivered", async () => {
+      const userId = await customer();
+      await orderOf(userId, "shipped");
+      expect(await deletionBlockedBy(db, userId)).toBe("order");
+      await db.user.delete({ where: { id: userId } });
+    });
+
+    it("keeps amounts and the payment reference, and removes every personal detail", async () => {
+      const userId = await customer();
+      const [delivered, unpaid] = [await orderOf(userId, "delivered"), await orderOf(userId, "awaiting_payment")];
+      const oldToken = (await db.order.findUniqueOrThrow({ where: { id: delivered } })).trackingToken;
+      expect(await deletionBlockedBy(db, userId)).toBeNull();
+      await db.$transaction(async (tx) => {
+        await anonymiseOrders(tx, userId);
+        await tx.user.delete({ where: { id: userId } });
+      });
+      const kept = await db.order.findUniqueOrThrow({ where: { id: delivered }, include: { payments: true, notifications: true } });
+      expect(kept).toMatchObject({ status: "delivered", totalMinor: 100_000, userId: null, contactName: null, phoneNumber: null, email: null, addressDetails: null, landmark: null, notifications: [], payments: [{ receipt: "SLL7KEEP" }] });
+      expect(kept.trackingToken).not.toBe(oldToken);
+      expect((await db.order.findUniqueOrThrow({ where: { id: unpaid } })).status).toBe("cancelled");
+    });
   });
 });
