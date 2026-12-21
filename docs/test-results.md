@@ -77,7 +77,7 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 
 | Check | Date | Result | Notes |
 | --- | --- | --- | --- |
-| Unit and database tests | 2026-12-21 | Pass | 233 passed before Request a part; its 13 unit tests passed separately. Full run not repeated since. |
+| Unit and database tests | 2026-12-21 | Pass | 246 passed, `pnpm test`. |
 | Lint and typecheck | 2026-12-21 | Pass | |
 | Real Paystack test keys | | Not run | Waiting for the owner's keys. |
 | Request a part in the browser | 2026-12-21 | Pass | tests/e2e/request-part.spec.ts, desktop and mobile. Photos saved to a local folder; R2 and Turnstile not tested. |
