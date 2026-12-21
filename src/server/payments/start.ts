@@ -1,6 +1,7 @@
 import "server-only";
 import type { CountryCode } from "@/lib/countries";
 import type { PaymentChannel, PaymentProgress, StartPaymentResult } from "@/lib/orders/payment";
+import { quoteOpen } from "@/lib/orders/quote";
 import { orderNumber } from "@/lib/orders/status";
 import { getDb } from "@/server/db";
 import { loadBasket } from "@/server/orders/basket";
@@ -53,7 +54,7 @@ export async function startPayment(orderId: string, channel: PaymentChannel, sho
 
 function canBePaid(order: PayableOrder, now: Date): boolean {
   if (order.status === "awaiting_payment") return true;
-  return order.status === "awaiting_approval" && order.quote !== null && now < order.quote.expiresAt;
+  return order.status === "awaiting_approval" && order.quote !== null && quoteOpen(order.quote, now);
 }
 
 /** Within the price hold (and for quotes) the stored price stands; after it, the order is priced again. Null when it now needs a quote. */

@@ -1,16 +1,14 @@
 /* eslint-disable ts-patterns/no-magic-numbers -- amounts and HTTP codes are test data */
 import { createHmac } from "node:crypto";
 import { expect, type Page, test } from "@playwright/test";
-import { FAKE_PAYSTACK_SECRET, FAKE_PAYSTACK_URL } from "../support/fake-paystack-config";
+import { FAKE_PAYSTACK_SECRET } from "../support/fake-paystack-config";
 import { addToCart, db, onPath, ready, restock, signIn } from "./support";
+import { fakePopup, popup, pressPay, settle } from "./paystack";
 
 /** Phase 4: Paystack payment. C-11, C-12 and C-13 from docs/flows.md, against a stand-in for Paystack. */
 const PADS = "/ke/brakes/prado-150-front-brake-pads";
 const DELIVERY = "/ke/checkout/delivery";
 const SLOW_TEST_MS = 180_000;
-
-/** Replaces Paystack's popup: the test presses its buttons with popup(page, "onSuccess"). */
-const FAKE_POPUP = `window.PaystackPop = class { resumeTransaction(accessCode, callbacks) { window.fakePopup = { accessCode, callbacks }; } };`;
 
 interface Attempt {
   readonly reference: string;
@@ -29,7 +27,7 @@ async function attempts(e164: string): Promise<readonly Attempt[]> {
 }
 
 async function placePadsOrder(page: Page): Promise<string> {
-  await page.route("https://js.paystack.co/**", (route) => route.fulfill({ contentType: "text/javascript", body: FAKE_POPUP }));
+  await fakePopup(page);
   await addToCart(page, PADS);
   const { e164 } = await signIn(page, DELIVERY);
   await ready(page);
@@ -40,24 +38,6 @@ async function placePadsOrder(page: Page): Promise<string> {
   await page.waitForURL(/\/ke\/checkout\/payment\//);
   await ready(page);
   return e164;
-}
-
-async function pressPay(page: Page): Promise<void> {
-  await page.getByRole("button", { name: /^Pay KES/ }).click();
-  await page.waitForFunction(() => "fakePopup" in window);
-}
-
-async function popup(page: Page, button: "onSuccess" | "onCancel"): Promise<void> {
-  await page.evaluate((name) => {
-    const holder = window as unknown as { fakePopup?: { callbacks: Record<string, () => void> } };
-    const callback = holder.fakePopup?.callbacks[name];
-    delete holder.fakePopup;
-    callback?.();
-  }, button);
-}
-
-async function settle(page: Page, reference: string, change: Record<string, unknown>): Promise<Record<string, unknown>> {
-  return (await page.request.post(`${FAKE_PAYSTACK_URL}/test/settle`, { data: { reference, ...change } })).json();
 }
 
 async function webhook(page: Page, data: unknown, secret = FAKE_PAYSTACK_SECRET): Promise<number> {

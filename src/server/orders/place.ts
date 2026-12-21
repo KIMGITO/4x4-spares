@@ -5,10 +5,11 @@ import type { Delivery, placeOrderSchema } from "@/lib/schemas/checkout";
 import type { Customer } from "@/server/auth/customer";
 import { LIMITS, takeRateLimit } from "@/server/auth/limits";
 import { getDb } from "@/server/db";
-import { type DateRange, type IsoDate, todayIn } from "@/server/pricing/calendar";
+import { todayIn } from "@/server/pricing/calendar";
 import { getPricingRules } from "@/server/pricing/load";
 import type { PricingRules } from "@/server/pricing/rules";
 import type { z } from "zod";
+import { arrivalColumns } from "./arrival-columns";
 import { type BasketLine, loadBasket } from "./basket";
 import { checkoutOptions, type PayableOptions } from "./checkout-options";
 import { type Destination, destinationName, zoneFor } from "./delivery-view";
@@ -28,10 +29,6 @@ interface Contact {
 const MS_PER_MINUTE = 60_000;
 /** Prisma: a unique value already exists. */
 const UNIQUE_VIOLATION = "P2002";
-
-export function toDbDate(date: IsoDate): Date {
-  return new Date(`${date}T00:00:00Z`);
-}
 
 function failed(error: string): PlaceOrderResult {
   return { ok: false, error };
@@ -71,10 +68,6 @@ export function pricedColumns(options: PayableOptions, rules: PricingRules, now:
     ...arrivalColumns(arrival),
     legs: legs.map(({ key, label, days }) => ({ key, label, days: { min: days.min, max: days.max } })),
   };
-}
-
-export function arrivalColumns(arrival: DateRange): { readonly arrivesFrom: Date; readonly arrivesTo: Date } {
-  return { arrivesFrom: toDbDate(arrival.from), arrivesTo: toDbDate(arrival.to) };
 }
 
 function lineColumns(line: BasketLine, index: number, quoteProductIds: readonly string[]): Prisma.OrderLineCreateWithoutOrderInput {

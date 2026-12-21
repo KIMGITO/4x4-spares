@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { FAKE_PAYSTACK_PORT, FAKE_PAYSTACK_SECRET, FAKE_PAYSTACK_URL } from "./tests/support/fake-paystack-config";
+import { FAKE_PAYSTACK_PORT, FAKE_PAYSTACK_SECRET, FAKE_PAYSTACK_URL, TEST_CRON_SECRET } from "./tests/support/fake-paystack-config";
 
 /** End-to-end tests for the test-plan IDs in docs/flows.md. Uses the installed Google Chrome. */
 export default defineConfig({
@@ -25,6 +25,7 @@ export default defineConfig({
         // Payments go to the stand-in, never to Paystack.
         PAYSTACK_API_URL: FAKE_PAYSTACK_URL,
         PAYSTACK_SECRET_KEY: FAKE_PAYSTACK_SECRET,
+        CRON_SECRET: TEST_CRON_SECRET,
       },
     },
   ],

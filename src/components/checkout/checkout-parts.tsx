@@ -49,11 +49,11 @@ export function Panel({ title, action, as: Tag = "h2", children, className }: Pa
 }
 
 /** WhatsApp is for questions only (CLAUDE.md section 3). */
-export function NeedHelp({ whatsappUrl }: { readonly whatsappUrl: string }): ReactElement {
+export function NeedHelp({ whatsappUrl, lead = "Ask us to check that a part fits before you pay." }: { readonly whatsappUrl: string; readonly lead?: string }): ReactElement {
   return (
     <Card className="p-5">
       <p className="text-body font-bold">Need help?</p>
-      <p className="mt-0.5 mb-3 text-body-s text-gray-500">Ask us to check that a part fits before you pay.</p>
+      <p className="mt-0.5 mb-3 text-body-s text-gray-500">{lead}</p>
       <a href={whatsappUrl} className={buttonVariants({ variant: "whatsapp", block: true })}>
         <Icon name="whatsapp" size={16} />
         Chat on WhatsApp

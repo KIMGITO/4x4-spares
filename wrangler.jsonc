@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  // OpenNext's worker plus the scheduled job below.
+  "main": "worker.ts",
   "name": "pc4x4-store",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -32,6 +33,11 @@
     "SITE_URL": "https://pc4x4-store.kimanthidennis02.workers.dev",
     "BETTER_AUTH_URL": "https://pc4x4-store.kimanthidennis02.workers.dev"
     // ALLOW_INDEXING is left unset until launch (D-43). BETTER_AUTH_SECRET is a secret: wrangler secret put.
+  },
+  "triggers": {
+    // Missed payments, 48 h quote expiry and message retries (src/server/scheduled.ts).
+    // Needs the CRON_SECRET secret: wrangler secret put CRON_SECRET
+    "crons": ["*/5 * * * *"]
   },
   "observability": { "enabled": true }
 }
