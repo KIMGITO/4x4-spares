@@ -15,7 +15,10 @@
   ],
   "r2_buckets": [
     // Create first: wrangler r2 bucket create pc4x4-store-opennext-cache
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" }
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "pc4x4-store-opennext-cache" },
+    // Request a part photos. Private: never give this bucket a public address.
+    // Create first: wrangler r2 bucket create pc4x4-store-private-uploads
+    { "binding": "PRIVATE_UPLOADS", "bucket_name": "pc4x4-store-private-uploads" }
   ],
   "hyperdrive": [
     // Create first, pointing at the Supabase (Ireland) session pooler connection string (D-44):

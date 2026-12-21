@@ -58,7 +58,7 @@ A customer can browse and build a cart without an account, but must sign in to p
 
 ### Checkout
 
-1. **Cart** - quantities, remove items, coupon code.
+1. **Cart** - quantities, remove items. *(Coupon codes left out for now, D-93.)*
 2. **Delivery** - address or pickup, then **shipping method** (Air express, Air economy, Sea freight, or Already in Nairobi stock). Each method shows its price and an arrival date range.
 3. **Price check** - the order summary shows every charge separately: items, international shipping (by weight), import duty & VAT, clearing & handling, local delivery. All of these come from the rules the admin has set, so the total at checkout is the final price.
 4. If every item has a set price → customer pays now.

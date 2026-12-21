@@ -15,6 +15,7 @@ import { getAuth } from "@/server/auth/index";
 import { getSignInMethods } from "@/server/account/queries";
 import { getDb } from "@/server/db";
 import { anonymiseOrders, deletionBlockedBy } from "@/server/orders/anonymise";
+import { deletePartRequestsBy } from "@/server/part-requests/create";
 import { PENDING_PHONE_COOKIE, pendingPhoneCookie } from "../../sign-in/pending-phone";
 
 /**
@@ -248,7 +249,7 @@ const DELETION_BLOCKED = {
   payment: "A payment is in progress. Wait 30 minutes, then try again.",
 } as const;
 
-/** Delete my account: the customer, their garage, wishlist, addresses, sessions and newsletter signup. Orders are kept without personal details (Q-14). */
+/** Delete my account: the customer, their garage, wishlist, addresses, sessions, part requests and newsletter signup. Orders are kept without personal details (Q-14). */
 export async function deleteAccount(country: string, input: unknown): Promise<ActionResult> {
   const { customer, country: code } = await customerFor(country, "privacy");
   const parsed = deleteAccountSchema.safeParse(input);
@@ -256,6 +257,8 @@ export async function deleteAccount(country: string, input: unknown): Promise<Ac
   const db = getDb();
   const blocked = await deletionBlockedBy(db, customer.id);
   if (blocked) return fail(DELETION_BLOCKED[blocked]);
+  // First, so that a storage problem stops here with the account still intact.
+  if (customer.phoneNumber) await deletePartRequestsBy(customer.phoneNumber);
   const auth = await getAuth();
   await auth.api.signOut({ headers: await headers() });
   await db.$transaction(async (tx) => {

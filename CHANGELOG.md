@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Checkout, payments, quotes, tracking and part requests (Phase 4, D-93..D-100)
+- Cart, delivery and shipping choice with every charge shown, payment by M-Pesa or card through Paystack, and order confirmation.
+- Quote requests: pay or decline from a link that lasts 48 hours.
+- My orders and a tracking link that needs no sign-in and shows only first name and town.
+- Request a part form with private photos.
+- Order messages by SMS and email. Payments tested against a simulated Paystack only.
+
 ## 2026-12-21: Phone fixes: dropdowns, filter chips, dark mode logo (D-91, D-92)
 - Shop pages no longer slide sideways on phones when filters are applied.
 - Dropdowns on phones are shorter, do not open the keyboard until the search box is tapped, and never scroll the page behind them.

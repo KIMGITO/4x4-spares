@@ -67,3 +67,8 @@ Deliberately excluded from the sitemap and set to noindex: `/ke/cart`, `/ke/chec
 - Applied-filter chips are still plain links in the server HTML; no new URLs. Headings, titles and structured data unchanged.
 - **Open, blocks launch:** the live Worker intermittently answers 503 "error code: 1102" (CPU limit exceeded). Checked 21 Dec 2026: `/ke`, `/ke/search`, `/ke/brakes` and `/ke/shop?make=toyota` failed; `/ke/shop` (9 products in the HTML) and `/ke/laptops-phones` (8) answered 200. This is separate from D-78. The plan calls for Workers Paid (docs/plan.md); check the account's plan first.
 - Lighthouse still not measured (see above).
+
+## Checkout (Phase 4, 21 Dec 2026)
+
+- `/ke/request-a-part`: one `<h1>`, title, description, canonical, BreadcrumbList, in the sitemap. Written to the checklist; Lighthouse and structured data not measured yet.
+- Cart, checkout, quote and tracking pages are left out of the sitemap.

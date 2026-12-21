@@ -10,18 +10,18 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | C-04 | Sign in | Account created with name + email; returned to the page they were on | 2026-12-21 | Partly run | Return to the page: Pass (tests/e2e/accounts.spec.ts, phone sign-in from a product page). Google itself not run: needs the Google OAuth keys (plan.md, Accounts to open). Google keeps only name, email, Google ID (D-85). |
 | C-05 | Sign in | Code entry locked for 15 minutes; message explains why | 2026-12-21 | Pass | tests/e2e/accounts.spec.ts (desktop): tries-left message after each wrong code, "locked for 15 minutes" on the fifth, and a new code cannot be requested while locked. Lock rule unit-tested (tests/unit/sign-in.test.ts). |
 | C-06 | Sign in | Code rejected as expired; can request a new one | 2026-12-21 | Pass | tests/e2e/accounts.spec.ts (desktop): code aged past 10 minutes in the database is rejected as expired; a new code is sent. |
-| C-07 | Checkout | Total = item price only; delivery shows FREE; pay now available | | Not run | |
-| C-08 | Checkout | Summary shows items, air shipping by chargeable weight, estimated duty & VAT, handling, local delivery; arrival date range shown | 2026-12-20 | Partial | Pricing and delivery module unit-tested (tests/unit/pricing.test.ts: chargeable weight, shipping, duty & VAT, clearing, totals, working days, holidays). Product page shows the arrival range (e2e). The checkout summary itself is Phase 4. |
-| C-09 | Checkout | Shipping price and arrival range update immediately | | Not run | |
-| C-10 | Checkout | No payment taken; order submitted as Awaiting quote; customer sees what happens next | | Not run | |
-| C-11 | Payment | Order marked Paid only after Paystack confirms the M-Pesa payment; reference saved | | Not run | |
-| C-12 | Payment | Order stays Awaiting payment; customer can retry | | Not run | |
-| C-13 | Payment | Server recalculates; customer is charged the correct total | | Not run | |
-| C-14 | Price change | Customer gets the quoted total, what it includes and a Pay now / Decline link; nothing charged until they pay | | Not run | |
-| C-15 | Price change | Request closes; nothing was charged; logged | | Not run | |
+| C-07 | Checkout | Total = item price only; delivery shows FREE; pay now available | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-08 | Checkout | Summary shows items, air shipping by chargeable weight, estimated duty & VAT, handling, local delivery; arrival date range shown | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. Pricing also unit-tested. |
+| C-09 | Checkout | Shipping price and arrival range update immediately | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-10 | Checkout | No payment taken; order submitted as Awaiting quote; customer sees what happens next | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-11 | Payment | Order marked Paid only after Paystack confirms the M-Pesa payment; reference saved | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-12 | Payment | Order stays Awaiting payment; customer can retry | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-13 | Payment | Server recalculates; customer is charged the correct total | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
+| C-14 | Price change | Customer gets the quoted total, what it includes and a Pay now / Decline link; nothing charged until they pay | 2026-12-21 | Partial | Customer side passes (pay from the link); sending from admin is Phase 5. |
+| C-15 | Price change | Request closes; nothing was charged; logged | 2026-12-21 | Partial | Customer side passes; admin view is Phase 5. |
 | C-16 | Price change | Not possible: paid prices are final; any refund follows the Returns & Refunds terms | | Not run | |
-| C-17 | Tracking | Customer notified; tracking page shows carrier, number and updated estimate | | Not run | |
-| C-18 | Tracking | Shows status and dates, first name and town only | | Not run | |
+| C-17 | Tracking | Customer notified; tracking page shows carrier, number and updated estimate | 2026-12-21 | Partial | Tracking page shows carrier and number; admin step is Phase 5. |
+| C-18 | Tracking | Shows status and dates, first name and town only | 2026-12-21 | Pass | Simulated Paystack, local dev server, desktop and mobile. |
 | C-19 | Reviews | Not allowed; explains only verified buyers can review | | Not run | |
 | C-20 | Reviews | Shows as Pending in admin; not public until approved | | Not run | |
 | C-21 | Cookies | No analytics or marketing requests are made (check browser network tab) | | Not run | |
@@ -72,3 +72,14 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Unit: Dropdown, including "opened by touch, search box not focused" | 2026-12-21 | Pass | 11 tests; typecheck and lint clean. |
 | Phone viewport 390px: page width, scroll position while using Sort by and Model, list height, chip removal, forced dark mode | 2026-12-21 | Pass | Page was 395px wide on a 390px screen before; now 390. List 311px tall before, 231px now. |
 | E2E storefront-polish (desktop + Pixel 7) on the local dev server | 2026-12-21 | Partial | 12 passed, including the new D-91 test; 8 failed. The failures seen were page-load timeouts on a slow dev server. CI runs the full suite on push. |
+
+## Checkout (Phase 4, 21 Dec 2026)
+
+| Check | Date | Result | Notes |
+| --- | --- | --- | --- |
+| Unit and database tests | 2026-12-21 | Pass | 233 passed before Request a part; its 13 unit tests passed separately. Full run not repeated since. |
+| Lint and typecheck | 2026-12-21 | Pass | |
+| Real Paystack test keys | | Not run | Waiting for the owner's keys. |
+| Request a part in the browser | 2026-12-21 | Pass | tests/e2e/request-part.spec.ts, desktop and mobile. Photos saved to a local folder; R2 and Turnstile not tested. |
+| Production build, Cloudflare runtime (webhook, photo upload, cron) | | Not run | Must pass before merging to `main`. |
+| Full E2E run, including accounts.spec.ts after its helpers moved | | Not run | |

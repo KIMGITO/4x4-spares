@@ -3,6 +3,7 @@
 // Runtime types generated with workerd@1.20261216.1 2026-12-20 global_fetch_strictly_public,nodejs_compat
 interface __BaseEnv_CloudflareEnv {
 	NEXT_INC_CACHE_R2_BUCKET: R2Bucket;
+	PRIVATE_UPLOADS: R2Bucket;
 	HYPERDRIVE: Hyperdrive;
 	IMAGES: ImagesBinding;
 	ASSETS: Fetcher;

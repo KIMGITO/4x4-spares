@@ -18,6 +18,8 @@ export interface StoreSettings {
   /** WhatsApp number in international format without "+", for wa.me links (questions only). */
   readonly whatsappNumber: string;
   readonly email: string;
+  /** "We usually reply within 2 hours." Null hides the line until the owner sets it. */
+  readonly replyHours: number | null;
 }
 
 /** wa.me link for questions. WhatsApp never takes orders. */

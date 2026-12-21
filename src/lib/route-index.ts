@@ -24,7 +24,7 @@ export function toRouteIndex(data: RouteIndexData): RouteIndex {
 }
 
 /** Country-level pages that exist as their own routes. Anything else under /ke/ must be a category. */
-export const COUNTRY_PAGES: ReadonlySet<string> = new Set(["shop", "vehicles", "laptops-phones", "deals", "search", "cart"]);
+export const COUNTRY_PAGES: ReadonlySet<string> = new Set(["shop", "vehicles", "laptops-phones", "deals", "search", "cart", "request-a-part"]);
 
 /** Country-level sections with their own fixed sub-pages: /ke/sign-in/verify, /ke/account/garage (Phase 3). */
 export const SECTION_PAGES: Readonly<Record<string, ReadonlySet<string>>> = {
