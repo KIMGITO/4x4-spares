@@ -5,9 +5,9 @@ Paste this as your first message to Claude Code, after putting the files in plac
 You're building the **4x4 Parts Connect** website and admin dashboard from approved designs.
 
 Read these first, in order:
-1. `CLAUDE.md` — project rules, business rules, design tokens, the "no AI look" rules, and the required checks.
-2. `docs/flows.md` — system flows, business rules, security checklist and the test plan with test IDs.
-3. `design/screens/` — 38 approved screen designs (PNG). File names start with the screen number: 0–21 are the public site and customer account, A0–A15 are the admin.
+1. `CLAUDE.md` - project rules, business rules, design tokens, the "no AI look" rules, and the required checks.
+2. `docs/flows.md` - system flows, business rules, security checklist and the test plan with test IDs.
+3. `design/screens/` - 38 approved screen designs (PNG). File names start with the screen number: 0–21 are the public site and customer account, A0–A15 are the admin.
 
 Then, before writing any code:
 1. Summarise the project back to me in 10 lines or fewer.

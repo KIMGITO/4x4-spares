@@ -1,4 +1,4 @@
-# 4x4 Parts Connect — project rules for Claude Code
+# 4x4 Parts Connect - project rules for Claude Code
 
 You are building the 4x4 Parts Connect online store and its admin dashboard. Read this file before every task and follow it exactly.
 
