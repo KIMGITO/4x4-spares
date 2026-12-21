@@ -81,5 +81,9 @@ One row per test ID from `docs/flows.md`. Update after every run: date, Pass or 
 | Lint and typecheck | 2026-12-21 | Pass | |
 | Real Paystack test keys | | Not run | Waiting for the owner's keys. |
 | Request a part in the browser | 2026-12-21 | Pass | tests/e2e/request-part.spec.ts, desktop and mobile. Photos saved to a local folder; R2 and Turnstile not tested. |
-| Production build, Cloudflare runtime (webhook, photo upload, cron) | | Not run | Must pass before merging to `main`. |
+| Production build (`opennextjs-cloudflare build`) | 2026-12-21 | Pass | |
+| Cloudflare runtime (local workerd, `opennextjs-cloudflare preview`): checkout, tracking and quote specs | 2026-12-21 | Pass | 22 passed, desktop and mobile. Starting a payment is not covered: a production build only talks to the real Paystack, and with a made-up key it says nothing was charged. |
+| Cloudflare runtime: Paystack webhook | 2026-12-21 | Pass | Unsigned or forged: 401. Wrong amount: flagged, order stays Awaiting payment. Right amount: Paid. Repeated: no change. |
+| Cloudflare runtime: photo upload with Turnstile test keys, stored as WebP; request without a Turnstile token refused | 2026-12-21 | Pass | Local R2 and Images. |
+| Cloudflare runtime: cron runs `/api/scheduled`; without the secret 401 | 2026-12-21 | Pass | |
 | Full E2E run, including accounts.spec.ts after its helpers moved | | Not run | |

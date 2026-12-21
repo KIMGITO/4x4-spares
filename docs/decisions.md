@@ -115,7 +115,7 @@ The owner shared the client's company profile ("About us", products, services, h
 | D-97 | Customers who signed up by phone only have no email, but Paystack needs one: we send the store's address tagged with the order number. | Paystack requires an email. |
 | D-98 | Order updates are sent by SMS and email only; the WhatsApp updates switch on screens 11 and 14 is left out. "Track order" in the header and footer opens My orders. The Invoice buttons on screen 11 are left out until Q-15 is answered. | WhatsApp is for questions only; invoice content is not defined. |
 | D-99 | A Cloudflare Cron Trigger runs every 5 minutes (`worker.ts`) and calls `/api/scheduled` with `CRON_SECRET`: checks missed payments, closes expired quotes, retries messages. | CLAUDE.md section 6. |
-| D-100 | Request a part photos: up to 5, 8 MB each, type judged by the file's first bytes, stored as WebP in a private R2 bucket. The form is closed in production until the Turnstile keys are set. Requests are emailed to the store until the Messages inbox exists (Phase 5). Five requests an hour per IP address. | CLAUDE.md section 9. |
+| D-100 | Request a part photos: up to 5, 8 MB each, type judged by the file's first bytes, stored as WebP in a private R2 bucket. The form is closed in production until the Turnstile keys are set. Requests are emailed to the store until the Messages inbox exists (Phase 5). Five requests an hour per IP address. The bucket `pc4x4-store-private-uploads` was created on 21 Dec 2026 with public access off. | CLAUDE.md section 9. |
 
 ## Open questions for the owner
 
